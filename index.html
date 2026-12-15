@@ -1,39 +1,139 @@
 <!doctype html>
-<html lang="es-MX">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal institucional | UTI</title>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal institucional | Universidad Tecnológica Internacional</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#132d4c;background:#f3f6fa;font:16px/1.5 system-ui,sans-serif}header{background:#102d50;color:white;border-bottom:4px solid #deb762}main,header div,footer{width:min(940px,91%);margin:auto}header div{display:flex;align-items:center;gap:18px;padding:22px 0}header b{font:bold 34px Georgia;color:#f7cf7e}header span{max-width:210px;font-size:14px;border-left:1px solid #ffffff70;padding-left:18px}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1px;margin:44px 0 22px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:20px}article{display:flex;flex-direction:column;background:white;padding:28px;border:1px solid #dae2ee;border-radius:18px;box-shadow:0 5px 15px #16305a08}h2{margin:12px 0 0;font-size:23px}p{color:#4c6077;margin:10px 0 24px}small{color:#116956;font-weight:700;letter-spacing:1px}a{margin-top:auto;align-self:start;background:#133d6b;color:white;padding:12px 19px;border-radius:9px;text-decoration:none;font-weight:600}a:hover{background:#245785}a:focus-visible{outline:4px solid #d5a648}footer{padding:26px 0;color:#52657b;font-size:14px}
-</style>
-<header><div><b>UTI</b><span>Universidad Tecnológica Internacional</span></div></header>
-<main>
-<h1>Portal institucional</h1>
-<section>
-<article>
-<small>SIVE-UTI · CONSULTA PÚBLICA</small>
-<h2>Validación de reconocimientos</h2>
-<p>Consulta la autenticidad de un reconocimiento de diplomado emitido por la universidad.</p>
-<a href="https://uti2026.github.io/SIVE-UTI/" target="_blank" rel="noopener noreferrer">Validar reconocimiento</a>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#112c4b;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1230px,92%);margin:auto}
+header{background:linear-gradient(105deg,#0a213e,#12385f 70%,#164569);color:white;border-bottom:4px solid #ddb665;overflow:hidden}
+header .wrap{position:relative;padding:22px 0 28px}
+.brand,nav,footer .wrap,.top,.action,.brand span{display:flex;align-items:center}
+.brand{gap:16px;position:relative;z-index:1}.brand b{font:bold 37px Georgia;color:#f6d28a;letter-spacing:-1px}.brand span{font-size:14px;line-height:1.25;border-left:1px solid #ffffff59;padding-left:15px}
+.art{position:absolute;width:48%;max-height:100%;bottom:0;right:0}
+h1{font-size:clamp(32px,3.2vw,44px);margin:22px 0 2px;line-height:1.15;letter-spacing:-1.4px}
+header p{margin:5px 0 0;color:#dae6f2}h1,header p{position:relative}
+nav{gap:5px;flex-wrap:wrap;margin:23px 0 19px}
+button,a{font:inherit;cursor:pointer}button{background:none;border:0;color:inherit}
+nav button{font-size:15px;padding:9px 16px;border-radius:30px;font-weight:600;color:#405571}
+nav button:hover{background:#e0e9f3}nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:#12385f;color:white}
+#count{margin-left:auto;color:#546780;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+article{position:relative;background:white;padding:21px;border:1px solid #dde5ee;border-radius:17px;box-shadow:0 4px 12px #0c2e5306;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+article[hidden]{display:none}article:hover{transform:translateY(-3px);box-shadow:0 9px 21px #15395913}
+.top,footer .wrap{justify-content:space-between;gap:8px}
+.icon{background:var(--bg);color:var(--ink);padding:11px;width:52px;height:52px;border-radius:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.state{font-size:13px;color:#627385}.live .state{color:#086357;background:#e3f7ee;padding:4px 9px;border-radius:30px;font-weight:600}
+.meta{font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink);font-weight:700;margin:17px 0 5px}
+h2{margin:0;font-size:21px;line-height:1.17;letter-spacing:-.5px;text-wrap:balance}
+article p,dialog p{color:#52657b;margin:9px 0 20px}
+.action{border-radius:9px;padding:10px 6px;justify-content:center;font-size:14px;font-weight:650;text-decoration:none;color:#244462;background:#eff4f9;margin-top:auto;min-height:42px}
+.live .action{background:var(--ink);color:white}.action:after{content:"";position:absolute;inset:0;border-radius:17px}.action:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid #bb7915;outline-offset:3px}
+footer .wrap{margin-top:27px;padding:20px 0 28px;border-top:1px solid #dce4ed;color:#52657b;font-size:14px;flex-wrap:wrap}
+dialog{width:min(430px,92vw);border:none;border-radius:18px;padding:27px;color:#102e50}dialog::backdrop{background:#071d39aa}dialog button{padding:10px 22px;background:#143a60;color:white;border-radius:9px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,1fr)}.art{opacity:.45;width:44%}#count{display:none}}
+@media(max-width:600px){.art{display:none}.grid{grid-template-columns:1fr;gap:13px}nav{display:grid;grid-template-columns:1fr 1fr;margin:15px 0}nav button{font-size:14px;padding:9px 3px}article{padding:18px}header .wrap{padding:18px 0 22px}.brand b{font-size:32px}article p{margin-bottom:15px}.meta{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){article:hover{transform:none}article{transition:none}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand"><b>UTI</b><span>Universidad Tecnológica<br>Internacional</span></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 560 200" fill="none">
+<circle cx="377" cy="119" r="83" fill="#edc778" opacity=".93"/>
+<path d="M0 200L120 125L174 153L260 102L310 121L372 88L447 136L503 109L560 143V200Z" fill="#275780"/>
+<g stroke="#90b9d6" stroke-width="1.6" stroke-linejoin="round" fill="#163f65">
+<path d="M72 200V127H455V200M56 126H479V136H56ZM162 200V104H370V200M148 106L266 48L384 106ZM156 107H376V116H156ZM174 106L266 61L358 106Z"/>
+<circle cx="266" cy="86" r="11" stroke="#f2cd86"/><path d="M266 79V86L271 89" stroke="#f2cd86"/>
+<path id="col" d="M177 116H198V122H194V183H198V189H177V183H181V122H177Z"/>
+<use href="#col" x="39"/><use href="#col" x="118"/><use href="#col" x="157"/>
+<path d="M249 189V151A17 17 0 0 1 283 151V189M266 134V189M249 153H283M160 189H372V194H160ZM151 195H381V200H151Z"/>
+<path id="window" d="M89 149H102V165H89ZM89 176H102V192H89Z"/>
+<use href="#window" x="24"/><use href="#window" x="48"/><use href="#window" x="298"/><use href="#window" x="322"/><use href="#window" x="346"/>
+<path id="tree" d="M45 200V172M45 188Q18 186 40 142Q45 133 50 142Q72 186 45 188ZM45 172V188" fill="#205176"/>
+<use href="#tree" x="438"/><use href="#tree" x="464" y="12"/>
+<path d="M102 80q10 0 15 7q6-7 15-7M140 60q7 0 11 5q4-5 11-5M476 60q9 0 15 6q6-6 15-6" fill="none"/>
+</g></svg>
+<h1>Portal institucional</h1><p>Acceso a los sistemas de la comunidad UTI</p>
+</div></header>
+<main class="wrap">
+<nav aria-label="Filtrar sistemas">
+<button aria-pressed="true">Todos</button>
+<button aria-pressed="false">Públicos</button>
+<button aria-pressed="false">Académicos</button>
+<button aria-pressed="false">Administrativos</button>
+<span id="count" aria-live="polite">8 sistemas</span>
+</nav>
+<section class="grid" aria-label="Sistemas institucionales">
+<article class="live" data-area="Académicos" style="--ink:#145ab1;--bg:#e4f0ff">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9Q10 5 3 7V25Q10 23 16 27Q22 23 29 25V7Q22 5 16 9V27 M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1"/></svg><span class="state">Disponible</span></div>
+<div class="meta">SABIA</div>
+<h2>Biblioteca digital</h2><p>Consulta libros y trabajos de investigación con tu cuenta de la biblioteca.</p>
+<a class="action" href="https://uti2026.github.io/BIBLIOTECA-UTI/" target="_blank" rel="noopener noreferrer">Abrir SABIA</a>
 </article>
-<article>
-<small>SABIA · COMUNIDAD UTI</small>
-<h2>Biblioteca digital</h2>
-<p>Accede con tu cuenta de la biblioteca para consultar libros y trabajos de investigación.</p>
-<a href="https://uti2026.github.io/BIBLIOTECA-UTI/" target="_blank" rel="noopener noreferrer">Abrir SABIA</a>
+<article class="live" data-area="Públicos" style="--ink:#087468;--bg:#dcf6ed">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 24H5V4H26V13 M10 9H21M10 14H15 M18 21a6 6 0 1 0 12 0a6 6 0 1 0-12 0M21 21l2 2 4-4M21 26v5l3-2 3 2v-5"/></svg><span class="state">Acceso público</span></div>
+<div class="meta">SIVE-UTI</div>
+<h2>Validación de reconocimientos</h2><p>Verifica la autenticidad de un reconocimiento de diplomado sin iniciar sesión.</p>
+<a class="action" href="https://uti2026.github.io/SIVE-UTI/" target="_blank" rel="noopener noreferrer">Validar reconocimiento</a>
 </article>
-<article style="grid-column:1/-1;border-left:5px solid #deb762">
-<small>CONTROL ACADÉMICO · ACCESO RESTRINGIDO</small>
-<h2>Calificaciones</h2>
-<p>Diplomados y maestrías · Consulta por estudiante, grupo y periodo académico.</p>
-<details><summary style="cursor:pointer;color:#133d6b;font-weight:600">Ver funciones previstas por perfil</summary>
-<ul><li>Estudiantes — Consulta de sus propias calificaciones.</li>
-<li>Docentes — Captura por grupo y módulo asignado.</li>
-<li>Dirección de Campus — Reportes de estudiantes de su campus.</li>
-<li>Dirección Regional — Reportes de los tres campus.</li></ul></details>
-<span style="margin-top:20px;color:#735319;font-size:14px">Próximamente · Pendiente de habilitar el inicio de sesión y los permisos.</span>
+<article class="future" data-area="Académicos" style="--ink:#6444b4;--bg:#f0eaff">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6H6V29H26V6H22M11 3H21V9H11ZM10 15l2 2 4-5M19 16H22M10 23l2 2 4-5M19 24H22"/></svg><span class="state">Próximamente</span></div>
+<div class="meta">Control escolar</div>
+<h2>Calificaciones</h2><p>Consulta y registro de resultados de diplomados y maestrías.</p>
+<button class="action" data-detail="Estudiantes podrán consultar sus resultados. Los docentes capturarán las calificaciones de sus grupos. Dirección podrá revisar reportes por campus." aria-label="Ver funciones de Calificaciones" aria-haspopup="dialog">Ver funciones</button>
 </article>
-</section>
-</main>
-<footer>Los sistemas se abren en otra pestaña. &nbsp;·&nbsp; Próximamente, pagos y horarios.</footer>
-</html>
+<article class="future" data-area="Académicos" style="--ink:#a4550a;--bg:#fff0d9">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7H28V28H4ZM4 13H28M10 4V10M22 4V10M10 18H12M16 18H18M22 18H23M10 23H12M16 23H18"/></svg><span class="state">Próximamente</span></div>
+<div class="meta">Coordinación</div>
+<h2>Horarios</h2><p>Horarios de clase por campus, carrera, grupo y docente.</p>
+<button class="action" data-detail="El módulo permitirá buscar horarios por ciclo y modalidad, revisar las clases asignadas y descargar horarios por docente o grupo." aria-label="Ver funciones de Horarios" aria-haspopup="dialog">Ver funciones</button>
+</article>
+<article class="future" data-area="Administrativos" style="--ink:#126d89;--bg:#dff4fa">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7H29V25H3ZM3 13H29M8 20H13M22 20H24"/></svg><span class="state">Próximamente</span></div>
+<div class="meta">SIP-UTI</div>
+<h2>Pagos</h2><p>Cobros de diplomados, maestrías, cursos y titulación.</p>
+<button class="action" data-detail="El personal de caja podrá registrar cobros en los tres campus y emitir recibos. Dirección revisará los cortes y las solicitudes de condonación." aria-label="Ver funciones de Pagos" aria-haspopup="dialog">Ver funciones</button>
+</article>
+<article class="future" data-area="Académicos" style="--ink:#a43956;--bg:#ffe8ee">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12L16 5L30 12L16 19ZM8 16V23Q16 29 24 23V16M29 13V23M28 25H30"/></svg><span class="state">Próximamente</span></div>
+<div class="meta">Programas</div>
+<h2>Diplomados y maestrías</h2><p>Grupos, generaciones y listas de estudiantes por programa.</p>
+<button class="action" data-detail="Cada grupo tendrá un campus responsable. Se prevé consultar sus participantes, módulos y docentes por generación." aria-label="Ver funciones de Diplomados y maestrías" aria-haspopup="dialog">Ver funciones</button>
+</article>
+<article class="future" data-area="Administrativos" style="--ink:#296242;--bg:#e2f3df">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4V28H29M10 23V18M17 23V13M24 23V16M9 12L16 6L22 10L28 4"/></svg><span class="state">Próximamente</span></div>
+<div class="meta">Dirección</div>
+<h2>Indicadores</h2><p>Seguimiento de resultados académicos y financieros por campus.</p>
+<button class="action" data-detail="Se prevén reportes por periodo, comparativos entre campus y una vista consolidada para Dirección Regional." aria-label="Ver funciones de Indicadores" aria-haspopup="dialog">Ver funciones</button>
+</article>
+<article class="future" data-area="Administrativos" style="--ink:#45597d;--bg:#e7edf6">
+<div class="top"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11a6 6 0 1 0 12 0a6 6 0 1 0-12 0M2 28Q2 19 14 20M23 13L30 16V21Q30 26 23 30Q16 26 16 21V16ZM20 21l2 2 4-4"/></svg><span class="state">Próximamente</span></div>
+<div class="meta">Usuarios y permisos</div>
+<h2>Administración</h2><p>Gestión de cuentas, perfiles y permisos de acceso.</p>
+<button class="action" data-detail="El personal autorizado podrá asignar permisos por sistema y campus, revisar movimientos y administrar el estado de cada cuenta." aria-label="Ver funciones de Administración" aria-haspopup="dialog">Ver funciones</button>
+</article>
+
+</section></main>
+<footer><div class="wrap"><i>Hacia un saber sin fronteras</i><span>Apaxco &nbsp; · &nbsp; Tlaxcoapan &nbsp; · &nbsp; Atotonilco</span></div></footer>
+<dialog aria-labelledby="title"><div class="meta" style="margin-top:0;color:#765013">Próximamente</div>
+<h2 id="title"></h2><p id="info"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<script>
+const filters = document.querySelectorAll('nav button');
+const cards = document.querySelectorAll('article');
+filters.forEach(filter => filter.onclick = () => {
+  const category = filter.textContent;
+  filters.forEach(b => b.setAttribute('aria-pressed',String(b===filter)));
+  let count=0;
+  cards.forEach(card => {
+    card.hidden = category!=='Todos' && card.dataset.area!==category;
+    if(!card.hidden) count++;
+  });
+  document.getElementById('count').textContent = count + (count===1?' sistema':' sistemas');
+});
+document.querySelectorAll('[data-detail]').forEach(button => button.onclick = () => {
+  document.getElementById('title').textContent = button.closest('article').querySelector('h2').textContent;
+  document.getElementById('info').textContent = button.dataset.detail;
+  document.querySelector('dialog').showModal();
+});
+</script></body></html>
