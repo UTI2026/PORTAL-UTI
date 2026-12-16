@@ -71,6 +71,54 @@ textarea{padding:12px;border:1px solid #b8cbda;border-radius:8px;font:inherit}#s
 #error14{color:#912c12}#error14:empty,#changeDue:empty{display:none}#ticket13 .row{z-index:1;justify-content:center}nav button[data-to="9"]{background:#007569;color:white}nav button[data-to="9"].current{background:#007569}
 @media(max-width:1070px){.pos14{grid-template-columns:1fr}}@media(max-width:540px){#work .pos14 .fields{grid-template-columns:1fr}#work .client14{display:grid;gap:10px}#ticket13 .row button{font-size:12px;padding:8px}#choices14 th:nth-child(2),#choices14 td:nth-child(2){display:none}}
 .escala18{margin-top:12px;min-width:0}.escala18 table{min-width:530px;font-size:13px}.escala18 td,.escala18 th{padding:9px}#niveles18[hidden]{display:none}#fields14{min-width:0}.edit16{max-height:92dvh;overflow:auto}</style>
+<style>
+.switch20{width:min(1050px,96vw);max-height:94dvh;border:0;border-radius:18px;padding:22px;color:#13334c;box-shadow:0 18px 70px #001b3455}
+.switch20::backdrop{background:#08264099}
+.filter20{display:grid;grid-template-columns:1.5fr .85fr 1.1fr auto;align-items:end;gap:12px}
+.filter20 label,.filter20 select,.filter20 input{min-width:0;width:100%}
+.filter20 input,.filter20 select,.filter20 button{height:44px}
+.filter20 input:focus,.filter20 select:focus{outline:2px solid #138d85;outline-offset:1px}
+.rows20{max-height:51vh;overflow:auto;border:1px solid #d8e4ed;border-radius:12px}
+.rows20 th{position:sticky;top:0;z-index:1}
+.rows20 table{min-width:620px;width:100%}
+.rows20 small,.due20 small{display:block;color:#577186;margin-top:3px;font-weight:400}
+.rows20 tr{cursor:pointer}
+.rows20 tbody tr[data-active=true]{background:#e3f6f2;box-shadow:inset 4px 0 #00786d}
+.rows20 tbody tr:hover{background:#eef7fb}
+.rows20 tr[data-active=true] button{background:#067466;color:white}
+.rows20 td,.rows20 th,#work .rows20 td,#work .rows20 th{text-align:left;padding:10px 12px;font-size:14px}
+.rows20 td:last-child,.rows20 td:nth-last-child(2),.rows20 th:nth-last-child(2){text-align:right!important}
+.bar20{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.bar20 small,.bar20 span{font-size:13px;color:#456278}
+.bar20 button,.rows20 button{padding:8px 12px}
+#work .pos14{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);align-items:start}
+#work .pos14 section{padding:17px 19px;margin-bottom:12px}
+#work .pos14 h2{font-size:17px}
+#work .pos14 form{gap:10px}
+#work .pos14 fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+#work .info20 .bar20{margin:0 0 10px}
+.tabs20{display:flex;gap:5px;border-bottom:1px solid #e1ebf0;flex-wrap:wrap}
+.tabs20 button{background:transparent;color:#43617a;font-size:13px;border-radius:0;padding:9px 8px;border-bottom:3px solid transparent}
+.tabs20 button[aria-pressed=true]{border-color:#00766b;color:#00665e;background:#edf9f7}
+.detail20{max-height:185px;overflow:auto;padding:6px 0;font-size:14px;overflow-wrap:anywhere}
+.due20{display:flex;gap:8px;align-items:center;justify-content:space-between;width:100%;background:white;color:#123450;text-align:left;padding:10px 6px;border-bottom:1px solid #e6edf2;border-radius:0;font-size:14px;white-space:normal}
+.due20:enabled:hover{background:#eef8f6}
+.due20 span:last-child{text-align:right;flex-shrink:0}
+.owes20,#work .owes20{color:#a24915}.ok20,.due20 span:last-child small,#work .due20 span:last-child small{color:#007367}
+#work .client14{padding:16px 20px;margin-bottom:14px}
+#work .client14 button{background:#fff;color:#094455}
+@media(max-width:1100px){.filter20{grid-template-columns:1fr 1fr}#work .pos14{grid-template-columns:1fr}}
+@media(max-width:620px){
+.filter20{grid-template-columns:1fr 1fr;gap:8px}.filter20 label:first-child,.filter20 button{grid-column:1/-1}
+.switch20{padding:13px}#work .pos14 section{padding:14px}
+.rows20 table,.rows20 tbody,.rows20 tr{display:block;min-width:0}.rows20 thead{display:none}
+.rows20 tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #d8e2ea;padding:8px}
+.rows20 td,#work .rows20 td{padding:3px 6px;border:0;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.rows20 td:first-child,.rows20 td:nth-child(2),.rows20 td:nth-child(3){grid-column:1}
+.rows20 td:nth-child(4){grid-row:1;grid-column:2}.rows20 td:last-child{grid-row:2;grid-column:2}
+#work .client14{display:grid;grid-template-columns:1fr}
+}
+</style>
 <header><div>UTI &nbsp; / &nbsp; SISTEMA INTEGRAL DE PAGOS<h1>Panel administrativo</h1>Apaxco · Tlaxcoapan · Atotonilco</div></header>
 <main><p id="msg" role="status"></p>
 <form id="login" hidden><section><h2>Acceso institucional</h2><p>Ingresa con tu cuenta de SIP-UTI.</p><label>Correo institucional<input type="email" id="mail" required autocomplete="username"></label><label>Contraseña<input type="password" id="pwd" required autocomplete="current-password"></label><button>Iniciar sesión</button> <button type="button" id="backSetup" class="light" hidden>Configuración</button></section></form>
@@ -534,6 +582,61 @@ function checkout13(a,g,rows){
  })}
 }
 
+function buscar20(root,elegir){
+ const byGroup=new Map(db11.grupos.map(g=>[g.id,g])),debt=new Map();
+ db11.cargos.forEach(c=>debt.set(c.alumno,(debt.get(c.alumno)||0)+c.saldo));
+ const people=db11.alumnos.map(a=>({a,g:byGroup.get(a.grupo),saldo:debt.get(a.id)||0,words:norm12(a.nombre).split(/\s+/)})).filter(x=>x.g);
+ const options=vals=>[...new Set(vals)].sort((x,y)=>x.localeCompare(y,'es')).map(v=>opt11(v,v)).join('');
+ root.innerHTML='<div class="filter20"><label>Nombre, apellidos o matrícula<input autofocus type="text" autocomplete="off" placeholder="Ej. Ana Pérez o 260014" id="query14"></label><label>Campus<select><option value="">Todos</option>'+options(people.map(x=>sites[x.g.sede]))+'</select></label><label>Programa<select><option value="">Todos</option>'+options(people.map(x=>x.g.programa))+'</select></label><button class="light">Limpiar</button></div><div class="bar20"><small role="status"></small><small>↑ ↓ Seleccionar &nbsp; · &nbsp; Enter Abrir</small></div><div class="scroll rows20"></div><div class="bar20"><button class="light">Anterior</button><span></span><button class="light">Siguiente</button></div>';
+ const q=root.querySelector('input'),[campus,program]=root.querySelectorAll('select'),[clear,prev,next]=root.querySelectorAll('button'),box=root.querySelector('.rows20'),count=root.querySelector('small'),status=root.querySelector('span');
+ let page=0,matches=[],index=0;const size=15;
+ function draw(){
+ const start=page*size;
+ const rows=matches.slice(start,start+size);
+ count.textContent=matches.length+' '+(matches.length===1?'inscripción':'inscripciones')+' · '+new Set(matches.map(x=>x.a.matricula)).size+' estudiantes';
+ box.innerHTML=rows.length?table(['Estudiante','Campus y programa','Grupo','Saldo del grupo',''],rows.map(({a,g,saldo},k)=>['<b>'+esc(a.nombre)+'</b><small>'+esc(a.matricula)+' · '+esc(a.carrera)+'</small>',esc(g.programa)+'<small>'+esc(sites[g.sede])+'</small>',esc(g.clave),'<b class="'+(saldo?'owes20':'ok20')+'">'+money(saldo)+'</b>','<button type="button" class="light" data-i="'+(start+k)+'">Seleccionar</button>'])):'<p class="note">Sin coincidencias. Prueba con parte del apellido o cambia los filtros.</p>';
+ box.querySelectorAll('tbody tr').forEach((row,i)=>{row.onclick=()=>elegir(rows[i].a);row.dataset.active=String(start+i===index)});
+ status.textContent=matches.length?(start+1)+' – '+(start+rows.length)+' de '+matches.length:'0 resultados';
+ prev.disabled=!page;next.disabled=start+size>=matches.length;box.scrollTop=0
+ }
+ function filter(){
+ const query=norm12(q.value.trim()),terms=query.split(/\s+/).filter(Boolean);
+ matches=people.filter(({a,g,words})=>{
+ if(campus.value&&sites[g.sede]!==campus.value||program.value&&g.programa!==program.value)return false;
+ const pool=[...words];
+ return terms.every(t=>{if(norm12(a.matricula).includes(t))return true;const k=pool.findIndex(w=>t.length===1?w.startsWith(t):w.includes(t));if(k<0)return false;pool.splice(k,1);return true})
+ });
+ if(query)matches.sort((x,y)=>Number(norm12(y.a.matricula)===query)-Number(norm12(x.a.matricula)===query));
+ page=index=0;draw()
+ }
+ clear.onclick=()=>{campus.value=program.value=q.value='';filter();q.focus()};
+ prev.onclick=()=>{index=--page*size;draw();q.focus()};next.onclick=()=>{index=++page*size;draw();q.focus()};
+ campus.onchange=program.onchange=q.oninput=filter;
+ q.onkeydown=e=>{
+ if(!matches.length||e.isComposing)return;
+ if(e.key==='Enter'){e.preventDefault();elegir(matches[index].a);return}
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+ e.preventDefault();index=Math.max(0,Math.min(matches.length-1,index+(e.key==='ArrowDown'?1:-1)));
+ if(page!==Math.floor(index/size)){page=Math.floor(index/size);draw()}
+ box.querySelectorAll('tbody tr').forEach((r,k)=>{r.dataset.active=String(index===page*size+k);if(r.dataset.active==='true')r.scrollIntoView({block:'nearest'})})
+ };
+ filter();q.focus()
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='F2'||busy||page11!==9||!db11||document.querySelector('dialog[open]'))return;
+ e.preventDefault();if($('change14'))$('change14').click();else $('query14')?.focus()
+});
+function cambiar20(current,cart){
+ const dlg=document.createElement('dialog');dlg.className='switch20';dlg.setAttribute('aria-label','Buscar estudiante');
+ dlg.innerHTML='<div class="bar20"><h2>Buscar estudiante</h2><button class="light">Cancelar</button></div><div class="picker20"></div>';
+ document.body.append(dlg);dlg.onclose=()=>dlg.remove();dlg.querySelector('button').onclick=()=>dlg.close();
+ dlg.showModal();buscar20(dlg.querySelector('.picker20'),a=>{
+ if(a.id===current.id){dlg.close();return}
+ if(cart.length&&!confirm('Hay conceptos sin cobrar. ¿Descartarlos y abrir la cuenta de '+a.nombre+'?'))return;
+ dlg.close();show11(9,a.id)
+ })
+}
+
 let payment14=null;
 function show14(key){
  const W=$('work');
@@ -541,30 +644,66 @@ function show14(key){
  W.innerHTML='<div class="titleRow"><h1>Cobrar</h1><span class="tag">Caja · '+pretty12(db11.hoy)+'</span></div><div id="client14"></div><div id="body14"></div>';
  const client=$('client14'),body=$('body14');
  function find(){
- client.innerHTML=panel11('1. Buscar estudiante','<form id="search14" class="row"><input id="query14" aria-label="Nombre o matrícula" style="flex:1 1 200px" autocomplete="off" placeholder="Escribe el nombre, apellidos o matrícula"><button class="ok">Buscar</button></form><div id="choices14"></div>');
- const q=$('query14');
- function draw(){
- const terms=norm12(q.value.trim()).split(/\s+/);
- const matches=[...new Map(db11.alumnos.map(x=>[x.matricula,x])).values()].filter(a=>terms.every(k=>norm12(a.nombre+' '+a.matricula).includes(k)));
- $('choices14').innerHTML='<p style="margin:10px 0"><small>'+matches.length+' estudiantes · Selecciona a quien realiza el pago.</small></p>'+table11(['Estudiante','Programa y campus','Saldo pendiente',''],matches.map(a=>['<b>'+esc(a.nombre)+'</b><br>'+esc(a.matricula),studentsOf(a).map(i=>esc(groupOf(i).programa)+' · '+sites[groupOf(i).sede]).join('<br>'),money(studentsOf(a).reduce((s,i)=>s+debt11(i),0)),btn11('Cobrar',9,a.id,'ok')]))
- }
- q.oninput=draw;$('search14').onsubmit=e=>{e.preventDefault();draw()};draw();q.focus()
+ client.innerHTML=panel11('Buscar estudiante','<div class="picker20"></div>','<small>F2 · Buscar</small>');
+ buscar20(client.querySelector('.picker20'),x=>show11(9,x.id))
  }
  let a=db11.alumnos.find(x=>x.id===key);
  if(!a){find();if(payment14)body.innerHTML=panel11('Último recibo de esta sesión',esc(payment14.folio)+' · '+money(payment14.total_centavos),'<button id="last14" class="light">Abrir recibo</button>');if($('last14'))$('last14').onclick=()=>receipt13(payment14);return}
  const enroll=studentsOf(a),admin=profile11.rol==='superadmin';
  const cart=[],sum=()=>cart.reduce((s,x)=>s+x.capital+x.interes,0);
  const studentDebt=enroll.reduce((s,i)=>s+debt11(i),0);
- client.innerHTML='<section class="client14"><div><small>1. Estudiante seleccionado</small><h2>'+esc(a.nombre)+'</h2>'+esc(a.matricula)+' · '+esc(a.carrera)+'</div><div><small>Saldo pendiente</small><b>'+money(studentDebt)+'</b></div><button type="button" id="change14" class="light">Cambiar estudiante</button></section>';
- $('change14').onclick=()=>{if(!cart.length||confirm('¿Descartar los conceptos sin cobrar?'))show11(9)};
+ client.innerHTML='<section class="client14"><div><small>1. Estudiante seleccionado</small><h2>'+esc(a.nombre)+'</h2>'+esc(a.matricula)+' · '+esc(a.carrera)+'</div><div><small>Saldo total</small><b>'+money(studentDebt)+'</b></div><button type="button" id="change14" class="light">Cambiar estudiante</button></section>';
+ $('change14').textContent='Buscar estudiante · F2';
+ $('change14').onclick=()=>cambiar20(a,cart);
  const methodNames={efectivo:'Efectivo',transferencia:'Transferencia',deposito:'Depósito',tarjeta:'Tarjeta'};
- body.innerHTML='<div class="pos14"><div>'+panel11('2. Agregar conceptos','<form id="add14">'+select11('enroll','Grupo de origen',enroll.map(i=>{let g=groupOf(i);return opt11(i.id,g.programa+' · '+sites[g.sede]+' · '+g.clave)}).join(''))+'<p class="note">Puedes cobrar cualquier concepto activo, incluido el trámite de titulación, sin cambiar de grupo.</p><div id="pick14"></div><div id="fields14"></div><button id="plus14" class="ok">+ Agregar al recibo</button><p id="error14" role="alert"></p></form>')+
+ body.innerHTML='<div class="pos14"><div>'+panel11('2. Agregar conceptos','<form id="add14">'+select11('enroll','Grupo de origen',enroll.map(i=>{let g=groupOf(i);return opt11(i.id,g.programa+' · '+sites[g.sede]+' · '+g.clave)}).join(''))+'<div id="pick14"></div><div id="fields14"></div><button id="plus14" class="ok">+ Agregar al recibo</button><p id="error14" role="alert"></p></form>')+
  panel11('Conceptos del recibo','<div id="basket14"></div><small>Hasta cuatro conceptos por recibo. Los cargos nuevos se guardan al confirmar el pago.</small>')+'</div><div>'+panel11('3. Recibir pago','<form id="confirm14"><div class="price14"><span>Total a cobrar · MXN</span><strong id="total14"></strong></div>'+select11('site','Campus receptor',Object.keys(sites).filter(k=>admin||k===profile11.campus).map(k=>opt11(k,sites[k])).join(''))+'<fieldset><legend>Forma de pago</legend>'+Object.keys(methodNames).map((k,i)=>'<label><input type="radio" name="method" value="'+k+'" '+(i===0?'checked':'')+'>'+methodNames[k]+'</label>').join('')+'</fieldset><div id="paymentFields"></div><div id="changeDue"></div><button id="submit14" class="ok">'+(demo11?'Simular pago y ver recibo':'Confirmar pago y generar recibo')+'</button><p><small>Después podrás imprimir las tres copias o descargar el PDF del estudiante.</small></p></form>')+'</div></div>';
  const add=$('add14'),pay=$('confirm14'),E=add.elements,F=pay.elements,cent=v=>Math.round(Number(v)*100);
  E.enroll.value=a.id;F.site.value=admin?groupOf(a).sede:profile11.campus;
  let options=[],student=a,g=groupOf(a);
+ const aside20=document.createElement('section');aside20.className='info20';
+ body.querySelector('.pos14>div:nth-child(2)').prepend(aside20);
+ let tab20=0,cache20=null;
+ function detail20(){
+ const rows=db11.cargos.filter(x=>x.alumno===student.id),due=rows.filter(c=>c.saldo>0).sort((a,b)=>a.vencimiento.localeCompare(b.vencimiento));
+ const own=db11.personales.filter(x=>x.alumno===student.id),keys=db11.llaves16.filter(l=>rows.some(c=>c.cargo_id===l.cargo));
+ aside20.innerHTML='<div class="bar20"><b>'+esc(g.clave)+' · '+esc(sites[g.sede])+'</b><small>Saldo del grupo <b>'+money(debt11(student))+'</b></small></div><div class="tabs20">'+['Adeudos ('+due.length+')','Pagos anteriores','Ajustes'].map((n,i)=>'<button type="button" aria-pressed="'+(tab20===i)+'">'+n+'</button>').join('')+'</div><div class="detail20"></div>';
+ aside20.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tab20=i;detail20()});
+ const zone=aside20.querySelector('.detail20');
+ if(tab20===0){
+ zone.innerHTML=due.length?due.map((c,i)=>{
+ const taken=cart.some(l=>l.old===c),late=c.vencimiento<db11.hoy;
+ return '<button type="button" class="due20" data-index="'+i+'" '+(taken?'disabled':'')+'><span><b>'+esc(c.etiqueta||label11(c.concepto))+' · '+esc(c.periodo==='unico'?'Único':c.periodo)+'</b><small class="'+(late?'owes20':'')+'">'+(late?'Venció ':'Vence ')+pretty12(c.vencimiento)+(c.interes_pendiente?' · Recargo incluido '+money(c.interes_pendiente):'')+'</small></span><span>'+money(c.saldo)+'<small>'+(taken?'En recibo':'Elegir →')+'</small></span></button>'
+ }).join(''):'<p>El grupo seleccionado no tiene adeudos.</p>';
+ zone.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=due[+b.dataset.index],k=options.findIndex(o=>o.old===c);if(k<0)return;E.choice.value=k;fields();E.amount.focus();E.amount.select()})
+ }else if(tab20===2){
+ zone.innerHTML=own.map(p=>'<p><b>'+esc(db11.catalogo.find(x=>x.id===p.catalogo)?.nombre||label11(p.concepto))+' · '+money(p.importe)+'</b><br>'+esc(p.motivo||'Ajuste individual')+'<br><small>'+esc(p.autor)+(p.fin16?' · Hasta '+pretty12(p.fin16):'')+'</small></p>').join('')+keys.map(l=>'<p><b>Recargo · '+esc(l.estado)+' · '+money(l.importe)+'</b><br>'+esc(l.motivo)+'<br>'+esc(l.comentario||'')+'</p>').join('')||'<p>Sin ajustes individuales ni solicitudes de recargo en este grupo.</p>'
+ }else pagos20(zone)
+ }
+ async function pagos20(zone){
+ const scope=admin?'TODOS':profile11.campus;
+ zone.textContent='Consultando los recibos de esta matrícula…';
+ try{
+ if(!cache20){
+ cache20=(async()=>{
+ if(demo11)return historial20.filter(x=>x.matricula===a.matricula);
+ let page=1,all=[],result;
+ do{
+ result=await api('/rest/v1/rpc/sip10_buscar_pagos',{p_sede:scope,p_nombre:a.nombre,p_folio:null,p_fecha:null,p_fin:null,p_pagina:page});
+ all.push(...result.filas.filter(x=>x.matricula===a.matricula));page++;
+ }while((page-1)*25<result.cantidad&&aside20.isConnected);
+ return all
+ })()
+ }
+ const list=await cache20;if(!zone.isConnected)return;
+ zone.innerHTML='<small>Por matrícula · Todos los programas · '+esc(sites[scope]||'Todos los campus')+'</small>'+(list.length?list.map((x,i)=>'<button type="button" class="due20" data-index="'+i+'"><span>'+esc(x.folio)+'<small>'+esc(dt(x.fecha))+' · '+esc(labels[x.metodo]||x.metodo)+'</small></span><span>'+money(x.total)+'<small>Ver recibo →</small></span></button>').join(''):'<p>Sin recibos visibles para esta matrícula.</p>');
+ zone.querySelectorAll('button').forEach(b=>b.onclick=()=>task(async()=>{const x=list[+b.dataset.index];const doc=demo11?x.doc:await api('/rest/v1/rpc/sip13_recibo',{p_folio:x.folio});if(doc.matricula!==a.matricula)throw Error('Verifica la matrícula del recibo.');receipt13(doc)}))
+ }catch(err){cache20=null;zone.textContent='No fue posible consultar los pagos. Vuelve a abrir esta pestaña.'}
+ }
+
  function fill(){
  student=enroll.find(i=>i.id===E.enroll.value);g=groupOf(student);
+ const who20=client.querySelector('.client14 div:first-child');who20.innerHTML='<small>1. Estudiante seleccionado</small><h2>'+esc(student.nombre)+'</h2>'+esc(student.matricula)+' · '+esc(student.carrera);
  const rows=db11.cargos.filter(x=>x.alumno===student.id);
  const old=rows.filter(x=>x.saldo>0&&!cart.some(l=>l.old===x)).map(x=>({old:x,name:x.etiqueta||label11(x.concepto),k:x.concepto,amount:x.saldo,txt:'Pendiente · '+(x.etiqueta||label11(x.concepto))+' · '+(x.periodo==='unico'?'':x.periodo+' · ')+money(x.saldo)}));
  const fresh=db11.catalogo.filter(x=>x.activo).sort((a,b)=>Number(b.servicio===g.servicio)-Number(a.servicio===g.servicio)).map(x=>{
@@ -576,7 +715,7 @@ function show14(key){
  });
  options=old.concat(fresh.filter(x=>!x.used),fresh.filter(x=>x.used));
  $('pick14').innerHTML=select11('choice','Concepto a pagar · Todo el catálogo',options.map((x,i)=>opt11(i,x.txt)).join('')||opt11('','Sin conceptos disponibles'));
- E.choice.onchange=fields;fields()
+ E.choice.onchange=fields;fields();detail20()
  }
  const pesos=(k,title,c,lock=false)=>input11(k,title,'number','min="0.01" max="9999999999.99" step="0.01" value="'+(c?(c/100).toFixed(2):'')+'" '+(lock?'readonly':'')); 
  function fields(){
