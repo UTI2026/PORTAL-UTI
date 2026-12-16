@@ -5,7 +5,32 @@
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
 #setup{max-width:560px;margin:4vh auto}#setup label,#ready{margin:16px 0}#setup input{width:100%;min-width:0}#setup h2{margin-top:14px}#setup section{padding:clamp(16px,4vw,32px);box-shadow:0 12px 32px #1234510d}[hidden]{display:none!important} .entry12{border:1px solid #c9dce6;border-radius:12px;padding:16px;background:#f7fbff}.entry12 .fields{margin-bottom:0!important}.entry12 .check{font-size:17px!important}.entry12 small{display:block;margin:6px 0 10px 26px}#work .entry12 input:disabled{opacity:.5}#work .hero{padding:17px 22px}#work .hero h1{font-size:25px}#work .hero p{margin-bottom:6px}#work .stats section{padding:13px 18px}#work .stats section:nth-child(2) b{color:#ac4916}#work summary{line-height:1.5}#work .row button{white-space:normal}#work .hero button{background:white;color:#123451}#lookup12 input{max-width:100%}#ticket13{width:min(94vw,880px);max-height:94vh;padding:14px;border:none;border-radius:12px;color:#12365b}#ticket13::backdrop{background:#062443aa}#ticket13 .row{position:sticky;top:0;background:white;padding:10px}#sheet13 svg{width:100%;height:auto}#pay13 .scroll input[type=checkbox]{width:20px;height:20px}#pay13 input:disabled{background:#edf1f4;color:#61778a}
- @media print{ @page recibo{size:letter portrait;margin:0} body.printing13{page:recibo;overflow:visible;margin:0;padding:0}body.printing13>header,body.printing13>main,#ticket13 .row{display:none!important}#ticket13[open]{display:block;position:static;overflow:visible;margin:0;padding:0;border:0;max-height:none;max-width:none;width:100%;page:recibo}#ticket13::backdrop{display:none}#sheet13 svg{display:block;width:8.48in;height:10.97in} }.edit16{margin:auto;border:0;border-radius:18px;padding:26px;width:min(94vw,530px);color:#12334b;box-shadow:0 20px 75px #06254340}.edit16::backdrop{background:#07243e99}.edit16 form{display:grid;gap:16px}.edit16 details{padding:12px;background:#edf6f6;border-radius:10px}.edit16 summary{cursor:pointer}.edit16 p{overflow-wrap:anywhere}.edit16 input{width:100%}td:has([data-s16]){white-space:normal}button[data-s16]{margin:3px}.escala18{margin-top:12px;min-width:0}.escala18 table{min-width:530px;font-size:13px}.escala18 td,.escala18 th{padding:9px}#niveles18[hidden]{display:none}#fields14{min-width:0}.edit16{max-height:92dvh;overflow:auto}</style>
+ @media print{ @page recibo{size:letter portrait;margin:0} body.printing13{page:recibo;overflow:visible;margin:0;padding:0}body.printing13>header,body.printing13>main,#ticket13 .row{display:none!important}#ticket13[open]{display:block;position:static;overflow:visible;margin:0;padding:0;border:0;max-height:none;max-width:none;width:100%;page:recibo}#ticket13::backdrop{display:none}#sheet13 svg{display:block;width:8.48in;height:10.97in} }.edit16{margin:auto;border:0;border-radius:18px;padding:26px;width:min(94vw,530px);color:#12334b;box-shadow:0 20px 75px #06254340}.edit16::backdrop{background:#07243e99}.edit16 form{display:grid;gap:16px}.edit16 details{padding:12px;background:#edf6f6;border-radius:10px}.edit16 summary{cursor:pointer}.edit16 p{overflow-wrap:anywhere}.edit16 input{width:100%}td:has([data-s16]){white-space:normal}button[data-s16]{margin:3px}.escala18{margin-top:12px;min-width:0}.escala18 table{min-width:530px;font-size:13px}.escala18 td,.escala18 th{padding:9px}#niveles18[hidden]{display:none}#fields14{min-width:0}.edit16{max-height:92dvh;overflow:auto}
+.importe19{padding:12px 16px;border-radius:12px;background:#eff7f7;margin:10px 0}
+.importe19>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:5px 0}
+.importe19>div:last-child{border-top:1px solid #95c9c3;color:#00695e;font-weight:bold;font-size:18px;margin-top:4px;padding-top:9px}
+.firmas19{display:grid;grid-template-columns:1fr 1fr;gap:15px 7%;text-align:center;break-inside:avoid;page-break-inside:avoid;padding:20px 4% 8px;margin-top:16px;border-top:1px solid #abc2cd;font-size:14px}
+.cab19{grid-column:1/-1;color:#43617a;font-size:12px}
+.trazo19{height:65px;border-bottom:1px solid #14324b;margin-bottom:6px}
+.firmas19 small{display:block;margin-top:4px}
+@media screen and (max-width:580px){.firmas19{grid-template-columns:1fr}}
+@media print{
+body.on:not(.printing13){background:white}body.on:not(.printing13) #results{color:#102e4c;font:10px/1.25 Arial,sans-serif}
+#results section,#results .box{margin:0 0 6px;padding:6px;box-shadow:none;border-radius:0}
+#results h2,#results h3,#results p{margin:3px 0}
+#results h2{font-size:14px}#results h3{font-size:11px}
+#results .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#results .scroll{overflow:visible}#results table{width:100%;min-width:0;table-layout:auto}
+#results th,#results td{padding:4px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+#results .importe19{display:flex;justify-content:space-between;padding:4px;margin:4px 0}
+#results .importe19>div{font-size:11px;padding:0;border:0;margin:0}
+#results .firmas19{font-size:11px;padding:8px 6%;gap:9px 10%;margin-top:8px}
+#results .trazo19{height:20mm}
+#results .cab19{font-size:10px}
+#results .tag,#results button{display:none!important}
+#results section:last-child{break-inside:auto}
+}
+</style>
 <style>
 body{background:#f1f5f9;color:#14324b;font-family:Inter,"Segoe UI",Arial,sans-serif}header{border:0}main{width:min(96%,1480px)}
 body.on header{display:none}body.on main{padding:0 0 0 243px;width:100%}#panel{padding:24px 3%;max-width:1550px;margin:auto}
@@ -140,23 +165,23 @@ function render(d){
   let rows=d.grupos.filter(x=>x.tipo===key),sum=rows.reduce((s,x)=>s+x.monto,0);ok=ok&&sum===total;
   return '<div class="box"><h3>'+title+'</h3>'+table(['Concepto','Importe'],rows.map(x=>[esc(key==='metodo'?labels[x.etiqueta]:x.etiqueta),money(x.monto)]),'<tfoot><tr><td>Total</td><td>'+money(sum)+'</td></tr></tfoot>')+'</div>'
  }).join('');
- let actions=button('print','Imprimir / PDF','light')+button('csv','Descargar CSV','light');
+ let actions=button('print',review?'Imprimir corte con firmas / PDF':'Imprimir / PDF','light')+button('csv','Descargar CSV','light');
  if(ok&&d.cantidad&&d.modo==='previa'&&!d.revision&&['caja','superadmin'].includes(d.rol))actions+=button('enviar','Cerrar corte','ok');
  if(can&&review&&!review.propio&&d.estado==='en_revision')actions+=(ok?button('aprobar','Aprobar corte','ok'):'')+button('devolver','Devolver','warn');
  let period=(d.desde?(d.modo==='reporte'?'Desde ':'Después de ')+dt(d.desde):'Desde '+dt(d.lineas[0]?.instante))+' hasta '+dt(d.hasta);
  let lines=d.lineas.map(x=>[esc(x.folio)+'<br>'+dt(x.instante),esc(x.estudiante)+'<br>'+esc(x.matricula),esc(x.servicio+' · '+x.programa)+'<br>'+esc(x.concepto+' · '+x.periodo),esc(x.carrera)+(can&&!stored&&x.inscripcion?'<br>'+button('carrera','Editar carrera','light',x.inscripcion):''),esc(labels[x.metodo])+'<br>'+esc(x.referencia),esc(x.recibio),esc(labels[d.estado||x.estado]),money(x.capital),money(x.interes),money(x.total)]);
- $('results').innerHTML='<section><h2>'+sites[d.sede]+' · '+esc(labels[d.estado||d.modo])+'</h2><p>'+period+' · Hora del centro de México</p>'+
+ $('results').innerHTML='<section><h2>'+(review?'SIP-UTI · Corte de caja · ':'')+sites[d.sede]+' · '+esc(labels[d.estado||d.modo])+'</h2><p>'+period+' · Hora del centro de México</p>'+
  (review?'<p>Corte '+esc(review.folio)+' · '+esc(sites[d.sede])+'<br>Cerró '+esc(review.autor)+' · '+dt(review.enviado)+(review.revisor?'<br>Revisó '+esc(review.revisor)+' · '+dt(review.revisado):'')+'<br>'+esc(review.nota)+(review.declarado!=null?'<br>Recaudado '+money(review.declarado)+' · Efectivo contado '+money(review.efectivo)+' · Diferencia total '+money(review.declarado-total)+' · Diferencia de efectivo '+money(review.efectivo-d.lineas.filter(x=>x.metodo==='efectivo').reduce((n,x)=>n+x.total,0))+'<br>'+esc(review.comentario):'')+'</p>':'')+
- '<div class="big">'+money(total)+' MXN</div><p>'+d.cantidad+' recibos · '+d.lineas.length+' conceptos</p><p class="tag">'+(ok?'Los tres resúmenes coinciden con el total':'Diferencia detectada. Revisa los importes.')+'</p>'+
+ (review?.automatico19?desglose19(d):'<div class="big">'+money(total)+' MXN</div>')+'<p>'+d.cantidad+' recibos · '+d.lineas.length+' conceptos</p><p class="tag">'+(ok?'Los tres resúmenes coinciden con el total':'Diferencia detectada. Revisa los importes.')+'</p>'+
  (d.modo==='previa'?'<p>Solo incluye ingresos sin corte. El inicio se fija con el último corte aprobado.</p>':'')+
  (d.revision&&!stored?'<p class="hidePrint">Hay un corte en revisión. '+button('ver','Abrir corte','light',d.revision)+'</p>':'')+
- '<div class="row">'+actions+'</div></section><div class="grid">'+groups+'</div><section><h2>Detalle por concepto</h2><p>Un mismo recibo puede incluir varios conceptos. Cada fila muestra únicamente el importe de esa partida.</p>'+table(['Folio y fecha','Estudiante','Programa y concepto','Carrera','Forma y referencia','Recibió','Estado','Capital','Interés','Importe'],lines)+'</section>';
- $('history').innerHTML='<h2>Concentrado de cortes · '+esc(sites[d.sede])+'</h2><p>Hora del centro de México · Último límite aprobado '+(d.ultimo?dt(d.ultimo):'Sin cierre anterior')+'</p>'+table11(['Corte','Periodo','Cerró','Sistema','Recaudado','Efectivo contado','Diferencia total','Estado','Revisó','Observaciones',''],d.hist.map(h=>['<b>'+esc(h.folio)+'</b>',dt(h.desde)+'<br>'+dt(h.hasta),esc(h.autor)+'<br>'+dt(h.enviado),money(h.total),h.declarado==null?'—':money(h.declarado),h.efectivo==null?'—':money(h.efectivo),h.declarado==null?'—':money(h.declarado-h.total),labels[h.estado],esc(h.revisor),esc(h.comentario)+'<br>'+esc(h.nota),button('ver','Consultar','light',h.id)]))
+ '<div class="row">'+actions+'</div></section><div class="grid">'+groups+'</div><section><h2>Detalle por concepto</h2><p>Un mismo recibo puede incluir varios conceptos. Cada fila muestra únicamente el importe de esa partida.</p>'+table(['Folio y fecha','Estudiante','Programa y concepto','Carrera','Forma y referencia','Recibió','Estado','Capital','Interés','Importe'],lines)+(review?firmas19(d,review):'')+'</section>';
+ $('history').innerHTML='<h2>Concentrado de cortes · '+esc(sites[d.sede])+'</h2><p>Hora del centro de México · Último límite aprobado '+(d.ultimo?dt(d.ultimo):'Sin cierre anterior')+'</p>'+table11(['Corte','Periodo','Cerró','Total registrado','Efectivo registrado','Otros medios','Estado','Revisó','Observaciones',''],d.hist.map(h=>['<b>'+esc(h.folio)+'</b>',dt(h.desde)+'<br>'+dt(h.hasta),esc(h.autor)+'<br>'+dt(h.enviado),money(h.total),h.efectivo19==null?'—':money(h.efectivo19),h.otros19==null?'—':money(h.otros19),labels[h.estado],esc(h.revisor),esc(h.comentario)+'<br>'+esc(h.nota),button('ver','Consultar','light',h.id)]))
 }
 function csv(d){
  const amount=n=>(n/100).toFixed(2);
  let rows=[['Campus',sites[d.sede]],['Inicio',dt(d.desde||d.lineas[0]?.instante)],['Hasta',dt(d.hasta)],['Estado',labels[d.estado||d.modo]],['Total MXN',amount(d.total)],['Folio','Fecha','Matrícula','Estudiante','Servicio','Programa','Carrera','Concepto','Periodo','Forma','Referencia','Recibió','Estado','Capital','Interés','Importe'],...d.lineas.map(x=>[x.folio,dt(x.instante),x.matricula,x.estudiante,x.servicio,x.programa,x.carrera,x.concepto,x.periodo,x.metodo,x.referencia,x.recibio,labels[d.estado||x.estado],amount(x.capital),amount(x.interes),amount(x.total)])];
- const h=d.hist.find(x=>x.id===d.id);if(h)rows.splice(1,0,['Corte',h.folio],['Cerró',h.autor],['Fecha de cierre',dt(h.enviado)],['Recaudado',h.declarado==null?'':amount(h.declarado)],['Efectivo contado',h.efectivo==null?'':amount(h.efectivo)],['Diferencia',h.declarado==null?'':amount(h.declarado-h.total)],['Comentario',h.comentario]);
+ const h=d.hist.find(x=>x.id===d.id);if(h?.automatico19)rows.splice(1,0,['Corte',h.folio],['Registró',h.autor],['Fecha de cierre',dt(h.enviado)],['Efectivo registrado',amount(h.efectivo19)],['Otros medios',amount(h.otros19)]);else if(h)rows.splice(1,0,['Corte',h.folio],['Cerró',h.autor],['Fecha de cierre',dt(h.enviado)],['Recaudado',h.declarado==null?'':amount(h.declarado)],['Efectivo contado',h.efectivo==null?'':amount(h.efectivo)],['Diferencia',h.declarado==null?'':amount(h.declarado-h.total)],['Comentario',h.comentario]);
  for(let [key,title] of sums)rows.push([],[title,'MXN'],...d.grupos.filter(x=>x.tipo===key).map(x=>[x.etiqueta,amount(x.monto)]),['Total',amount(d.total)]);
  let body=rows.map(row=>row.map(x=>{let v=String(x??'');return '"'+(/^\s*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n');
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',body],{type:'text/csv;charset=utf-8'}));a.download='SIP-'+d.sede+'-'+d.hasta.replaceAll(':','-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -792,23 +817,32 @@ function nombreRecibo16(nombre){
  }
  return [...words,...surnames].join(' ')
 }
-function iniciarCierre16(d){
+function desglose19(d){
  const cash=d.lineas.filter(x=>x.metodo==='efectivo').reduce((n,x)=>n+x.total,0);
- const modal=document.createElement('dialog');modal.className='edit16';document.body.appendChild(modal);
- modal.innerHTML='<form><h2>Cerrar corte · '+esc(sites[d.sede])+'</h2><p>'+esc(d.nombre)+'<br>'+dt(d.desde||d.lineas[0].instante)+' — '+dt(d.hasta)+'</p><div class="note">Total del sistema <b>'+money(d.total)+'</b><br>Efectivo esperado <b>'+money(cash)+'</b><br>Otros medios '+money(d.total-cash)+'</div>'+
- input11('declarado','Total recaudado por todos los medios (MXN)','number','min="0" step=".01"')+
- input11('efectivo','Efectivo contado en caja (MXN)','number','min="0" step=".01"')+
- '<p id="diff16" aria-live="polite"></p>'+input11('comentario','Observación de cierre','text','maxlength="500" placeholder="Obligatoria si hay diferencias"',false)+
- '<div class="row"><button type="button" class="light">Cancelar</button><button class="ok">Cerrar y enviar a Dirección</button></div></form>';
- const f=modal.querySelector('form');modal.onclose=()=>modal.remove();f.querySelector('button').onclick=()=>modal.close();
- const values=()=>({declarado:Math.round(f.declarado.value*100),efectivo:Math.round(f.efectivo.value*100),comentario:f.comentario.value.trim()});
- f.oninput=()=>{const v=values();f.comentario.required=v.declarado!==d.total||v.efectivo!==cash;$('diff16').textContent='Diferencia total '+money(v.declarado-d.total)+' · Diferencia en efectivo '+money(v.efectivo-cash)};
- f.onsubmit=e=>{e.preventDefault();const v=values();if(v.efectivo>v.declarado){$('diff16').textContent='El efectivo supera lo recaudado.';return}
- if(f.comentario.required&&!v.comentario){$('diff16').textContent='Explica la diferencia.';return}
- if(!confirm('¿Cerrar el corte de '+sites[d.sede]+' por '+money(v.declarado)+' y enviarlo a revisión?'))return;
- modal.close();task(async()=>{await query('enviar',null,JSON.stringify(v));$('end').value='';window.scrollTo(0,0)})};modal.showModal()
+ return '<div class="importe19"><div>Efectivo registrado <b>'+money(cash)+'</b></div><div>Otros medios <b>'+money(d.total-cash)+'</b></div><div>Total registrado <b>'+money(d.total)+' MXN</b></div></div>'
 }
-
+function firmas19(d,h){
+ return '<div class="firmas19"><div class="cab19">SIP-UTI · '+esc(sites[d.sede])+' · '+esc(h.folio)+' · '+dt(h.enviado)+' · '+money(d.total)+' MXN</div>'+
+ '<div><strong>Persona que registra el corte</strong><div class="trazo19"></div><b>'+esc(h.autor)+'</b><small>Firma de quien registra</small></div>'+
+ '<div><strong>Persona que recibe el corte</strong><div class="trazo19"></div><b>Nombre y firma de quien recibe</b><small>Fecha y hora ____________________</small></div></div>'
+}
+function iniciarCierre16(d){
+ if(busy||!d||d.modo!=='previa'||d.revision||!d.cantidad)return;
+ if(!d.version19){$('msg').textContent='Instala el paso 19 en Supabase y vuelve a consultar el corte.';window.scrollTo(0,0);return}
+ const modal=document.createElement('dialog');modal.className='edit16';document.body.appendChild(modal);
+ modal.innerHTML='<form><h2>Cerrar corte · '+esc(sites[d.sede])+'</h2><p><b>'+esc(d.nombre)+'</b><br>'+dt(d.desde||d.lineas[0].instante)+' — '+dt(d.hasta)+'</p>'+desglose19(d)+
+ '<small>Los importes se calculan con los '+d.cantidad+' recibos del periodo. Al cerrar podrás imprimir el corte para recabar ambas firmas.</small>'+
+ '<div class="row"><button type="button" class="light">Cancelar</button><button class="ok">Cerrar y enviar a Dirección</button></div></form>';
+ modal.onclose=()=>modal.remove();modal.querySelector('button').onclick=()=>modal.close();
+ modal.querySelector('form').onsubmit=e=>{
+ e.preventDefault();if(busy)return;
+ modal.close();
+ task(async()=>{
+ if(data!==d||$('site').value!==d.sede)throw Error('Actualiza la vista previa del campus.');
+ $('end').value=d.hasta;
+ await query('enviar',null,null);$('end').value='';window.scrollTo(0,0)
+ })};modal.showModal()
+}
 let cuenta17=null;
 const ventana17=$('clave17'),form17=$('form17'),mensaje17=$('mensaje17');
 let enviando17=false;
