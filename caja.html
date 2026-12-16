@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
 #setup{max-width:560px;margin:4vh auto}#setup label,#ready{margin:16px 0}#setup input{width:100%;min-width:0}#setup h2{margin-top:14px}#setup section{padding:clamp(16px,4vw,32px);box-shadow:0 12px 32px #1234510d}[hidden]{display:none!important} .entry12{border:1px solid #c9dce6;border-radius:12px;padding:16px;background:#f7fbff}.entry12 .fields{margin-bottom:0!important}.entry12 .check{font-size:17px!important}.entry12 small{display:block;margin:6px 0 10px 26px}#work .entry12 input:disabled{opacity:.5}#work .hero{padding:17px 22px}#work .hero h1{font-size:25px}#work .hero p{margin-bottom:6px}#work .stats section{padding:13px 18px}#work .stats section:nth-child(2) b{color:#ac4916}#work summary{line-height:1.5}#work .row button{white-space:normal}#work .hero button{background:white;color:#123451}#lookup12 input{max-width:100%}#ticket13{width:min(94vw,880px);max-height:94vh;padding:14px;border:none;border-radius:12px;color:#12365b}#ticket13::backdrop{background:#062443aa}#ticket13 .row{position:sticky;top:0;background:white;padding:10px}#sheet13 svg{width:100%;height:auto}#pay13 .scroll input[type=checkbox]{width:20px;height:20px}#pay13 input:disabled{background:#edf1f4;color:#61778a}
- @media print{ @page recibo{size:letter portrait;margin:0} body.printing13{page:recibo;overflow:visible;margin:0;padding:0}body.printing13>header,body.printing13>main,#ticket13 .row{display:none!important}#ticket13[open]{display:block;position:static;overflow:visible;margin:0;padding:0;border:0;max-height:none;max-width:none;width:100%;page:recibo}#ticket13::backdrop{display:none}#sheet13 svg{display:block;width:8.48in;height:10.97in} }</style>
+ @media print{ @page recibo{size:letter portrait;margin:0} body.printing13{page:recibo;overflow:visible;margin:0;padding:0}body.printing13>header,body.printing13>main,#ticket13 .row{display:none!important}#ticket13[open]{display:block;position:static;overflow:visible;margin:0;padding:0;border:0;max-height:none;max-width:none;width:100%;page:recibo}#ticket13::backdrop{display:none}#sheet13 svg{display:block;width:8.48in;height:10.97in} }.edit16{margin:auto;border:0;border-radius:18px;padding:26px;width:min(94vw,530px);color:#12334b;box-shadow:0 20px 75px #06254340}.edit16::backdrop{background:#07243e99}.edit16 form{display:grid;gap:16px}.edit16 details{padding:12px;background:#edf6f6;border-radius:10px}.edit16 summary{cursor:pointer}.edit16 p{overflow-wrap:anywhere}.edit16 input{width:100%}td:has([data-s16]){white-space:normal}button[data-s16]{margin:3px}</style>
 <style>
 body{background:#f1f5f9;color:#14324b;font-family:Inter,"Segoe UI",Arial,sans-serif}header{border:0}main{width:min(96%,1480px)}
 body.on header{display:none}body.on main{padding:0 0 0 243px;width:100%}#panel{padding:24px 3%;max-width:1550px;margin:auto}
@@ -66,9 +66,9 @@ textarea{padding:12px;border:1px solid #b8cbda;border-radius:8px;font:inherit}#s
 <div role="status" id="status10" style="margin-top:12px"></div>
 <div id="rows10"></div>
 </section>
-<section hidden class="hidePrint" id="cut11"><h2>Cortes y reportes</h2>
+<section hidden class="hidePrint" id="cut11"><h2>Cortes por campus</h2>
 
-<div class="row"><label>Campus receptor<select id="site"></select></label><label>Consulta<select id="mode"><option value="previa">Corte flexible</option><option value="reporte">Reporte por periodo</option></select></label>
+<div class="row"><label>Campus receptor<select id="site"></select></label><label>Consulta<select id="mode"><option value="previa">Vista previa de cierre</option><option value="reporte">Reporte por periodo</option></select></label>
 <label id="startBox" style="display:none">Desde<input type="datetime-local" step="1" id="start"></label>
 <label>Hasta, hora del centro de México<input type="datetime-local" step="1" id="end"></label>
 <button id="load">Consultar</button><button id="now" class="light">Hasta ahora</button></div></section>
@@ -106,6 +106,7 @@ $('login').onsubmit=e=>{e.preventDefault();task(async()=>{
 $('exit').onclick=()=>task(async()=>{try{await api('/auth/v1/logout?scope=local',{})}finally{reset()}})
 function resetView(){data=null;$('results').innerHTML=$('history').innerHTML=''}
 for(let id of ['start','end','site','mode'])$(id).oninput=()=>{resetView();$('startBox').style.display=$('mode').value==='reporte'?'grid':'none'}
+$('site').onchange=()=>{if(page11===7){$('end').value='';if($('mode').value==='previa')task(()=>query())}};
 $('load').onclick=()=>task(()=>query());$('now').onclick=()=>task(async()=>{$('end').value='';await query()})
 async function query(action=$('mode').value,cut=null,note=null,ins=null){
  let params={p_sede:$('site').value,p_accion:action,p_desde:$('start').value||null,p_hasta:$('end').value||null,p_corte:cut,p_nota:note,p_firma:data?.firma||null,p_inscripcion:ins};
@@ -127,28 +128,29 @@ function render(d){
   return '<div class="box"><h3>'+title+'</h3>'+table(['Concepto','Importe'],rows.map(x=>[esc(key==='metodo'?labels[x.etiqueta]:x.etiqueta),money(x.monto)]),'<tfoot><tr><td>Total</td><td>'+money(sum)+'</td></tr></tfoot>')+'</div>'
  }).join('');
  let actions=button('print','Imprimir / PDF','light')+button('csv','Descargar CSV','light');
- if(ok&&d.cantidad&&d.modo==='previa'&&!d.revision&&['caja','superadmin'].includes(d.rol))actions+=button('enviar','Enviar corte a Dirección','ok');
+ if(ok&&d.cantidad&&d.modo==='previa'&&!d.revision&&['caja','superadmin'].includes(d.rol))actions+=button('enviar','Cerrar corte','ok');
  if(can&&review&&!review.propio&&d.estado==='en_revision')actions+=(ok?button('aprobar','Aprobar corte','ok'):'')+button('devolver','Devolver','warn');
- let period=(d.desde?(d.modo==='reporte'?'Desde ':'Después de ')+dt(d.desde):'Desde el primer ingreso')+' hasta '+dt(d.hasta);
+ let period=(d.desde?(d.modo==='reporte'?'Desde ':'Después de ')+dt(d.desde):'Desde '+dt(d.lineas[0]?.instante))+' hasta '+dt(d.hasta);
  let lines=d.lineas.map(x=>[esc(x.folio)+'<br>'+dt(x.instante),esc(x.estudiante)+'<br>'+esc(x.matricula),esc(x.servicio+' · '+x.programa)+'<br>'+esc(x.concepto+' · '+x.periodo),esc(x.carrera)+(can&&!stored&&x.inscripcion?'<br>'+button('carrera','Editar carrera','light',x.inscripcion):''),esc(labels[x.metodo])+'<br>'+esc(x.referencia),esc(x.recibio),esc(labels[d.estado||x.estado]),money(x.capital),money(x.interes),money(x.total)]);
  $('results').innerHTML='<section><h2>'+sites[d.sede]+' · '+esc(labels[d.estado||d.modo])+'</h2><p>'+period+' · Hora del centro de México</p>'+
- (review?'<p>Corte '+esc(d.id)+'<br>Envió '+esc(review.autor)+' · '+dt(review.enviado)+(review.revisor?'<br>Revisó '+esc(review.revisor)+' · '+dt(review.revisado):'')+'<br>'+esc(review.nota)+'</p>':'')+
+ (review?'<p>Corte '+esc(review.folio)+' · '+esc(sites[d.sede])+'<br>Cerró '+esc(review.autor)+' · '+dt(review.enviado)+(review.revisor?'<br>Revisó '+esc(review.revisor)+' · '+dt(review.revisado):'')+'<br>'+esc(review.nota)+(review.declarado!=null?'<br>Recaudado '+money(review.declarado)+' · Efectivo contado '+money(review.efectivo)+' · Diferencia total '+money(review.declarado-total)+' · Diferencia de efectivo '+money(review.efectivo-d.lineas.filter(x=>x.metodo==='efectivo').reduce((n,x)=>n+x.total,0))+'<br>'+esc(review.comentario):'')+'</p>':'')+
  '<div class="big">'+money(total)+' MXN</div><p>'+d.cantidad+' recibos · '+d.lineas.length+' conceptos</p><p class="tag">'+(ok?'Los tres resúmenes coinciden con el total':'Diferencia detectada. Revisa los importes.')+'</p>'+
  (d.modo==='previa'?'<p>Solo incluye ingresos sin corte. El inicio se fija con el último corte aprobado.</p>':'')+
  (d.revision&&!stored?'<p class="hidePrint">Hay un corte en revisión. '+button('ver','Abrir corte','light',d.revision)+'</p>':'')+
  '<div class="row">'+actions+'</div></section><div class="grid">'+groups+'</div><section><h2>Detalle por concepto</h2><p>Un mismo recibo puede incluir varios conceptos. Cada fila muestra únicamente el importe de esa partida.</p>'+table(['Folio y fecha','Estudiante','Programa y concepto','Carrera','Forma y referencia','Recibió','Estado','Capital','Interés','Importe'],lines)+'</section>';
- $('history').innerHTML='<h2>Historial de cortes del campus</h2><p>Último límite aprobado · '+(d.ultimo?dt(d.ultimo):'Sin cierre anterior')+'</p>'+table(['Hasta','Envió','Estado','Revisó','Observación','Total',''],d.hist.map(h=>[dt(h.hasta),esc(h.autor),labels[h.estado],esc(h.revisor),esc(h.nota),money(h.total),button('ver','Consultar','light',h.id)]))
+ $('history').innerHTML='<h2>Concentrado de cortes · '+esc(sites[d.sede])+'</h2><p>Hora del centro de México · Último límite aprobado '+(d.ultimo?dt(d.ultimo):'Sin cierre anterior')+'</p>'+table11(['Corte','Periodo','Cerró','Sistema','Recaudado','Efectivo contado','Diferencia total','Estado','Revisó','Observaciones',''],d.hist.map(h=>['<b>'+esc(h.folio)+'</b>',dt(h.desde)+'<br>'+dt(h.hasta),esc(h.autor)+'<br>'+dt(h.enviado),money(h.total),h.declarado==null?'—':money(h.declarado),h.efectivo==null?'—':money(h.efectivo),h.declarado==null?'—':money(h.declarado-h.total),labels[h.estado],esc(h.revisor),esc(h.comentario)+'<br>'+esc(h.nota),button('ver','Consultar','light',h.id)]))
 }
 function csv(d){
  const amount=n=>(n/100).toFixed(2);
- let rows=[['Campus',sites[d.sede]],['Inicio',dt(d.desde)],['Hasta',dt(d.hasta)],['Estado',labels[d.estado||d.modo]],['Total MXN',amount(d.total)],['Folio','Fecha','Matrícula','Estudiante','Servicio','Programa','Carrera','Concepto','Periodo','Forma','Referencia','Recibió','Estado','Capital','Interés','Importe'],...d.lineas.map(x=>[x.folio,dt(x.instante),x.matricula,x.estudiante,x.servicio,x.programa,x.carrera,x.concepto,x.periodo,x.metodo,x.referencia,x.recibio,labels[d.estado||x.estado],amount(x.capital),amount(x.interes),amount(x.total)])];
+ let rows=[['Campus',sites[d.sede]],['Inicio',dt(d.desde||d.lineas[0]?.instante)],['Hasta',dt(d.hasta)],['Estado',labels[d.estado||d.modo]],['Total MXN',amount(d.total)],['Folio','Fecha','Matrícula','Estudiante','Servicio','Programa','Carrera','Concepto','Periodo','Forma','Referencia','Recibió','Estado','Capital','Interés','Importe'],...d.lineas.map(x=>[x.folio,dt(x.instante),x.matricula,x.estudiante,x.servicio,x.programa,x.carrera,x.concepto,x.periodo,x.metodo,x.referencia,x.recibio,labels[d.estado||x.estado],amount(x.capital),amount(x.interes),amount(x.total)])];
+ const h=d.hist.find(x=>x.id===d.id);if(h)rows.splice(1,0,['Corte',h.folio],['Cerró',h.autor],['Fecha de cierre',dt(h.enviado)],['Recaudado',h.declarado==null?'':amount(h.declarado)],['Efectivo contado',h.efectivo==null?'':amount(h.efectivo)],['Diferencia',h.declarado==null?'':amount(h.declarado-h.total)],['Comentario',h.comentario]);
  for(let [key,title] of sums)rows.push([],[title,'MXN'],...d.grupos.filter(x=>x.tipo===key).map(x=>[x.etiqueta,amount(x.monto)]),['Total',amount(d.total)]);
  let body=rows.map(row=>row.map(x=>{let v=String(x??'');return '"'+(/^\s*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n');
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',body],{type:'text/csv;charset=utf-8'}));a.download='SIP-'+d.sede+'-'+d.hasta.replaceAll(':','-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('panel').onclick=e=>{let b=e.target.closest('[data-act]');if(!b||!data)return;
  let {act,key}=b.dataset;
- if(act==='print')return window.print();if(act==='csv')return csv(data);
+ if(act==='enviar')return iniciarCierre16(data);if(act==='print')return window.print();if(act==='csv')return csv(data);
  if(act==='ver')return task(async()=>{await query('ver',key);window.scrollTo(0,0)});
  if(act==='carrera'){let x=data.lineas.find(y=>y.inscripcion===key);let note=prompt('Carrera de '+x.estudiante+' para esta inscripción. Los cortes enviados conservan su información.',x.carrera==='Sin carrera registrada'?'':x.carrera);if(note?.trim())task(()=>query('carrera',null,note.trim(),key));return}
  let note=act==='devolver'?prompt('Motivo de devolución'):null;
@@ -215,7 +217,7 @@ function base12(){return [['diplomado','inscripcion','Inscripción a diplomado',
 const norm12=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const groupOf=a=>db11.grupos.find(g=>g.id===a.grupo);
 const studentsOf=a=>db11.alumnos.filter(x=>x.matricula===a.matricula);
-const rate12=(a,k)=>db11.personales?.find(p=>p.alumno===a.id&&p.concepto===k);
+const rate12=(a,k)=>db11.personales?.find(p=>p.alumno===a.id&&p.concepto===k&&(!p.fin16||p.fin16>=db11.hoy));
 const groupRate=(a,k)=>db11.tarifas.find(p=>p.grupo===a.grupo&&p.concepto===k);
 const pretty12=d=>d?d.split('-').reverse().join('/'):'—';
 function finder12(){
@@ -242,25 +244,26 @@ function account12(a){
  panel11('Programas del estudiante','<div class="row">'+who+'</div>'+link);
  if($('link12'))$('link12').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.filas=[{matricula:a.matricula,nombre:a.nombre,carrera:d.carrera}];if(confirm('¿Vincular a '+a.nombre+' con '+db11.grupos.find(t=>t.id===d.grupo).programa+'?'))task(async()=>{
  db11=demo11?simulate11('alumnos',d):await api('/rest/v1/rpc/sip12_panel',{p_accion:'alumnos',p_datos:d});show11(5,db11.alumnos.find(x=>x.grupo===d.grupo&&x.matricula===a.matricula).id);$('notice').textContent='Inscripción registrada. Ya puedes configurar los costos.'})};
+ view16(g,a);
  const items=g.servicio==='curso'?['curso','titulacion']:['diplomado','maestria'].includes(g.servicio)?['inscripcion','mensualidad','titulacion']:[g.servicio];
  const form=items.map(k=>{
- const own=rate12(a,k),base=groupRate(a,k),available=db11.catalogo.filter(c=>c.servicio===(k==="titulacion"?"titulacion":g.servicio)&&c.concepto===k&&c.activo),sel=available.find(c=>c.id===own?.catalogo)||available[0],price=own?.importe??base?.unitario??sel?.sugerido,once=k!=='mensualidad',exists=once&&current.some(c=>!c.adicional15&&c.concepto===k);
- return '<div class="entry12"><label class="check"><input type="checkbox" name="use" value="'+k+'" '+(exists||!sel?'disabled':'')+'>'+(k==='titulacion'?'Trámite de titulación':label11(k))+'</label><small>'+(exists?'Ya registrado':own?'Costo individual':base?'Tarifa del grupo':sel?.sugerido?'Precio de catálogo':'Sin costo definido')+'</small>'+(sel?select11('cat'+k,'Concepto',available.map(c=>'<option value="'+c.id+'" '+(sel.id===c.id?'selected':'')+'>'+esc(c.nombre)+(c.sugerido?' · '+money(c.sugerido):'')+'</option>').join('')):'<p>Activa un concepto en el catálogo.</p>')+'<div class="fields">'+input11('cost'+k,'Costo individual (MXN)','number','min="0.01" max="9999999999.99" step="0.01" '+(exists||!sel?'disabled ':'')+'value="'+(price?price/100:'')+'" placeholder="'+(k==='mensualidad'?'Ej. 1200':'Importe en pesos')+'"',false)+input11('due'+k,once?'Vencimiento':'Vencimiento del mes','date',(exists?'disabled ':'')+'min="'+(once?a.fecha:[a.fecha,g.inicio].sort().pop())+'" '+(once?'':'max="'+g.fin+'"'),false)+'</div></div>'
+ const available=db11.catalogo.filter(c=>c.servicio===(k==="titulacion"?"titulacion":g.servicio)&&c.concepto===k&&c.activo),sel=available.find(c=>price16(a,c).base)||available[0],own=sel&&price16(a,sel).own,base=sel&&price16(a,sel).base&&groupRate(a,k),price=sel?price16(a,sel).value:null,once=k!=='mensualidad',exists=once&&current.some(c=>!c.adicional15&&c.concepto===k);
+ return '<div class="entry12"><label class="check"><input type="checkbox" name="use" value="'+k+'" '+(exists||!sel?'disabled':'')+'>'+(k==='titulacion'?'Trámite de titulación':label11(k))+'</label><small>'+(exists?'Ya registrado':own?'Costo individual':base?'Tarifa del grupo':sel?.sugerido?'Precio de catálogo':'Sin costo definido')+'</small>'+(sel?select11('cat'+k,'Concepto',available.map(c=>'<option value="'+c.id+'" '+(sel.id===c.id?'selected':'')+'>'+esc(c.nombre)+(price16(a,c).value?' · '+money(price16(a,c).value):'')+'</option>').join('')):'<p>Activa un concepto en el catálogo.</p>')+'<div class="fields">'+input11('cost'+k,'Costo individual (MXN)','number','min="0.01" max="9999999999.99" step="0.01" '+(exists||!sel?'disabled ':'')+'value="'+(price?price/100:'')+'" placeholder="'+(k==='mensualidad'?'Ej. 1200':'Importe en pesos')+'"',false)+input11('due'+k,once?'Vencimiento':'Vencimiento del mes','date',(exists?'disabled ':'')+'min="'+(once?a.fecha:[a.fecha,g.inicio].sort().pop())+'" '+(once?'':'max="'+g.fin+'"'),false)+'</div></div>'
  }).join('');
  const pro=esc(g.programa)+' · '+label11(g.servicio)+' · '+sites[g.sede]+' · '+esc(g.clave);
  if(admin)work.insertAdjacentHTML('beforeend',panel11('Costos y cargos individuales','<p><b>'+pro+'</b><br><small>Selecciona los conceptos que deseas guardar o aplicar. La mensualidad corresponde al mes de su vencimiento.</small></p>'+
  (g.servicio==='curso'?'<p class="note">Puedes agregar solo titulación o ambos conceptos. El trámite se registra por separado y el estudiante conserva su curso.</p>':'')+
- '<form id="charge12"><div class="grid">'+form+'</div><div id="preview12" class="note"></div><div class="row"><button type="button" id="save12" class="light">Guardar costos sin generar deuda</button><button type="submit" class="ok">Agregar cargos a la cuenta</button></div><p style="margin-top:12px"><small>Los precios individuales quedan fijos para este estudiante y programa. Los siguientes cargos de ese concepto se aplican desde aquí, fuera del lote grupal. Los adeudos previos no se modifican.</small></p></form>'));
+ '<form id="charge12"><div class="grid">'+form+'</div><label>Observación obligatoria para guardar costos<input id="motivo12" maxlength="500" required></label><div id="preview12" class="note"></div><div class="row"><button type="button" id="save12" class="light">Guardar costos sin generar deuda</button><button type="submit" class="ok">Agregar cargos a la cuenta</button></div><p style="margin-top:12px"><small>Los precios individuales quedan fijos para este estudiante y programa. El lote grupal respeta los costos individuales de los conceptos base. Los adeudos previos no se modifican.</small></p></form>'));
  work.insertAdjacentHTML("beforeend",panel11('Movimientos de '+esc(g.programa),'<p>Saldo del programa <b>'+money(debt11(a))+'</b></p>'+table11(['Concepto','Periodo','Vencimiento','Capital','Interés neto','Pagado','Estado','Pendiente'],current.map(c=>[esc(c.etiqueta||label11(c.concepto)),c.periodo==='unico'?'Único':c.periodo,pretty12(c.vencimiento),money(c.capital),money((c.intereses||0)-(c.condonado||0)),money(c.pagado||0),c.saldo===0?'Liquidado':c.vencimiento<db11.hoy?'Vencido':c.vencimiento===db11.hoy?'Vence hoy':'Pendiente',money(c.saldo)]))));
  checkout13(a,g,current);
  if(!admin)return;
  const cf=$('charge12');
  function lines(){return [...cf.querySelectorAll('[name=use]:checked')].map(el=>{
  const k=el.value,vence=cf.elements['due'+k].value||null;
- return {concepto:k,catalogo:cf.elements['cat'+k].value,importe:Math.round(Number(cf.elements['cost'+k].value)*100),vence,periodo:k==='mensualidad'?vence?.slice(0,7):'unico',anterior:rate12(a,k)?.id||null}
+ return {concepto:k,catalogo:cf.elements['cat'+k].value,importe:Math.round(Number(cf.elements['cost'+k].value)*100),vence,periodo:k==='mensualidad'?vence?.slice(0,7):'unico',anterior:price16(a,db11.catalogo.find(c=>c.id===cf.elements["cat"+k].value)).record?.id||null}
  })}
  function preview(){let t=sum(lines(),'importe');$('preview12').innerHTML='Cargos seleccionados <b>'+money(t)+'</b> &nbsp; · &nbsp; Saldo total si los aplicas <b>'+money(balance+t)+'</b>'}
- cf.oninput=e=>{if(e.target.name!=='use'){let k=e.target.name.replace(/^(cost|due|cat)/,'');if(e.target.name.startsWith('cat')){const pick=db11.catalogo.find(c=>c.id===e.target.value);cf.elements['cost'+k].value=pick.sugerido?pick.sugerido/100:''}if(cf.querySelector('[type=checkbox][value="'+k+'"]').disabled)return;cf.querySelector('[value="'+k+'"][type=checkbox]').checked=true}preview()};preview();
+ cf.oninput=e=>{if(e.target.id==='motivo12')return;if(e.target.name!=='use'){let k=e.target.name.replace(/^(cost|due|cat)/,'');if(e.target.name.startsWith('cat')){const pick=db11.catalogo.find(c=>c.id===e.target.value);cf.elements['cost'+k].value=price16(a,pick).value?price16(a,pick).value/100:''}if(cf.querySelector('[type=checkbox][value="'+k+'"]').disabled)return;cf.querySelector('[value="'+k+'"][type=checkbox]').checked=true}preview()};preview();
  function save(apply){const ls=lines();if(!ls.length)throw Error('Selecciona al menos un concepto disponible.');
  for(let l of ls){
  if(!l.importe||l.importe<1||l.importe>999999999999)throw Error('Indica el costo de '+label11(l.concepto));
@@ -270,14 +273,14 @@ function account12(a){
  return (async()=>{if(demo11){
   db11.personales??=[];
   for(let l of ls){db11.personales=db11.personales.filter(p=>p.alumno!==a.id||p.concepto!==l.concepto);db11.personales.push({...l,id:'p'+l.concepto,alumno:a.id});if(apply)db11.cargos.push({...l,etiqueta:db11.catalogo.find(c=>c.id===l.catalogo).nombre,alumno:a.id,capital:l.importe,saldo:l.importe,vencimiento:l.vence})}
- }else db11=await api('/rest/v1/rpc/sip12_panel',{p_accion:apply?'aplicar12':'precios12',p_datos:{alumno:a.id,lineas:ls}});
+ }else db11=await api('/rest/v1/rpc/sip12_panel',{p_accion:apply?'aplicar12':'precios12',p_datos:{alumno:a.id,lineas:ls,motivo:$('motivo12').value}});
  show11(5,a.id);$('notice').textContent=(demo11?'Ejemplo · ':'')+(apply?'Cargos agregados por '+money(sum(ls,'importe'))+'. No se registró ningún pago.':'Costos guardados. El saldo no cambió.')})()
  }
  cf.onsubmit=e=>{e.preventDefault();task(()=>save(true))};$('save12').onclick=()=>{if(cf.reportValidity())task(()=>save(false))}
 }
 
 const names11={curso:'Curso',diplomado:'Diplomado',maestria:'Maestría',titulacion:'Titulación',inscripcion:'Inscripción',mensualidad:'Mensualidad',semanal:'Semanal',sabatina:'Sabatina',unico:'Pago único'};
-const menu11=[['Inicio','M3 10L12 3L21 10V21H14V14H10V21H3Z'],['Programas y grupos','M2 9L12 4L22 9L12 14Z M6 11V17Q12 21 18 17V11M22 9V16'],['Estudiantes','M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M2 21Q2 14 9 14T16 21M19 8V14M16 11H22'],['Tarifas','M3 4H13L22 13L13 22L3 12ZM9 9A1 1 0 1 0 7 9A1 1 0 1 0 9 9'],['Generar cargos','M5 3H19V21H5ZM8 8H16M8 12H16M8 16H12'],['Estado de cuenta','M4 3H20V21H4ZM8 16V12M12 16V7M16 16V10'],['Buscar pagos','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L22 22'],['Cortes y reportes','M3 4H21V20H3ZM3 10H21M9 10V20']];
+const menu11=[['Inicio','M3 10L12 3L21 10V21H14V14H10V21H3Z'],['Programas y grupos','M2 9L12 4L22 9L12 14Z M6 11V17Q12 21 18 17V11M22 9V16'],['Estudiantes','M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M2 21Q2 14 9 14T16 21M19 8V14M16 11H22'],['Tarifas','M3 4H13L22 13L13 22L3 12ZM9 9A1 1 0 1 0 7 9A1 1 0 1 0 9 9'],['Generar cargos','M5 3H19V21H5ZM8 8H16M8 12H16M8 16H12'],['Estado de cuenta','M4 3H20V21H4ZM8 16V12M12 16V7M16 16V10'],['Buscar pagos','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L22 22'],['Cortes por campus','M3 4H21V20H3ZM3 10H21M9 10V20']];
 menu11.push(["Catálogo de conceptos","M4 3H20V21H4ZM8 8H16M8 12H16M8 16H16"]);
 menu11.push(["Cobrar","M3 5H21V19H3ZM3 10H21M7 15H11"]);
 let db11,profile11,active11='',page11=0;
@@ -296,7 +299,7 @@ function debt11(a){return db11.cargos.filter(c=>c.alumno===a.id).reduce((s,c)=>s
 function nav11(){ $('nav11').innerHTML=(['caja','superadmin'].includes(profile11.rol)?[9,0,1,2,8,3,4,5,6,7]:[0,1,2,8,3,4,5,6,7]).map(i=>[...menu11[i],i]).map(([n,path,i])=>(i===1?'<p>Gestión académica</p>':i===4?'<p>Finanzas</p>':'')+'<button data-to="'+i+'" class="'+(page11===i?'current':'')+'"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+n+'</button>').join('') }
 async function init11(f){
  profile11=f;document.body.classList.add('on');page11=0;active11='';db11=null;$('notice').textContent='';nav11();
- try{db11=demo11?sample11():await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});active11=db11.grupos[0]?.id||'';show11(['superadmin','caja'].includes(f.rol)?9:0)}
+ try{db11=demo11?sample11():await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});if(!db11.version16){db11=null;throw Error('Instala el paso 16 en Supabase.')}active11=db11.grupos[0]?.id||'';show11(['superadmin','caja'].includes(f.rol)?9:0)}
  catch(err){show11(0);throw err}
 }
 function show11(i,key=''){
@@ -304,11 +307,11 @@ function show11(i,key=''){
  $('finder').hidden=i!==6;$('cut11').hidden=i!==7;$('cash11').hidden=i!==7;
  window.scrollTo(0,0);
  if(i===9){show14(key);return}
- if(i===8){if(db11)catalog12();else $("work").textContent="Instala el paso 12 en Supabase.";return}
+ if(i===8){if(db11)catalog12();else $("work").textContent="Instala el paso 16 en Supabase.";return}
  if(i>=6){
  if(demo11){$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;$('work').innerHTML=panel11(menu11[i][0],'<p>Los pagos y cortes reales están disponibles al iniciar sesión en Caja. Los pagos simulados se borran al recargar.</p>'+btn11('Volver al inicio',0));return}
- if(i===7){resetView();$('end').value='';task(()=>query())}return}
- if(!db11){$('work').innerHTML=panel11('Panel administrativo','<p>Revisa que el paso 12 esté instalado. Puedes seguir usando la búsqueda de pagos y los cortes.</p>'+btn11('Buscar pagos',6)+btn11('Cortes',7));return}
+ if(i===7){$('mode').value='previa';$('startBox').style.display='none';resetView();$('end').value='';task(()=>query())}return}
+ if(!db11){$('work').innerHTML=panel11('Panel administrativo','<p>Revisa que el paso 16 esté instalado. Puedes seguir usando la búsqueda de pagos y los cortes.</p>'+btn11('Buscar pagos',6)+btn11('Cortes',7));return}
  const {grupos,alumnos,cargos,tarifas,hoy}=db11,admin=profile11.rol==='superadmin',canAdd=admin||profile11.rol==='director',canCharge=admin||profile11.rol==='caja';
  if(key&&i!==5)active11=key;
  if(i===5){
@@ -331,13 +334,13 @@ function show11(i,key=''){
  if(i===2){
  html=(canAdd?panel11('Inscribir estudiantes',form11('alumnos','<div class="fields">'+input11('fecha','Fecha de inscripción','date','value="'+hoy+'"')+select11('tipo','Forma de captura',opt11('uno','Individual')+opt11('lote','Pegar desde Excel'))+'</div><div class="fields" id="one11">'+input11('matricula','Matrícula')+input11('nombre','Nombre completo')+input11('carrera','Carrera de origen','text','list="carreras"')+'<datalist id="carreras">'+['Administración','Derecho','Finanzas y Contaduría Pública','Mercadotecnia','Criminología y Criminalística','Pedagogía','Psicología','Ingeniería Industrial','Ingeniería en Sistemas Computacionales'].map(x=>opt11(x,x)).join('')+'</datalist></div><label hidden id="many11">Copia tres columnas de Excel sin encabezados en este orden: matrícula, nombre completo y carrera.<textarea name="lote" rows="5" disabled required></textarea></label>','Inscribir en el grupo')):'')+panel11('Estudiantes del grupo',table11(['Matrícula','Nombre','Carrera','Saldo',''],list.map(a=>[esc(a.matricula),esc(a.nombre),esc(a.carrera),money(debt11(a)),btn11('Abrir cuenta',5,a.id,'light')+(['caja','superadmin'].includes(profile11.rol)?' '+btn11('Cobrar',9,a.id,'ok'):'')])),btn11('Tarifas',3))
  }
- if(i===3){
- let choices=(['curso','titulacion'].includes(g.servicio)?[g.servicio]:['inscripcion','mensualidad']).filter(k=>!rates.some(r=>r.concepto===k));
- const amt=(name,title,req=false)=>input11(name,title,'number','min=".01" step=".01"',req);
- html=panel11('Tarifas de la generación',table11(['Concepto','Promoción','Ordinario','Extemporáneo','Vigente hoy'],rates.map(t=>[label11(t.concepto),t.promo?money(t.promo*100)+' hasta '+t.finpromo:'—',money(t.ordinario*100)+(t.finord?' hasta '+t.finord:''),t.extra?money(t.extra*100):'—',money(t.unitario)])),btn11('Generar cargos',4))+
- (admin&&choices.length?panel11('Registrar tarifa',form11('tarifa','<p>Los precios se comparten entre los grupos del mismo programa, generación y ciclo. Los importes son en pesos mexicanos.</p><div class="fields">'+select11('concepto','Concepto',options11(choices))+amt('ordinario','Precio ordinario',true)+'</div><details><summary>Promoción y precio extemporáneo opcionales</summary><div class="fields">'+amt('promo','Precio promocional')+input11('finpromo','Último día de promoción','date','',false)+amt('extra','Precio extemporáneo')+input11('finord','Último día ordinario','date','',false)+'</div></details><br>','Guardar tarifa')):'')
- }
- if(i===4)html=panel11('Generar cargos',!canCharge?'<p>Solo Caja y superadministración generan cargos.</p>':!list.length?btn11('Inscribir estudiantes',2):!rates.length?btn11('Registrar tarifa',3):form11('cargos','<p>Marca una persona o selecciona todo el grupo. El importe se determina con la tarifa vigente al generar el cargo.</p><div class="fields">'+select11('concepto','Concepto',options11(rates.map(t=>t.concepto)))+'<div id="dates11"></div></div><label class="check"><input type="checkbox" id="all11">Seleccionar todo el grupo</label>'+table11(['Incluir','Estudiante','Matrícula','Saldo actual'],list.map(a=>['<input type="checkbox" aria-label="Seleccionar '+esc(a.nombre)+'" name="ids" value="'+a.id+'">',esc(a.nombre),esc(a.matricula),money(debt11(a))]))+'<div id="amount11" class="note"></div>','Revisar y generar cargos'));
+ if(i===3){view16(g);return}
+
+
+
+
+
+ if(i===4)html=panel11('Generar cargos',!canCharge?'<p>Solo Caja y superadministración generan cargos.</p>':!list.length?btn11('Inscribir estudiantes',2):!rates.length?btn11('Registrar tarifa',3):form11('cargos','<p>Marca una persona o selecciona todo el grupo. El importe se determina con la tarifa vigente al generar el cargo.</p><div class="fields">'+select11('concepto','Concepto',options11(rates.map(t=>t.concepto)))+'<div id="dates11"></div></div><label class="check"><input type="checkbox" id="all11">Seleccionar todo el grupo</label>'+table11(['Incluir','Estudiante','Matrícula','Importe a generar'],list.map(a=>['<input type="checkbox" aria-label="Seleccionar '+esc(a.nombre)+'" name="ids" value="'+a.id+'">',esc(a.nombre),esc(a.matricula),money(debt11(a))]))+'<div id="amount11" class="note"></div>','Revisar y generar cargos'));
  if(i===5){
  const a=list.find(x=>x.id===key)||list[0];
  html=panel11('Estado de cuenta',a?select11('account','Estudiante',list.map(x=>opt11(x.id,x.matricula+' · '+x.nombre)).join(''))+'<div class="note">Saldo pendiente en este grupo<div class="big">'+money(debt11(a))+'</div></div>'+table11(['Concepto','Periodo','Vencimiento','Capital original','Saldo'],cargos.filter(c=>c.alumno===a.id).map(c=>[label11(c.concepto),c.periodo==='unico'?'Único':c.periodo,c.vencimiento,money(c.capital),money(c.saldo)])):'<p>El grupo todavía no tiene estudiantes.</p>',btn11('Ver grupo',2));
@@ -352,9 +355,9 @@ function show11(i,key=''){
  if(i===2)el.tipo.onchange=()=>{const bulk=el.tipo.value==='lote';$('one11').hidden=bulk;$('many11').hidden=!bulk;el.lote.disabled=!bulk;$('one11').querySelectorAll('input').forEach(x=>x.disabled=bulk)};
  const rate=()=>rates.find(t=>t.concepto===el.concepto.value);
  if(i===4){
- const personal=()=>{form.querySelectorAll('[name=ids]').forEach(x=>{x.disabled=!!rate12({id:x.value},el.concepto.value);if(x.disabled)x.checked=false;x.closest('tr').style.opacity=x.disabled?'.5':'1'});};
- $('all11').closest('label').insertAdjacentHTML('afterend','<small>Las casillas desactivadas indican costos individuales. Aplica esos cargos desde el expediente.</small>');
- const recalc=()=>{personal();const n=form.querySelectorAll('[name=ids]:checked').length;$('amount11').textContent=n+' estudiantes × '+money(rate().unitario)+' = '+money(rate().unitario*n)+' MXN';$('all11').checked=n>0&&n===form.querySelectorAll('[name=ids]:enabled').length};
+ const individual=id=>db11.catalogo.find(c=>c.concepto===el.concepto.value&&db11.bases16.some(t=>t.grupo===g.id&&t.catalogo===c.id));const amount16=id=>price16({id,grupo:g.id},individual(id)).value;
+ const total16=ids=>ids.reduce((z,id)=>z+amount16(id),0);
+ const recalc=()=>{const ids=[...form.querySelectorAll('[name=ids]:checked')].map(x=>x.value);form.querySelectorAll('[name=ids]').forEach(x=>{x.closest('tr').lastElementChild.textContent=money(amount16(x.value))});$('amount11').textContent=ids.length+' estudiantes · Total '+money(total16(ids))+' MXN';$('all11').checked=ids.length===list.length};
  const dates=()=>{$('dates11').innerHTML=el.concepto.value==='mensualidad'?input11('periodo','Mes','month','min="'+g.inicio.slice(0,7)+'" max="'+g.fin.slice(0,7)+'"')+(g.modalidad==='sabatina'?'<small>Vence el segundo sábado, salvo ajuste de calendario.</small>':input11('fecha','Fecha del calendario semanal','date','',admin)):input11('fecha','Fecha de vencimiento','date');recalc()};
  el.concepto.onchange=dates;dates();$('all11').onchange=()=>form.querySelectorAll('[name=ids]').forEach(x=>x.checked=!x.disabled&&$('all11').checked);form.onchange=recalc
  }
@@ -367,7 +370,7 @@ function show11(i,key=''){
  if(!d.filas.length||d.filas.some(x=>!x.nombre||!x.matricula||!x.carrera||/^matr[ií]cula$/i.test(x.matricula)))throw Error('Revisa las tres columnas y retira los encabezados.');
  delete d.lote;msg='¿Inscribir a '+d.filas.length+' estudiante(s) en '+g.clave+'?'}
  if(op==='tarifa'){if(!!d.promo!==!!d.finpromo||!!d.extra!==!!d.finord||d.finpromo&&d.finord&&d.finpromo>=d.finord)throw Error('Revisa los precios y sus fechas límite.');msg='¿Guardar la tarifa de '+label11(d.concepto)+' en '+g.programa+' · '+g.generacion+' · '+g.ciclo+'?'}
- if(op==='cargos'){d.ids=fd.getAll('ids');if(!d.ids.length)throw Error('Selecciona al menos un estudiante.');d.unitario=rate().unitario;d.periodo=d.periodo||'unico';msg='¿Generar '+d.ids.length+' cargos de '+label11(d.concepto)+' en '+g.clave+' por un total de '+money(d.unitario*d.ids.length)+'? Se registrarán como adeudos.'}
+ if(op==='cargos'){d.ids=fd.getAll('ids');if(!d.ids.length)throw Error('Selecciona al menos un estudiante.');d.unitario=rate().unitario;d.periodo=d.periodo||'unico';msg='¿Generar '+d.ids.length+' cargos de '+label11(d.concepto)+' en '+g.clave+' por un total de '+money(total16(d.ids))+'? Se registrarán como adeudos.'}
  if(!confirm(msg))return;
  db11=demo11?simulate11(op,d):await api('/rest/v1/rpc/sip12_panel',{p_accion:op,p_datos:d});active11=db11.seleccion||active11;
  show11(op==='grupo'||op==='alumnos'?2:op==='tarifa'?3:5,op==='cargos'?d.ids[0]:'');
@@ -437,7 +440,7 @@ function sheet(r){
 const print13=document.createElement('dialog');print13.id='ticket13';document.body.appendChild(print13);
 function receipt13(d){
  const c=d.conceptos[0];
- const r={name:d.nombre,id:d.matricula,campus:d.campus_receptor,origin:c.campus_grupo,group:c.grupo,generation:c.generacion,program:c.programa,method:labels[d.metodo]||d.metodo,reference:d.referencia,date:d.fecha,time:d.hora,cashier:d.recibio,folio:d.folio,lines:d.conceptos.map(x=>[x.etiqueta||label11(x.concepto),x.periodo==='unico'?'Único':x.periodo,x.capital_centavos,x.interes_centavos])};
+ const r={name:d.nombre,id:d.matricula,campus:d.campus_receptor,origin:c.campus_grupo,group:c.grupo,generation:c.generacion,program:c.programa,method:labels[d.metodo]||d.metodo,reference:d.referencia,date:d.fecha,time:d.hora,cashier:nombreRecibo16(d.recibio),folio:d.folio,lines:d.conceptos.map(x=>[x.etiqueta||label11(x.concepto),x.periodo==='unico'?'Único':x.periodo,x.capital_centavos,x.interes_centavos])};
  const combine14=k=>[...new Set(d.conceptos.map(v=>v[k]))].join(' / ');
  r.origin=combine14('campus_grupo');r.group=combine14('grupo');r.generation=combine14('generacion');r.program=combine14('programa');
  if(new Set(d.conceptos.map(x=>x.grupo)).size>1)r.lines.forEach((l,i)=>l[1]+=' · '+d.conceptos[i].grupo);
@@ -523,10 +526,10 @@ function show14(key){
  const rows=db11.cargos.filter(x=>x.alumno===student.id);
  const old=rows.filter(x=>x.saldo>0&&!cart.some(l=>l.old===x)).map(x=>({old:x,name:x.etiqueta||label11(x.concepto),k:x.concepto,amount:x.saldo,txt:'Pendiente · '+(x.etiqueta||label11(x.concepto))+' · '+(x.periodo==='unico'?'':x.periodo+' · ')+money(x.saldo)}));
  const fresh=db11.catalogo.filter(x=>x.activo).sort((a,b)=>Number(b.servicio===g.servicio)-Number(a.servicio===g.servicio)).map(x=>{
-  const personal=rate12(student,x.concepto),own=personal?.catalogo===x.id||(!personal?.catalogo&&x.servicio===g.servicio)?personal:null;
-  const amt=own?.importe??(x.servicio===g.servicio?groupRate(student,x.concepto)?.unitario:null)??x.sugerido;
-  const used=x.concepto!=='mensualidad'&&(rows.some(r=>r.catalogo?r.catalogo===x.id:r.concepto===x.concepto&&(x.servicio===g.servicio||x.concepto==='titulacion'))||cart.some(l=>l.inscripcion===student.id&&l.catalogo===x.id));
-  return {name:x.nombre,k:x.concepto,id:x.id,service:x.servicio,amount:amt,used,blocked:used||(!admin&&!amt),txt:x.nombre+' · '+label11(x.servicio)+(used?' · Ya registrado':amt?' · '+money(amt):' · Sin precio')}
+  const amt=price16(student,x).value;
+
+  const used=x.concepto!=='mensualidad'&&(rows.some(r=>r.catalogo?r.catalogo===x.id:r.concepto===x.concepto&&(price16(student,x).base||x.concepto==='titulacion'))||cart.some(l=>l.inscripcion===student.id&&l.catalogo===x.id));
+  return {name:x.nombre,k:x.concepto,id:x.id,service:x.servicio,amount:amt,used,blocked:used||!amt,txt:x.nombre+' · '+label11(x.servicio)+(used?' · Ya registrado':amt?' · '+money(amt):' · Sin precio')}
  });
  options=old.concat(fresh.filter(x=>!x.used),fresh.filter(x=>x.used));
  $('pick14').innerHTML=select11('choice','Concepto a pagar · Todo el catálogo',options.map((x,i)=>opt11(i,x.txt)).join('')||opt11('','Sin conceptos disponibles'));
@@ -537,11 +540,11 @@ function show14(key){
  $('error14').textContent='';
  const o=options[Number(E.choice.value)];
  $('plus14').disabled=!o||!!o.blocked||cart.length>=4;
- if(!o||o.blocked){$('fields14').innerHTML='<p class="note">'+(!o?'Revisa el recibo o selecciona otro programa.':o.used?'Este concepto ya se registró. Si hay saldo, elige la opción Pendiente.':'Solicita a superadministración que guarde el precio en Catálogo de conceptos.')+'</p>';return}
+ if(!o||o.blocked){$('fields14').innerHTML='<p class="note">'+(!o?'Revisa el recibo o selecciona otro programa.':o.used?'Este concepto ya se registró. Si hay saldo, elige la opción Pendiente.':'Define el importe en Tarifas o ajusta la tarifa en la cuenta del alumno.')+'</p>';return}
  const existing=o.old,monthly=o.k==='mensualidad',lo=monthly?[student.fecha,g.inicio].sort().pop():student.fecha;
  let date=db11.hoy<lo?lo:db11.hoy;
  if(monthly&&date>g.fin)date=g.fin;
- $('fields14').innerHTML=(existing?'<p class="note">Adeudo registrado · Vence '+pretty12(existing.vencimiento)+' · '+money(existing.saldo)+'</p>':'<div class="fields">'+pesos('cost','Costo del concepto (MXN)',o.amount,!admin)+input11('due',monthly?'Vencimiento del mes a pagar':'Fecha de vencimiento','date','min="'+lo+'" value="'+date+'" '+(monthly?'max="'+g.fin+'"':''))+'</div>')+
+ $('fields14').innerHTML=(existing?'<p class="note">Adeudo registrado · Vence '+pretty12(existing.vencimiento)+' · '+money(existing.saldo)+'</p>':'<div class="fields">'+pesos('cost','Costo del concepto (MXN)',o.amount,true)+input11('due',monthly?'Vencimiento del mes a pagar':'Fecha de vencimiento','date','min="'+lo+'" value="'+date+'" '+(monthly?'max="'+g.fin+'"':''))+'</div>')+
  '<div class="fields">'+pesos('amount','Importe que paga hoy (MXN)',o.amount)+'</div><small id="rest14"></small>';
  if(!existing)E.cost.oninput=()=>{E.amount.value=E.cost.value;remain()};
  function remain(){let left=(existing?existing.saldo:cent(E.cost.value))-cent(E.amount.value);$('rest14').textContent=(left>0?'Quedará pendiente '+money(left):left<0?'El pago excede el saldo del concepto.':'Pago completo del concepto.')+(existing?.interes_pendiente?' Se cubrirá primero el interés pendiente de '+money(existing.interes_pendiente)+'.':'')}
@@ -618,6 +621,110 @@ async function download14(r,one,button){
  const offset=size;put('xref\n0 6\n0000000000 65535 f \n'+indexes.slice(1).map(i=>String(i).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+offset+'\n%%EOF\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'application/pdf'}));a.download=r.folio+(one?'_Estudiante':'_Tres_copias')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }catch{alert('No fue posible crear el PDF. Usa Imprimir y selecciona Guardar como PDF. El pago ya fue registrado.')}finally{button.disabled=false}
+}
+
+function price16(a,c){
+ const base=db11.bases16.some(t=>t.grupo===a.grupo&&t.catalogo===c.id);
+ const rate=base?groupRate(a,c.concepto):null;
+ const fixed=db11.especiales16.find(t=>t.grupo===a.grupo&&t.catalogo===c.id);
+ const record=db11.personales.find(t=>t.alumno===a.id&&t.concepto===c.concepto&&(t.catalogo===c.id||(!t.catalogo&&base)));
+ const own=record&&(!record.fin16||record.fin16>=db11.hoy)?record:null;
+ const general=rate?.unitario??fixed?.importe??c.sugerido;
+ return {base,rate,own,record,general,value:own?.importe??general,source:own?'Individual':rate||fixed?'Generación':c.sugerido?'Catálogo':'Sin tarifa'}
+}
+function view16(g,a=null){
+ const W=$('work'),role=profile11.rol,dir=role==='director',cash=['superadmin','caja'].includes(role);
+ if(!db11.version16){W.insertAdjacentHTML('beforeend',panel11('Tarifas','Instala el paso 16 en Supabase y vuelve a ingresar.'));return}
+ const target=a||{grupo:g.id},actions=[];
+ function button(t,fn,style='light'){return '<button type="button" class="'+style+'" data-s16="'+(actions.push(fn)-1)+'">'+esc(t)+'</button>'}
+ const fmt=n=>n?money(n):'—';
+ function edit(op,title,subtitle,params,value,rate,max){
+ const modal=document.createElement('dialog');modal.className='edit16';
+ document.body.appendChild(modal);
+ const field=(key,label,v,type='number')=>input11(key,label,type,(type==='number'?'min="0.01" step="0.01" max="'+(max?max/100:9999999999.99)+'" ':'')+'value="'+esc(v??'')+'"',key==='importe'||key==='motivo');
+ const resolve=['autorizar16','rechazar16'].includes(op);
+ modal.innerHTML='<form><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p>'+
+ (value!==undefined?field('importe',max?'Importe a condonar (MXN)':'Tarifa ordinaria (MXN)',value?value/100:''):'')+
+ (rate?'<details '+(rate.promo||rate.extra?'open':'')+'><summary>Promoción y precio extemporáneo</summary><div class="fields">'+field('promo','Promoción',rate.promo)+field('finpromo','Hasta',''+(rate.finpromo||''),'date')+field('extra','Extemporáneo',rate.extra)+field('finord','Último día ordinario',rate.finord,'date')+'</div></details>':'')+
+ (op==='personal16'?field('fin16','Vigente hasta (opcional)','', 'date')+'<small>Al terminar la vigencia vuelve a aplicar la tarifa general.</small>':'')+
+ (op==='fecha16'?input11('fecha','Nuevo vencimiento del mismo periodo','date','value="'+esc(params.antes)+'"'):'')+
+ (['personal16','fecha16','restaurar16'].includes(op)?select11('razon','Motivo',opt11('','Selecciona un motivo')+['Beca','Descuento especial','Promoción con fecha particular','Cambio de fecha','Otro'].map(r=>opt11(r,r)).join('')):'')+
+ (resolve?'<label>Comentario obligatorio de Dirección<textarea name="motivo" rows="4" maxlength="500" required style="display:block;width:100%;font:inherit;padding:10px"></textarea></label>':input11('motivo','Observación obligatoria','text','maxlength="440" placeholder="Explica el motivo"'))+
+ '<p id="error16" role="alert" style="color:#a33124"></p><div class="row"><button type="button" class="light">Cancelar</button><button class="ok">'+esc(op==='autorizar16'?'Autorizar y aplicar':op==='rechazar16'?'Rechazar solicitud':op==='solicitar16'?'Enviar a Dirección':'Guardar cambio')+'</button></div></form>';
+ modal.onclose=()=>modal.remove();modal.querySelector('button').onclick=()=>modal.close();
+ modal.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,d={grupo:g.id,...params};
+ for(const [k,v] of new FormData(f))d[k]=v.trim()||null;
+ if(!d.motivo){$('error16').textContent='El motivo es obligatorio.';return}
+ if(d.razon)d.motivo=d.razon+' · '+d.motivo;if(d.importe)d.importe=Math.round(100*Number(d.importe));
+ const save=f.querySelector('.ok');save.disabled=true;
+ try{
+ db11=await api('/rest/v1/rpc/sip12_panel',{p_accion:op,p_datos:d});modal.close();show11(a?5:3,a?.id||g.id);
+ $('notice').textContent=({fecha16:'Vencimiento actualizado. Se conservaron los recargos.',autorizar16:'Condonación aplicada y llave utilizada.',rechazar16:'Solicitud rechazada. Se conserva el recargo.',solicitar16:'Solicitud enviada. El saldo se mantiene hasta la autorización.'})[op]||'Tarifa actualizada para cargos nuevos. Los adeudos anteriores se conservan.'
+ }catch(err){$('error16').textContent=err.message;save.disabled=false}
+ };modal.showModal()
+ }
+ const cats=db11.catalogo.filter(c=>c.activo).sort((x,y)=>Number(y.servicio===g.servicio)-Number(x.servicio===g.servicio));
+ const rows=cats.map(c=>{
+ const {base,own,general,value,source,rate}=price16(target,c);
+ const params={catalogo:c.id,alumno:a?.id,anterior:price16(target,c).record?.id||null};
+ const caption=c.nombre+' · '+(a?a.nombre+' · '+a.matricula:g.programa+' · '+g.generacion+' · '+g.ciclo);
+ let controls=(a?dir||cash:role==='superadmin')?button(a?'Ajustar':value?'Editar':'Definir',()=>edit(a?'personal16':'general16',a?'Ajuste individual':'Tarifa de la generación',caption,params,rate&&!a?rate.ordinario*100:value||null,!a&&base?(rate||{}):null)):'';
+ if(a&&own&&(cash||dir))controls+=' '+button('Restaurar',()=>edit('restaurar16','Restaurar tarifa general',caption+' · '+fmt(general),params));
+ const name='<b>'+esc(c.nombre)+'</b><br><small>'+esc(label11(c.servicio))+(base?' · Base del grupo':'')+'</small>';
+ return a?[name,fmt(general),'<b>'+fmt(value)+'</b>',source+(own?'<br><small>'+esc(own.autor)+' · '+esc(own.motivo)+(own.fin16?'<br>Hasta '+pretty12(own.fin16):'')+'</small>':''),controls]:[name,rate?.promo?money(rate.promo*100)+' hasta '+pretty12(rate.finpromo):'—',rate?money(rate.ordinario*100)+(rate.finord?' hasta '+pretty12(rate.finord):''):fmt(value),rate?.extra?money(rate.extra*100):'—','<b>'+fmt(value)+'</b><br><small>'+source+'</small>',controls]
+ });
+ let body=panel11(a?'Tarifas de '+esc(a.nombre):'Tarifas de la generación','<p>'+(a?'Los ajustes solo se aplican a cargos nuevos de esta inscripción. Restaurar vuelve al precio general.':'Los cambios aplican a todos los grupos del programa, generación y ciclo seleccionados. Los conceptos base admiten cargos en grupo. Los demás están disponibles en Cobrar.')+'</p>'+table11(a?['Concepto','General','Alumno','Origen','']:['Concepto','Promoción','Ordinario','Extemporáneo','Vigente hoy',''],rows),a?btn11('Ver grupo',3,g.id):btn11('Generar cargos',4));
+ const members=a?[a]:members11(g),charges=db11.cargos.filter(x=>members.some(y=>y.id===x.alumno));
+ const requests=db11.llaves16.filter(l=>charges.some(c=>c.cargo_id===l.cargo));
+ const describe=c=>{const m=members.find(x=>x.id===c.alumno);return m.nombre+' · '+m.matricula+' · '+(c.etiqueta||label11(c.concepto))+' · '+c.periodo};
+ if(a){
+ const pending=charges.filter(c=>c.capital_pendiente>0);
+ if(pending.length&&(cash||dir))body+=panel11('Fechas de pago',table11(['Cargo','Vencimiento',''],pending.map(c=>[esc(describe(c)),pretty12(c.vencimiento),button('Cambiar fecha',()=>edit('fecha16','Cambiar fecha',describe(c)+' · Los recargos ya registrados se conservan.',{cargo:c.cargo_id,antes:c.vencimiento}))])));
+ const due=charges.filter(c=>c.interes_pendiente>0);
+ body+=panel11('Recargos pendientes',due.length?table11(['Concepto','Recargo pendiente','Acción'],due.map(c=>{
+ const n=c.interes_pendiente,waiting=requests.some(r=>r.cargo===c.cargo_id&&['pendiente','abierta'].includes(r.estado));
+ return [esc(describe(c)),money(n),waiting?'En revisión':cash?button('Solicitar llave',()=>edit('solicitar16','Solicitar condonación',describe(c)+' · Pendiente '+money(n),{cargo:c.cargo_id},n,null,n)):'Solo consulta']
+ })):'<p>Sin recargos pendientes.</p>')
+ }else{
+ body+=panel11('Tarifas por estudiante','<label>Buscar por nombre o matrícula<input type="search" id="filter16" placeholder="Buscar estudiante"></label><div id="members16"></div>')
+ }
+ if(requests.length)body=panel11('Llaves de Dirección · '+requests.filter(r=>r.estado==='pendiente').length+' pendientes',table11(['Estudiante y cargo','Importe solicitado','Solicitud','Resolución',''],requests.map(r=>{
+ const c=charges.find(x=>x.cargo_id===r.cargo),title=describe(c)+' · '+money(r.importe)+' · '+r.motivo,params={cargo:r.cargo,llave:r.id};
+ return [esc(describe(c)),money(r.importe),esc(r.solicita)+'<br>'+esc(r.motivo),esc(r.estado)+'<br>'+esc(r.director||'')+' '+esc(r.comentario||''),dir&&r.estado==='pendiente'?button('Autorizar',()=>edit('autorizar16','Autorizar condonación',title,params),'ok')+' '+button('Rechazar',()=>edit('rechazar16','Rechazar solicitud',title,params)):'']
+ })))+body;
+ const wrap=document.createElement('div');wrap.innerHTML=body;W.appendChild(wrap);
+ wrap.onclick=e=>{const b=e.target.closest('[data-s16]');if(b)actions[b.dataset.s16]()};
+ if(!a){
+ const render=()=>{$('members16').innerHTML=table11(['Estudiante','Tarifas aplicables',''],members.filter(m=>norm12(m.nombre+' '+m.matricula).includes(norm12($('filter16').value))).map(m=>[esc(m.nombre)+'<br>'+esc(m.matricula),cats.map(c=>{const p=price16(m,c);return p.value&&(p.base||p.own||p.source==='Generación')?esc(c.nombre)+' · '+money(p.value)+(p.own?' <span class="tag">Individual</span>':''):''}).filter(Boolean).join('<br>')||'Consultar catálogo',btn11('Abrir cuenta',5,m.id)]))};$('filter16').oninput=render;render()
+ }
+}
+function nombreRecibo16(nombre){
+ const words=String(nombre||'').trim().split(/\s+/);
+ if(words.length<2)return words.join(' ');
+ const surnames=[];
+ for(let j=0;j<2&&words.length>1;j++){
+ const last=words.pop();let short=last[0].toUpperCase()+'.';
+ while(words.length>1&&/^(de|del|la|las|los|y|san|santa)$/i.test(words.at(-1)))short=words.pop()+' '+short;
+ surnames.unshift(short)
+ }
+ return [...words,...surnames].join(' ')
+}
+function iniciarCierre16(d){
+ const cash=d.lineas.filter(x=>x.metodo==='efectivo').reduce((n,x)=>n+x.total,0);
+ const modal=document.createElement('dialog');modal.className='edit16';document.body.appendChild(modal);
+ modal.innerHTML='<form><h2>Cerrar corte · '+esc(sites[d.sede])+'</h2><p>'+esc(d.nombre)+'<br>'+dt(d.desde||d.lineas[0].instante)+' — '+dt(d.hasta)+'</p><div class="note">Total del sistema <b>'+money(d.total)+'</b><br>Efectivo esperado <b>'+money(cash)+'</b><br>Otros medios '+money(d.total-cash)+'</div>'+
+ input11('declarado','Total recaudado por todos los medios (MXN)','number','min="0" step=".01"')+
+ input11('efectivo','Efectivo contado en caja (MXN)','number','min="0" step=".01"')+
+ '<p id="diff16" aria-live="polite"></p>'+input11('comentario','Observación de cierre','text','maxlength="500" placeholder="Obligatoria si hay diferencias"',false)+
+ '<div class="row"><button type="button" class="light">Cancelar</button><button class="ok">Cerrar y enviar a Dirección</button></div></form>';
+ const f=modal.querySelector('form');modal.onclose=()=>modal.remove();f.querySelector('button').onclick=()=>modal.close();
+ const values=()=>({declarado:Math.round(f.declarado.value*100),efectivo:Math.round(f.efectivo.value*100),comentario:f.comentario.value.trim()});
+ f.oninput=()=>{const v=values();f.comentario.required=v.declarado!==d.total||v.efectivo!==cash;$('diff16').textContent='Diferencia total '+money(v.declarado-d.total)+' · Diferencia en efectivo '+money(v.efectivo-cash)};
+ f.onsubmit=e=>{e.preventDefault();const v=values();if(v.efectivo>v.declarado){$('diff16').textContent='El efectivo supera lo recaudado.';return}
+ if(f.comentario.required&&!v.comentario){$('diff16').textContent='Explica la diferencia.';return}
+ if(!confirm('¿Cerrar el corte de '+sites[d.sede]+' por '+money(v.declarado)+' y enviarlo a revisión?'))return;
+ modal.close();task(async()=>{await query('enviar',null,JSON.stringify(v));$('end').value='';window.scrollTo(0,0)})};modal.showModal()
 }
 
 const demo11=false;
