@@ -4,7 +4,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
-#setup{max-width:560px;margin:4vh auto}#setup label,#ready{margin:16px 0}#setup input{width:100%;min-width:0}#setup h2{margin-top:14px}#setup section{padding:clamp(16px,4vw,32px);box-shadow:0 12px 32px #1234510d}[hidden]{display:none!important} .entry12{border:1px solid #c9dce6;border-radius:12px;padding:16px;background:#f7fbff}.entry12 .fields{margin-bottom:0!important}.entry12 .check{font-size:17px!important}.entry12 small{display:block;margin:6px 0 10px 26px}#work .entry12 input:disabled{opacity:.5}#work .hero{padding:17px 22px}#work .hero h1{font-size:25px}#work .hero p{margin-bottom:6px}#work .stats section{padding:13px 18px}#work .stats section:nth-child(2) b{color:#ac4916}#work summary{line-height:1.5}#work .row button{white-space:normal}#work .hero button{background:white;color:#123451}#lookup12 input{max-width:100%}</style>
+#setup{max-width:560px;margin:4vh auto}#setup label,#ready{margin:16px 0}#setup input{width:100%;min-width:0}#setup h2{margin-top:14px}#setup section{padding:clamp(16px,4vw,32px);box-shadow:0 12px 32px #1234510d}[hidden]{display:none!important} .entry12{border:1px solid #c9dce6;border-radius:12px;padding:16px;background:#f7fbff}.entry12 .fields{margin-bottom:0!important}.entry12 .check{font-size:17px!important}.entry12 small{display:block;margin:6px 0 10px 26px}#work .entry12 input:disabled{opacity:.5}#work .hero{padding:17px 22px}#work .hero h1{font-size:25px}#work .hero p{margin-bottom:6px}#work .stats section{padding:13px 18px}#work .stats section:nth-child(2) b{color:#ac4916}#work summary{line-height:1.5}#work .row button{white-space:normal}#work .hero button{background:white;color:#123451}#lookup12 input{max-width:100%}#ticket13{width:min(94vw,880px);max-height:94vh;padding:14px;border:none;border-radius:12px;color:#12365b}#ticket13::backdrop{background:#062443aa}#ticket13 .row{position:sticky;top:0;background:white;padding:10px}#sheet13 svg{width:100%;height:auto}#pay13 .scroll input[type=checkbox]{width:20px;height:20px}#pay13 input:disabled{background:#edf1f4;color:#61778a}
+ @media print{ @page recibo{size:letter portrait;margin:0} body.printing13{page:recibo;overflow:visible;margin:0;padding:0}body.printing13>header,body.printing13>main,#ticket13 .row{display:none!important}#ticket13[open]{display:block;position:static;overflow:visible;margin:0;padding:0;border:0;max-height:none;max-width:none;width:100%;page:recibo}#ticket13::backdrop{display:none}#sheet13 svg{display:block;width:8.48in;height:10.97in} }</style>
 <style>
 body{background:#f1f5f9;color:#14324b;font-family:Inter,"Segoe UI",Arial,sans-serif}header{border:0}main{width:min(96%,1480px)}
 body.on header{display:none}body.on main{padding:0 0 0 243px;width:100%}#panel{padding:24px 3%;max-width:1550px;margin:auto}
@@ -32,6 +33,18 @@ textarea{padding:12px;border:1px solid #b8cbda;border-radius:8px;font:inherit}#s
 @media(max-width:900px){body.on main{padding:0}aside{position:static;width:auto;padding:12px;margin:-15px -3.2% 15px}.brand{margin:0 0 10px}.brand img{width:42px;height:42px}.brand strong{font-size:19px}aside p{display:none}nav{display:flex;overflow:auto;gap:6px}nav button{width:auto;padding:9px;font-size:14px}#panel{padding-top:15px}.hero svg{opacity:.22;width:75%}.hero p{max-width:100%}}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stats section{padding:12px;margin-bottom:6px}.stats section:last-child{grid-column:1/-1;margin-bottom:14px}#work section:not(.hero){padding:15px}.hero h1{font-size:23px}.hero{padding:18px}.hero svg{display:none}.row>*{min-width:0}#work .fields{grid-template-columns:1fr}}
 @media print{aside,#selector,#demoBar,#notice{display:none!important}body.on main,#panel{padding:0}}
+</style>
+<style>
+#work .client14{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(110deg,#093455,#006e72);color:white;padding:20px 24px}
+#work .client14 div:first-child{flex:1}#work .client14 small{color:#b6f2ee;display:block}#work .client14 h2{margin:3px 0}#work .client14 b{font-size:21px}
+.pos14{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:16px}
+.pos14>div{min-width:0}.pos14 form{display:grid;gap:13px;min-width:0}.pos14 form>*{min-width:0}.pos14 fieldset{border:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pos14 legend{font-size:13px;font-weight:650;margin-bottom:7px}
+#work .pos14 fieldset label{display:flex;align-items:center;gap:6px;border:1px solid #cedde6;border-radius:9px;padding:12px 7px;cursor:pointer}#work .pos14 fieldset label:has(:checked){background:#e1f7f3;border-color:#008f83;color:#00564c}
+#work .pos14 input[type=radio]{width:15px;margin:0;accent-color:#007467}#work .pos14 .fields{margin:0 0 6px;grid-template-columns:1fr 1fr}
+.price14{color:white;background:#092e50;border-radius:12px;padding:16px 20px}.price14 span{color:#afebdf;font-size:14px}.price14 strong{display:block;font-size:32px;font-variant-numeric:tabular-nums}
+#changeDue{color:#006355;font-size:19px;font-weight:bold}.pos14 button.ok{padding:14px}#work .pos14 button:disabled{cursor:default;opacity:.55}.line14{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e1e7ec;margin-bottom:12px;padding-bottom:12px}.line14 div{flex:1;min-width:120px}
+#error14{color:#912c12}#error14:empty,#changeDue:empty{display:none}#ticket13 .row{z-index:1;justify-content:center}nav button[data-to="9"]{background:#007569;color:white}nav button[data-to="9"].current{background:#007569}
+@media(max-width:1070px){.pos14{grid-template-columns:1fr}}@media(max-width:540px){#work .pos14 .fields{grid-template-columns:1fr}#work .client14{display:grid;gap:10px}#ticket13 .row button{font-size:12px;padding:8px}#choices14 th:nth-child(2),#choices14 td:nth-child(2){display:none}}
 </style>
 <header><div>UTI &nbsp; / &nbsp; SISTEMA INTEGRAL DE PAGOS<h1>Panel administrativo</h1>Apaxco · Tlaxcoapan · Atotonilco</div></header>
 <main><p id="msg" role="status"></p>
@@ -70,7 +83,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n/100);
 const dt=x=>x?x.slice(0,19).replace('T',' '):'Primer ingreso';
 let token='',data,busy=false;
-function reset(){document.body.classList.remove('on');db11=null;$('work').innerHTML=$('selector').innerHTML='';$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;findForm.reset();clear10();$('campus10').innerHTML='';token='';data=null;$('panel').hidden=true;$('login').hidden=false;$('results').innerHTML=$('history').innerHTML=$('identity').textContent='';$('pwd').value=''}
+function reset(){payment14=null;last13='';uuid13='';document.body.classList.remove('on');db11=null;$('work').innerHTML=$('selector').innerHTML='';$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;findForm.reset();clear10();$('campus10').innerHTML='';token='';data=null;$('panel').hidden=true;$('login').hidden=false;$('results').innerHTML=$('history').innerHTML=$('identity').textContent='';$('pwd').value=''}
 async function api(path,body){
  
  let r=await fetch(URL_SIP+path,{method:'POST',headers:{apikey:CLAVE_PUBLICA,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},redirect:"error",body:JSON.stringify(body)});
@@ -164,7 +177,7 @@ function paint10({cantidad,pagina,filas}){
  $('status10').textContent=cantidad+(cantidad===1?' recibo':' recibos')+' · Página '+pagina+' de '+pages+' · Hora del centro de México';
  const cash=v=>v==null?'Sin detalle':money(v);
  let rows=filas.map(x=>[
- '<b>'+esc(x.folio)+'</b><br><small>Consecutivo '+esc(x.consecutivo)+'</small>',
+ '<b>'+esc(x.folio)+'</b><br><button type="button" class="light" data-ticket="'+esc(x.folio)+'">Ver recibo</button><br><small>Consecutivo '+esc(x.consecutivo)+'</small>',
  esc(dt(x.fecha)),esc(x.estudiante)+'<br><small>'+esc(x.matricula)+'</small>',
  esc(sites[x.sede]),esc(labels[x.metodo])+'<br>'+esc(x.referencia),esc(x.recibio),esc(labels[x.estado]),
  '<details><summary style="cursor:pointer;color:#00655f;font-weight:700">Ver detalle</summary>'+x.detalle.map(v=>'<p style="min-width:175px"><b>'+esc(v.programa)+'</b><br>'+esc(v.concepto)+' · '+esc(v.periodo)+'<br>Capital '+cash(v.capital)+'<br>Interés '+cash(v.interes)+'<br>Importe '+cash(v.importe)+'</p>').join('')+'</details>',cash(x.total)
@@ -210,7 +223,7 @@ function finder12(){
  function lookup(){
  const terms=norm12($('q12').value.trim()).split(/\s+/);
  const unique=[...new Map(db11.alumnos.map(a=>[a.matricula,a])).values()].filter(a=>terms.every(t=>norm12(a.nombre+' '+a.matricula).includes(t)));
- $('matches12').innerHTML=unique.length?'<p style="margin:12px 0">'+unique.length+' coincidencias</p>'+table11(['Estudiante','Programas activos','Saldo total',''],unique.map(a=>['<b>'+esc(a.nombre)+'</b><br>'+esc(a.matricula),studentsOf(a).map(x=>esc(groupOf(x).programa)).join(' · '),money(studentsOf(a).reduce((s,x)=>s+debt11(x),0)),btn11('Abrir cuenta',5,a.id,'ok')])):'<p class="note">Sin coincidencias en tus grupos activos.</p>'
+ $('matches12').innerHTML=unique.length?'<p style="margin:12px 0">'+unique.length+' coincidencias</p>'+table11(['Estudiante','Programas activos','Saldo total',''],unique.map(a=>['<b>'+esc(a.nombre)+'</b><br>'+esc(a.matricula),studentsOf(a).map(x=>esc(groupOf(x).programa)).join(' · '),money(studentsOf(a).reduce((s,x)=>s+debt11(x),0)),btn11('Abrir cuenta',5,a.id,'light')+(['caja','superadmin'].includes(profile11.rol)?' '+btn11('Cobrar',9,a.id,'ok'):'')])):'<p class="note">Sin coincidencias en tus grupos activos.</p>'
  }
  $('lookup12').onsubmit=e=>{e.preventDefault();lookup()};
  $('q12').oninput=()=>{if($('q12').value.trim())lookup();else $('matches12').innerHTML=''};
@@ -225,20 +238,21 @@ function account12(a){
  const who=all.map(i=>{let t=groupOf(i);return '<button type="button" class="'+(i.id===a.id?'ok':'light')+'" data-to="5" data-k="'+i.id+'">'+esc(t.programa)+' · '+esc(t.clave)+' · '+money(debt11(i))+'</button>'}).join('');
  const link=canAdd?'<details class="note"><summary>+ Vincular a otro programa o diplomado</summary>'+(options.length?'<form id="link12"><div class="fields">'+select11('grupo','Grupo de destino',options.map(t=>opt11(t.id,label11(t.servicio)+' · '+t.programa+' · '+sites[t.sede]+' · '+t.clave)).join(''))+input11('fecha','Fecha de inscripción','date','value="'+db11.hoy+'"')+input11('carrera','Carrera','text','value="'+esc(a.carrera)+'"')+'</div><button class="ok">Vincular estudiante</button></form>':'<p>Primero crea el grupo de destino. Se conservará la inscripción actual.</p>')+(admin?btn11('Crear otro grupo',1):'')+'</details>':'';
  const stats=[['Total pendiente',balance],['Vencido',sum(lineas.filter(c=>c.vencimiento<db11.hoy),'saldo')],['Pagos aplicados',sum(lineas,'pagado')]];
- work.innerHTML='<section class="hero"><div class="eyebrow">Cuenta del estudiante · '+esc(a.matricula)+'</div><h1>'+esc(a.nombre)+'</h1><p>'+esc(a.carrera)+' · '+all.length+' programa(s) · Saldos de inscripciones activas al '+pretty12(db11.hoy)+'</p>'+btn11('Buscar otro estudiante',0)+'</section><div class="stats">'+stats.map(([n,v])=>'<section><small>'+n+'</small><b>'+money(v)+'</b></section>').join('')+'</div>'+
+ work.innerHTML='<section class="hero"><div class="eyebrow">Cuenta del estudiante · '+esc(a.matricula)+'</div><h1>'+esc(a.nombre)+'</h1><p>'+esc(a.carrera)+' · '+all.length+' programa(s) · Saldos de inscripciones activas al '+pretty12(db11.hoy)+'</p>'+btn11('Buscar otro estudiante',0)+(['caja','superadmin'].includes(profile11.rol)?' '+btn11('Cobrar',9,a.id,'ok'):'')+'</section><div class="stats">'+stats.map(([n,v])=>'<section><small>'+n+'</small><b>'+money(v)+'</b></section>').join('')+'</div>'+
  panel11('Programas del estudiante','<div class="row">'+who+'</div>'+link);
  if($('link12'))$('link12').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.filas=[{matricula:a.matricula,nombre:a.nombre,carrera:d.carrera}];if(confirm('¿Vincular a '+a.nombre+' con '+db11.grupos.find(t=>t.id===d.grupo).programa+'?'))task(async()=>{
  db11=demo11?simulate11('alumnos',d):await api('/rest/v1/rpc/sip12_panel',{p_accion:'alumnos',p_datos:d});show11(5,db11.alumnos.find(x=>x.grupo===d.grupo&&x.matricula===a.matricula).id);$('notice').textContent='Inscripción registrada. Ya puedes configurar los costos.'})};
- const items=['diplomado','maestria'].includes(g.servicio)?['inscripcion','mensualidad']:[g.servicio];
+ const items=g.servicio==='curso'?['curso','titulacion']:['diplomado','maestria'].includes(g.servicio)?['inscripcion','mensualidad']:[g.servicio];
  const form=items.map(k=>{
- const own=rate12(a,k),base=groupRate(a,k),available=db11.catalogo.filter(c=>c.servicio===g.servicio&&c.concepto===k&&c.activo),sel=available.find(c=>c.id===own?.catalogo)||available[0],price=own?.importe??base?.unitario??sel?.sugerido,once=k!=='mensualidad',exists=once&&current.some(c=>c.concepto===k);
- return '<div class="entry12"><label class="check"><input type="checkbox" name="use" value="'+k+'" '+(exists||!sel?'disabled':'')+'>'+label11(k)+'</label><small>'+(exists?'Ya registrado':own?'Costo individual':base?'Tarifa del grupo':sel?.sugerido?'Precio de catálogo':'Sin costo definido')+'</small>'+(sel?select11('cat'+k,'Concepto',available.map(c=>'<option value="'+c.id+'" '+(sel.id===c.id?'selected':'')+'>'+esc(c.nombre)+(c.sugerido?' · '+money(c.sugerido):'')+'</option>').join('')):'<p>Activa un concepto en el catálogo.</p>')+'<div class="fields">'+input11('cost'+k,'Costo individual (MXN)','number','min="0.01" max="9999999999.99" step="0.01" '+(exists||!sel?'disabled ':'')+'value="'+(price?price/100:'')+'" placeholder="'+(k==='mensualidad'?'Ej. 1200':'Importe en pesos')+'"',false)+input11('due'+k,once?'Vencimiento':'Vencimiento del mes','date',(exists?'disabled ':'')+'min="'+(once?a.fecha:[a.fecha,g.inicio].sort().pop())+'" '+(once?'':'max="'+g.fin+'"'),false)+'</div></div>'
+ const own=rate12(a,k),base=groupRate(a,k),available=db11.catalogo.filter(c=>c.servicio===(k==="titulacion"?"titulacion":g.servicio)&&c.concepto===k&&c.activo),sel=available.find(c=>c.id===own?.catalogo)||available[0],price=own?.importe??base?.unitario??sel?.sugerido,once=k!=='mensualidad',exists=once&&current.some(c=>c.concepto===k);
+ return '<div class="entry12"><label class="check"><input type="checkbox" name="use" value="'+k+'" '+(exists||!sel?'disabled':'')+'>'+(k==='titulacion'?'Trámite de titulación':label11(k))+'</label><small>'+(exists?'Ya registrado':own?'Costo individual':base?'Tarifa del grupo':sel?.sugerido?'Precio de catálogo':'Sin costo definido')+'</small>'+(sel?select11('cat'+k,'Concepto',available.map(c=>'<option value="'+c.id+'" '+(sel.id===c.id?'selected':'')+'>'+esc(c.nombre)+(c.sugerido?' · '+money(c.sugerido):'')+'</option>').join('')):'<p>Activa un concepto en el catálogo.</p>')+'<div class="fields">'+input11('cost'+k,'Costo individual (MXN)','number','min="0.01" max="9999999999.99" step="0.01" '+(exists||!sel?'disabled ':'')+'value="'+(price?price/100:'')+'" placeholder="'+(k==='mensualidad'?'Ej. 1200':'Importe en pesos')+'"',false)+input11('due'+k,once?'Vencimiento':'Vencimiento del mes','date',(exists?'disabled ':'')+'min="'+(once?a.fecha:[a.fecha,g.inicio].sort().pop())+'" '+(once?'':'max="'+g.fin+'"'),false)+'</div></div>'
  }).join('');
  const pro=esc(g.programa)+' · '+label11(g.servicio)+' · '+sites[g.sede]+' · '+esc(g.clave);
  if(admin)work.insertAdjacentHTML('beforeend',panel11('Costos y cargos individuales','<p><b>'+pro+'</b><br><small>Selecciona los conceptos que deseas guardar o aplicar. La mensualidad corresponde al mes de su vencimiento.</small></p>'+
- (g.servicio==='curso'?'<p class="note">Este grupo está registrado como curso. Para cobrar inscripción y mensualidad de diplomado, vincula al estudiante a un grupo de diplomado.</p>':'')+
+ (g.servicio==='curso'?'<p class="note">Puedes agregar solo titulación o ambos conceptos. El trámite se registra por separado y el estudiante conserva su curso.</p>':'')+
  '<form id="charge12"><div class="grid">'+form+'</div><div id="preview12" class="note"></div><div class="row"><button type="button" id="save12" class="light">Guardar costos sin generar deuda</button><button type="submit" class="ok">Agregar cargos a la cuenta</button></div><p style="margin-top:12px"><small>Los precios individuales quedan fijos para este estudiante y programa. Los siguientes cargos de ese concepto se aplican desde aquí, fuera del lote grupal. Los adeudos previos no se modifican.</small></p></form>'));
  work.insertAdjacentHTML("beforeend",panel11('Movimientos de '+esc(g.programa),'<p>Saldo del programa <b>'+money(debt11(a))+'</b></p>'+table11(['Concepto','Periodo','Vencimiento','Capital','Interés neto','Pagado','Estado','Pendiente'],current.map(c=>[esc(c.etiqueta||label11(c.concepto)),c.periodo==='unico'?'Único':c.periodo,pretty12(c.vencimiento),money(c.capital),money((c.intereses||0)-(c.condonado||0)),money(c.pagado||0),c.saldo===0?'Liquidado':c.vencimiento<db11.hoy?'Vencido':c.vencimiento===db11.hoy?'Vence hoy':'Pendiente',money(c.saldo)]))));
+ checkout13(a,g,current);
  if(!admin)return;
  const cf=$('charge12');
  function lines(){return [...cf.querySelectorAll('[name=use]:checked')].map(el=>{
@@ -265,6 +279,7 @@ function account12(a){
 const names11={curso:'Curso',diplomado:'Diplomado',maestria:'Maestría',titulacion:'Titulación',inscripcion:'Inscripción',mensualidad:'Mensualidad',semanal:'Semanal',sabatina:'Sabatina',unico:'Pago único'};
 const menu11=[['Inicio','M3 10L12 3L21 10V21H14V14H10V21H3Z'],['Programas y grupos','M2 9L12 4L22 9L12 14Z M6 11V17Q12 21 18 17V11M22 9V16'],['Estudiantes','M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M2 21Q2 14 9 14T16 21M19 8V14M16 11H22'],['Tarifas','M3 4H13L22 13L13 22L3 12ZM9 9A1 1 0 1 0 7 9A1 1 0 1 0 9 9'],['Generar cargos','M5 3H19V21H5ZM8 8H16M8 12H16M8 16H12'],['Estado de cuenta','M4 3H20V21H4ZM8 16V12M12 16V7M16 16V10'],['Buscar pagos','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L22 22'],['Cortes y reportes','M3 4H21V20H3ZM3 10H21M9 10V20']];
 menu11.push(["Catálogo de conceptos","M4 3H20V21H4ZM8 8H16M8 12H16M8 16H16"]);
+menu11.push(["Cobrar","M3 5H21V19H3ZM3 10H21M7 15H11"]);
 let db11,profile11,active11='',page11=0;
 const label11=k=>names11[k]||k;
 const btn11=(text,to,key='',css='light')=>'<button type="button" class="'+css+'" data-to="'+to+'" data-k="'+esc(key)+'">'+esc(text)+'</button>';
@@ -278,19 +293,20 @@ function form11(action,body,text){return '<form data-submit="'+action+'">'+body+
 function group11(){return db11.grupos.find(g=>g.id===active11)}
 function members11(g){return db11.alumnos.filter(a=>a.grupo===g.id)}
 function debt11(a){return db11.cargos.filter(c=>c.alumno===a.id).reduce((s,c)=>s+c.saldo,0)}
-function nav11(){ $('nav11').innerHTML=[0,1,2,8,3,4,5,6,7].map(i=>[...menu11[i],i]).map(([n,path,i])=>(i===1?'<p>Gestión académica</p>':i===4?'<p>Finanzas</p>':'')+'<button data-to="'+i+'" class="'+(page11===i?'current':'')+'"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+n+'</button>').join('') }
+function nav11(){ $('nav11').innerHTML=(['caja','superadmin'].includes(profile11.rol)?[9,0,1,2,8,3,4,5,6,7]:[0,1,2,8,3,4,5,6,7]).map(i=>[...menu11[i],i]).map(([n,path,i])=>(i===1?'<p>Gestión académica</p>':i===4?'<p>Finanzas</p>':'')+'<button data-to="'+i+'" class="'+(page11===i?'current':'')+'"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+n+'</button>').join('') }
 async function init11(f){
  profile11=f;document.body.classList.add('on');page11=0;active11='';db11=null;$('notice').textContent='';nav11();
- try{db11=demo11?sample11():await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});active11=db11.grupos[0]?.id||'';show11(0)}
+ try{db11=demo11?sample11():await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});active11=db11.grupos[0]?.id||'';show11(['superadmin','caja'].includes(f.rol)?9:0)}
  catch(err){show11(0);throw err}
 }
 function show11(i,key=''){
  page11=i;nav11();$('notice').textContent='';$('work').innerHTML='';$('selector').hidden=true;
  $('finder').hidden=i!==6;$('cut11').hidden=i!==7;$('cash11').hidden=i!==7;
  window.scrollTo(0,0);
+ if(i===9){show14(key);return}
  if(i===8){if(db11)catalog12();else $("work").textContent="Instala el paso 12 en Supabase.";return}
  if(i>=6){
- if(demo11){$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;$('work').innerHTML=panel11(menu11[i][0],'<p>Los pagos y cortes reales están disponibles al iniciar sesión en Caja. Esta demostración solo genera adeudos de ejemplo.</p>'+btn11('Volver al inicio',0));return}
+ if(demo11){$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;$('work').innerHTML=panel11(menu11[i][0],'<p>Los pagos y cortes reales están disponibles al iniciar sesión en Caja. Los pagos simulados se borran al recargar.</p>'+btn11('Volver al inicio',0));return}
  if(i===7){resetView();$('end').value='';task(()=>query())}return}
  if(!db11){$('work').innerHTML=panel11('Panel administrativo','<p>Revisa que el paso 12 esté instalado. Puedes seguir usando la búsqueda de pagos y los cortes.</p>'+btn11('Buscar pagos',6)+btn11('Cortes',7));return}
  const {grupos,alumnos,cargos,tarifas,hoy}=db11,admin=profile11.rol==='superadmin',canAdd=admin||profile11.rol==='director',canCharge=admin||profile11.rol==='caja';
@@ -313,7 +329,7 @@ function show11(i,key=''){
  $('selector').hidden=false;$('selector').innerHTML='<label>Grupo seleccionado<select id="group11">'+grupos.map(x=>opt11(x.id,sites[x.sede]+' · '+x.programa+' · '+x.generacion+' · '+x.clave)).join('')+'</select></label><span class="tag">'+list.length+' estudiantes</span>';
  $('group11').value=g.id;$('group11').onchange=e=>{active11=e.target.value;show11(i)};
  if(i===2){
- html=(canAdd?panel11('Inscribir estudiantes',form11('alumnos','<div class="fields">'+input11('fecha','Fecha de inscripción','date','value="'+hoy+'"')+select11('tipo','Forma de captura',opt11('uno','Individual')+opt11('lote','Pegar desde Excel'))+'</div><div class="fields" id="one11">'+input11('matricula','Matrícula')+input11('nombre','Nombre completo')+input11('carrera','Carrera de origen','text','list="carreras"')+'<datalist id="carreras">'+['Administración','Derecho','Finanzas y Contaduría Pública','Mercadotecnia','Criminología y Criminalística','Pedagogía','Psicología','Ingeniería Industrial','Ingeniería en Sistemas Computacionales'].map(x=>opt11(x,x)).join('')+'</datalist></div><label hidden id="many11">Copia tres columnas de Excel sin encabezados en este orden: matrícula, nombre completo y carrera.<textarea name="lote" rows="5" disabled required></textarea></label>','Inscribir en el grupo')):'')+panel11('Estudiantes del grupo',table11(['Matrícula','Nombre','Carrera','Saldo',''],list.map(a=>[esc(a.matricula),esc(a.nombre),esc(a.carrera),money(debt11(a)),btn11('Abrir cuenta',5,a.id,'ok')])),btn11('Tarifas',3))
+ html=(canAdd?panel11('Inscribir estudiantes',form11('alumnos','<div class="fields">'+input11('fecha','Fecha de inscripción','date','value="'+hoy+'"')+select11('tipo','Forma de captura',opt11('uno','Individual')+opt11('lote','Pegar desde Excel'))+'</div><div class="fields" id="one11">'+input11('matricula','Matrícula')+input11('nombre','Nombre completo')+input11('carrera','Carrera de origen','text','list="carreras"')+'<datalist id="carreras">'+['Administración','Derecho','Finanzas y Contaduría Pública','Mercadotecnia','Criminología y Criminalística','Pedagogía','Psicología','Ingeniería Industrial','Ingeniería en Sistemas Computacionales'].map(x=>opt11(x,x)).join('')+'</datalist></div><label hidden id="many11">Copia tres columnas de Excel sin encabezados en este orden: matrícula, nombre completo y carrera.<textarea name="lote" rows="5" disabled required></textarea></label>','Inscribir en el grupo')):'')+panel11('Estudiantes del grupo',table11(['Matrícula','Nombre','Carrera','Saldo',''],list.map(a=>[esc(a.matricula),esc(a.nombre),esc(a.carrera),money(debt11(a)),btn11('Abrir cuenta',5,a.id,'light')+(['caja','superadmin'].includes(profile11.rol)?' '+btn11('Cobrar',9,a.id,'ok'):'')])),btn11('Tarifas',3))
  }
  if(i===3){
  let choices=(['curso','titulacion'].includes(g.servicio)?[g.servicio]:['inscripcion','mensualidad']).filter(k=>!rates.some(r=>r.concepto===k));
@@ -359,6 +375,248 @@ function show11(i,key=''){
  })}
 }
 $('nav11').onclick=$('work').onclick=e=>{let b=e.target.closest('[data-to]');if(b&&!busy)show11(Number(b.dataset.to),b.dataset.k)};
+
+const mx=n=>'$'+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const total=r=>r.lines.reduce((a,x)=>a+x[2]+x[3],0);
+function words(cents){
+ const units='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
+ function num(n){
+ if(n<30)return units[n];
+ if(n<100)return ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'][Math.floor(n/10)]+(n%10?' y '+num(n%10):'');
+ if(n===100)return 'cien';
+ if(n<1000)return ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'][Math.floor(n/100)]+(n%100?' '+num(n%100):'');
+ if(n<1000000)return (n<2000?'mil':ap(num(Math.floor(n/1000)))+' mil')+(n%1000?' '+num(n%1000):'');
+ return (n<2000000?'un millón':ap(num(Math.floor(n/1000000)))+' millones')+(n%1000000?' '+num(n%1000000):'');
+ }
+ const ap=t=>t.replace(/veintiuno$/,'veintiún').replace(/uno$/,'un');
+ let n=Math.floor(cents/100);return (ap(num(n))+(n&&n%1000000===0?' de':'')+(n===1?' peso ':' pesos ')+String(cents%100).padStart(2,'0')+'/100 M.N.').toUpperCase()
+}
+const escapeXML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function sheet(r){
+ const navy='#092f54',teal='#006d71',sub='#36516a',line='#b1c5d1';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="8.5in" height="11in" viewBox="0 0 612 792" font-family="Liberation Sans,Arial,sans-serif">';
+ const rect=(x,y,w,h,c)=>svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+ const txt=(x,y,t,size=9,color=navy,bold=true,anchor='start',max=560)=>{
+ const width=Array.from(String(t)).reduce((a,v)=>a+('iIl !.:,|1'.includes(v)?.32:('MWÓÁÚ'.includes(v)?.95:/[A-Z0-9]/.test(v)?.72:.57)),0);
+ svg+='<text x="'+x+'" y="'+y+'" font-size="'+Math.min(size,max/Math.max(1,width)).toFixed(2)+'" font-weight="'+(bold?'bold':'normal')+'" text-anchor="'+anchor+'" fill="'+color+'">'+escapeXML(t)+'</text>'};
+ const pair=(x,y,k,v,w)=>{txt(x,y,k,7,teal);txt(x,y+11,v,9,navy,true,'start',w)};
+ for(let j=0;j<3;j++){
+ svg+='<g transform="translate(0 '+(j*264)+')">';
+ rect(24,17,3,42,teal);
+ svg+='<image x="31" y="15" width="47" height="47" xlink:href="'+document.querySelector('.brand img').src+'"/>';
+ txt(86,29,'UNIVERSIDAD TECNOLÓGICA INTERNACIONAL',12,navy,true,'start',327);
+ txt(86,43,'Campus receptor · '+r.campus,10,teal,true,'start',190);
+ txt(86,55,'Pago del '+r.date+'   |   '+r.time+' h   ·   Hora del centro de México',8,sub,false,'start',319);
+ rect(419,15,169,15,navy);rect(419,30,169,30,'#eaf2f7');
+ txt(503.5,25.6,'RECIBO DE PAGO',8.5,'white',true,'middle');
+ txt(503.5,43,r.folio,12,navy,true,'middle',162);
+ txt(503.5,55,['ALUMNO','DIRECCIÓN REGIONAL','CAMPUS'][j],8.2,teal,true,'middle');
+ rect(24,64,564,1,teal);
+ pair(26,74,'ESTUDIANTE',r.name,205);pair(239,74,'MATRÍCULA',r.id,99);pair(345,74,'CAMPUS DEL GRUPO',r.origin,130);pair(482,74,'GRUPO / GENERACIÓN',r.group+' / '+r.generation,105);
+ pair(26,98,'PROGRAMA',r.program,311);pair(345,98,'FORMA DE PAGO',r.method,129);pair(482,98,'REFERENCIA',r.reference||'—',104);
+ rect(24,115,564,15,navy);
+ for(const [x,lab,a] of [[31,'CONCEPTO'],[190,'PERIODO'],[379,'CAPITAL',1],[473,'INTERÉS',1],[580,'IMPORTE',1]])txt(x,125.6,lab,7.7,'white',true,a?'end':'start');
+ let h=34/r.lines.length;
+ r.lines.forEach(([item,period,cap,fee],i)=>{
+ const y=130+h*i,b=y+h*.71,z=Math.min(h*.68,9.5);
+ rect(24,y,564,h,i%2?'#edf4f7':'#f7fafb');txt(31,b,item,z,navy,true,'start',151);txt(190,b,period,z,navy,false,'start',104);
+ [cap,fee,cap+fee].forEach((a,k)=>txt([379,473,580][k],b,mx(a),z,navy,k===2,'end',81))
+ });
+ rect(24,164,564,.65,line);txt(26,176,'IMPORTE CON LETRA',7,teal);txt(26,188,words(total(r)),8,navy,true,'start',357);
+ rect(392,166,196,27,teal);txt(401,183,'TOTAL MXN',8.5,'white');txt(579,184,mx(total(r)),14,'white',true,'end',116);
+ txt(26,205,'RECIBIÓ EN CAJA',7,teal);txt(26,217,r.cashier,9,navy,true,'start',169);
+ rect(222,217,151,.7,sub);rect(425,217,150,.7,sub);
+ txt(298,228,'Firma de quien recibe',8,sub,false,'middle');txt(500,228,'Firma del estudiante',8,sub,false,'middle');
+ if(demo11)txt(26,229,'MUESTRA · SIN VALOR DE PAGO',7.5,'#903e26');
+ txt(26,243,'Este recibo ampara únicamente los conceptos indicados. Conserva tu ejemplar para aclaraciones sobre pagos o adeudos anteriores.',7.65,sub,false,'start',556);
+ if(j<2)svg+='<path d="M16 264H596" stroke="#768e9b" stroke-width=".65" stroke-dasharray="4 3"/>';
+ svg+='</g>';
+ }
+ return svg+'</svg>'
+}
+const print13=document.createElement('dialog');print13.id='ticket13';document.body.appendChild(print13);
+function receipt13(d){
+ const c=d.conceptos[0];
+ const r={name:d.nombre,id:d.matricula,campus:d.campus_receptor,origin:c.campus_grupo,group:c.grupo,generation:c.generacion,program:c.programa,method:labels[d.metodo]||d.metodo,reference:d.referencia,date:d.fecha,time:d.hora,cashier:d.recibio,folio:d.folio,lines:d.conceptos.map(x=>[x.etiqueta||label11(x.concepto),x.periodo==='unico'?'Único':x.periodo,x.capital_centavos,x.interes_centavos])};
+ const combine14=k=>[...new Set(d.conceptos.map(v=>v[k]))].join(' / ');
+ r.origin=combine14('campus_grupo');r.group=combine14('grupo');r.generation=combine14('generacion');r.program=combine14('programa');
+ if(new Set(d.conceptos.map(x=>x.grupo)).size>1)r.lines.forEach((l,i)=>l[1]+=' · '+d.conceptos[i].grupo);
+ if(total(r)!==d.total_centavos)throw Error('Revisa el recibo antes de imprimir. No repitas el cobro.');
+ print13.innerHTML='<div class="row"><b>'+esc(r.folio)+' · '+money(d.total_centavos)+'</b><button class="ok" id="paper13">Imprimir 3 copias</button><button id="student14">PDF del estudiante</button><button id="all14">PDF de 3 copias</button><button id="close13">Cerrar</button></div><div id="sheet13">'+sheet(r)+'</div>';
+ $('student14').onclick=e=>download14(r,true,e.currentTarget);$('all14').onclick=e=>download14(r,false,e.currentTarget);$('paper13').onclick=()=>window.print();$('close13').onclick=()=>print13.close();
+ document.body.classList.add('printing13');print13.showModal();print13.scrollTop=0;
+}
+print13.onclose=()=>{document.body.classList.remove('printing13');print13.innerHTML=''};
+$('rows10').addEventListener('click',e=>{let b=e.target.closest('[data-ticket]');if(b)task(async()=>receipt13(await api('/rest/v1/rpc/sip13_recibo',{p_folio:b.dataset.ticket})))});
+let last13='',uuid13='',demoN13=0;
+function checkout13(a,g,rows){
+ const list=rows.filter(x=>x.saldo>0);
+ if(!['superadmin','caja'].includes(profile11.rol)||!list.length)return;
+ const amount=(n,ix,id)=>n?'<input aria-label="'+id+' '+(ix+1)+'" type="number" step="0.01" min="0" max="'+n/100+'" value="'+(n/100).toFixed(2)+'" name="'+id+ix+'" style="min-width:98px">':'—';
+ const options=Object.keys(sites).filter(k=>profile11.rol==='superadmin'||k===profile11.campus).map(k=>opt11(k,sites[k])).join('');
+ $('work').insertAdjacentHTML('beforeend',panel11('Registrar pago','<p>Selecciona los cargos que paga '+esc(a.nombre)+'. Para un abono, ajusta el importe. Solo confirma cuando hayas recibido el dinero.</p><form id="pay13">'+table11(['Pagar','Concepto','Vence','Saldo','Capital a pagar','Interés a pagar'],list.map((c,i)=>['<input type="checkbox" name="pay" aria-label="Pagar '+esc(c.concepto)+'" value="'+i+'">',esc(c.etiqueta||label11(c.concepto))+' · '+(c.periodo==='unico'?'Único':c.periodo),pretty12(c.vencimiento),money(c.saldo),amount(c.capital_pendiente??c.saldo,i,'capital'),amount(c.interes_pendiente||0,i,'interes')]))+'<div class="fields">'+select11('campus','Campus que recibe el pago',options)+select11('metodo','Forma de pago',['efectivo','transferencia','deposito','tarjeta'].map(k=>opt11(k,labels[k])).join(''))+input11('referencia','Referencia bancaria','text','maxlength="90"',false)+'</div><div id="sum13" class="note"></div><button type="submit" class="ok">'+(demo11?'Simular pago y ver recibo':'Confirmar pago y generar recibo')+'</button></form>'));
+ const form=$('pay13'),el=form.elements;
+ el.campus.value=profile11.rol==='caja'?profile11.campus:g.sede;
+ function parts(){
+ let out=[];for(let chk of form.querySelectorAll('[name=pay]:checked')){
+ let i=+chk.value,c=list[i];out.push({cargo_id:c.cargo_id||'demo'+i,capital_centavos:Math.round(Number(el['capital'+i]?.value||0)*100),interes_centavos:Math.round(Number(el['interes'+i]?.value||0)*100)})}return out}
+ const getTotal=arr=>arr.reduce((s,x)=>s+x.capital_centavos+x.interes_centavos,0);
+ function update(){
+ el.referencia.required=['deposito','transferencia'].includes(el.metodo.value);
+ form.querySelectorAll('input[type=number]').forEach(x=>x.disabled=!x.closest('tr').querySelector('[name=pay]').checked);
+ $('sum13').innerHTML='Total recibido <b>'+money(getTotal(parts()))+'</b> · MXN'
+ }
+ form.oninput=update;form.onchange=update;update();
+ form.onsubmit=e=>{e.preventDefault();task(async()=>{
+ let arr=parts(),paid=getTotal(arr),site=el.campus.value,method=el.metodo.value,ref=el.referencia.value.trim();
+ if(!arr.length||arr.length>4||arr.some(x=>getTotal([x])<=0))throw Error('Selecciona de uno a cuatro cargos con un importe positivo.');
+ if(el.referencia.required&&!ref)throw Error('Indica la referencia bancaria.');
+ const req={p_inscripcion:a.id,p_campus:site,p_metodo:method,p_total:paid,p_lineas:arr,p_referencia:ref||null};
+ if(!confirm((demo11?'SIMULACIÓN':'REGISTRAR PAGO')+'\n'+a.nombre+' · '+a.matricula+'\n'+g.programa+' · '+g.clave+'\n'+sites[site]+' · '+labels[method]+'\n¿Confirmas que recibiste '+money(paid)+' MXN?'))return;
+ let doc;
+ if(demo11){
+  const conceptos=arr.map(x=>{const c=list.find((v,i)=>(v.cargo_id||'demo'+i)===x.cargo_id);let pago=getTotal([x]);c.saldo-=pago;c.pagado=(c.pagado||0)+pago;c.capital_pendiente=c.saldo;return {...x,concepto:c.concepto,etiqueta:c.etiqueta,periodo:c.periodo,grupo:g.clave,generacion:g.generacion,programa:g.programa,campus_grupo:sites[g.sede]}});
+  doc={conceptos,nombre:a.nombre,matricula:a.matricula,folio:'DEMO-'+(++demoN13),recibio:'Demostración',campus_receptor:sites[site],metodo:method,referencia:ref,fecha:pretty12(db11.hoy),hora:'12:00',total_centavos:paid};
+ }else{
+  const key=JSON.stringify(req);
+  if(last13!==key){uuid13=crypto.randomUUID();last13=key}
+  try{doc=await api('/rest/v1/rpc/sip13_cobrar',{...req,p_clave:uuid13})}catch(err){throw Error(err.message+' · Verifica Buscar pagos antes de repetir la operación.')}
+  last13='';uuid13='';form.remove();
+  try{db11=await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}})}
+  catch(err){db11=null;show11(0);if(token)receipt13(doc);throw Error('Pago guardado '+doc.folio+'. Vuelve a iniciar sesión para actualizar los saldos.')}
+ }
+ show11(5,a.id);$('notice').textContent=(demo11?'Simulación · ':'Pago registrado · ')+doc.folio+' · '+money(paid);receipt13(doc)
+ })}
+}
+
+let payment14=null;
+function show14(key){
+ const W=$('work');
+ if(!db11||!['caja','superadmin'].includes(profile11.rol)){W.innerHTML=panel11('Cobrar','Para cobrar se requiere una sesión activa de Caja o superadministración.');return}
+ W.innerHTML='<div class="titleRow"><h1>Cobrar</h1><span class="tag">Caja · '+pretty12(db11.hoy)+'</span></div><div id="client14"></div><div id="body14"></div>';
+ const client=$('client14'),body=$('body14');
+ function find(){
+ client.innerHTML=panel11('1. Buscar estudiante','<form id="search14" class="row"><input id="query14" aria-label="Nombre o matrícula" style="flex:1 1 200px" autocomplete="off" placeholder="Escribe el nombre, apellidos o matrícula"><button class="ok">Buscar</button></form><div id="choices14"></div>');
+ const q=$('query14');
+ function draw(){
+ const terms=norm12(q.value.trim()).split(/\s+/);
+ const matches=[...new Map(db11.alumnos.map(x=>[x.matricula,x])).values()].filter(a=>terms.every(k=>norm12(a.nombre+' '+a.matricula).includes(k)));
+ $('choices14').innerHTML='<p style="margin:10px 0"><small>'+matches.length+' estudiantes · Selecciona a quien realiza el pago.</small></p>'+table11(['Estudiante','Programa y campus','Saldo pendiente',''],matches.map(a=>['<b>'+esc(a.nombre)+'</b><br>'+esc(a.matricula),studentsOf(a).map(i=>esc(groupOf(i).programa)+' · '+sites[groupOf(i).sede]).join('<br>'),money(studentsOf(a).reduce((s,i)=>s+debt11(i),0)),btn11('Cobrar',9,a.id,'ok')]))
+ }
+ q.oninput=draw;$('search14').onsubmit=e=>{e.preventDefault();draw()};draw();q.focus()
+ }
+ let a=db11.alumnos.find(x=>x.id===key);
+ if(!a){find();if(payment14)body.innerHTML=panel11('Último recibo de esta sesión',esc(payment14.folio)+' · '+money(payment14.total_centavos),'<button id="last14" class="light">Abrir recibo</button>');if($('last14'))$('last14').onclick=()=>receipt13(payment14);return}
+ const enroll=studentsOf(a),admin=profile11.rol==='superadmin';
+ const cart=[],sum=()=>cart.reduce((s,x)=>s+x.capital+x.interes,0);
+ const studentDebt=enroll.reduce((s,i)=>s+debt11(i),0);
+ client.innerHTML='<section class="client14"><div><small>1. Estudiante seleccionado</small><h2>'+esc(a.nombre)+'</h2>'+esc(a.matricula)+' · '+esc(a.carrera)+'</div><div><small>Saldo pendiente</small><b>'+money(studentDebt)+'</b></div><button type="button" id="change14" class="light">Cambiar estudiante</button></section>';
+ $('change14').onclick=()=>{if(!cart.length||confirm('¿Descartar los conceptos sin cobrar?'))show11(9)};
+ const methodNames={efectivo:'Efectivo',transferencia:'Transferencia',deposito:'Depósito',tarjeta:'Tarjeta'};
+ body.innerHTML='<div class="pos14"><div>'+panel11('2. Agregar conceptos','<form id="add14">'+select11('enroll','Programa o trámite',enroll.map(i=>{let g=groupOf(i);return opt11(i.id,g.programa+' · '+sites[g.sede]+' · '+g.clave)}).join(''))+'<div id="pick14"></div><div id="fields14"></div><button id="plus14" class="ok">+ Agregar al recibo</button><p id="error14" role="alert"></p></form>')+
+ panel11('Conceptos del recibo','<div id="basket14"></div><small>Hasta cuatro conceptos por recibo. Los cargos nuevos se guardan al confirmar el pago.</small>')+'</div><div>'+panel11('3. Recibir pago','<form id="confirm14"><div class="price14"><span>Total a cobrar · MXN</span><strong id="total14"></strong></div>'+select11('site','Campus receptor',Object.keys(sites).filter(k=>admin||k===profile11.campus).map(k=>opt11(k,sites[k])).join(''))+'<fieldset><legend>Forma de pago</legend>'+Object.keys(methodNames).map((k,i)=>'<label><input type="radio" name="method" value="'+k+'" '+(i===0?'checked':'')+'>'+methodNames[k]+'</label>').join('')+'</fieldset><div id="paymentFields"></div><div id="changeDue"></div><button id="submit14" class="ok">'+(demo11?'Simular pago y ver recibo':'Confirmar pago y generar recibo')+'</button><p><small>Después podrás imprimir las tres copias o descargar el PDF del estudiante.</small></p></form>')+'</div></div>';
+ const add=$('add14'),pay=$('confirm14'),E=add.elements,F=pay.elements,cent=v=>Math.round(Number(v)*100);
+ E.enroll.value=a.id;F.site.value=admin?groupOf(a).sede:profile11.campus;
+ let options=[],student=a,g=groupOf(a);
+ function fill(){
+ student=enroll.find(i=>i.id===E.enroll.value);g=groupOf(student);
+ const rows=db11.cargos.filter(x=>x.alumno===student.id);
+ const old=rows.filter(x=>x.saldo>0&&!cart.some(l=>l.old===x)).map(x=>({old:x,name:x.etiqueta||label11(x.concepto),k:x.concepto,amount:x.saldo,txt:'Pendiente · '+(x.etiqueta||label11(x.concepto))+' · '+(x.periodo==='unico'?'':x.periodo+' · ')+money(x.saldo)}));
+ const fresh=db11.catalogo.filter(x=>x.activo&&(x.servicio===g.servicio||g.servicio==='curso'&&x.servicio==='titulacion')).filter(x=>x.concepto==='mensualidad'||!rows.some(r=>r.concepto===x.concepto)&&!cart.some(l=>l.inscripcion===student.id&&l.k===x.concepto)).map(x=>{
+  const own=rate12(student,x.concepto),amt=own?.importe??groupRate(student,x.concepto)?.unitario??x.sugerido;
+  return {name:x.nombre,k:x.concepto,id:x.id,amount:amt,blocked:!admin&&(!amt||own?.catalogo&&own.catalogo!==x.id),txt:'Nuevo · '+x.nombre+(amt?' · '+money(amt):'')}
+ });
+ options=old.concat(fresh);
+ $('pick14').innerHTML=select11('choice','Concepto a pagar',options.map((x,i)=>opt11(i,x.txt)).join('')||opt11('','Sin conceptos disponibles'));
+ E.choice.onchange=fields;fields()
+ }
+ const pesos=(k,title,c,lock=false)=>input11(k,title,'number','min="0.01" max="9999999999.99" step="0.01" value="'+(c?(c/100).toFixed(2):'')+'" '+(lock?'readonly':'')); 
+ function fields(){
+ $('error14').textContent='';
+ const o=options[Number(E.choice.value)];
+ $('plus14').disabled=!o||!!o.blocked||cart.length>=4;
+ if(!o||o.blocked){$('fields14').innerHTML='<p class="note">'+(!o?'Revisa el recibo o selecciona otro programa.':'Pide a superadministración que configure el costo autorizado.')+'</p>';return}
+ const existing=o.old,monthly=o.k==='mensualidad',lo=monthly?[student.fecha,g.inicio].sort().pop():student.fecha;
+ let date=db11.hoy<lo?lo:db11.hoy;
+ if(monthly&&date>g.fin)date=g.fin;
+ $('fields14').innerHTML=(existing?'<p class="note">Adeudo registrado · Vence '+pretty12(existing.vencimiento)+' · '+money(existing.saldo)+'</p>':'<div class="fields">'+pesos('cost','Costo del concepto (MXN)',o.amount,!admin)+input11('due',monthly?'Vencimiento del mes a pagar':'Fecha de vencimiento','date','min="'+lo+'" value="'+date+'" '+(monthly?'max="'+g.fin+'"':''))+'</div>')+
+ '<div class="fields">'+pesos('amount','Importe que paga hoy (MXN)',o.amount)+'</div><small id="rest14"></small>';
+ if(!existing)E.cost.oninput=()=>{E.amount.value=E.cost.value;remain()};
+ function remain(){let left=(existing?existing.saldo:cent(E.cost.value))-cent(E.amount.value);$('rest14').textContent=(left>0?'Quedará pendiente '+money(left):left<0?'El pago excede el saldo del concepto.':'Pago completo del concepto.')+(existing?.interes_pendiente?' Se cubrirá primero el interés pendiente de '+money(existing.interes_pendiente)+'.':'')}
+ E.amount.oninput=remain;remain()
+ }
+ function cash(){
+ const v=F.cash?.value;$('changeDue').textContent=v?((cent(v)>=sum()?'Cambio · ':'Faltan ')+money(Math.abs(cent(v)-sum()))):'';
+ }
+ function payFields(){
+ const mode=F.method.value;
+ $('paymentFields').innerHTML=mode==='efectivo'?input11('cash','Efectivo recibido para calcular cambio','number','min="0" step="0.01" placeholder="Opcional"',false):input11('ref',mode==='tarjeta'?'Referencia de tarjeta (opcional)':'Referencia bancaria obligatoria','text','maxlength="90"',mode!=='tarjeta');
+ if(F.cash)F.cash.oninput=cash;cash()
+ }
+ function basket(){
+ $('basket14').innerHTML=cart.length?cart.map((x,i)=>'<div class="line14"><div><b>'+esc(x.name)+'</b><br><small>'+esc(x.g.programa)+' · '+(x.periodo==='unico'?'Único':x.periodo)+(x.interes?' · Interés incluido '+money(x.interes):'')+'</small></div><b>'+money(x.capital+x.interes)+'</b><button type="button" data-remove="'+i+'" class="light">Quitar</button></div>').join(''):'<p class="note">Agrega un concepto para empezar.</p>';
+ $('total14').textContent=money(sum());$('submit14').disabled=!cart.length;
+ if(F.cash)F.cash.value='';cash();fill()
+ }
+ $('basket14').onclick=e=>{if(e.target.hasAttribute('data-remove')){cart.splice(Number(e.target.dataset.remove),1);basket()}};
+ E.enroll.onchange=fill;
+ add.onsubmit=e=>{e.preventDefault();let o=options[Number(E.choice.value)];if(!o||o.blocked||cart.length>=4)return;
+ const cost=o.old?.saldo??cent(E.cost.value),v=cent(E.amount.value),due=o.old?.vencimiento??E.due.value,period=o.old?.periodo??(o.k==='mensualidad'?due.slice(0,7):'unico');
+ if(!v||v>cost){$('error14').textContent='El importe debe estar entre $0.01 y '+money(cost);return}
+ if(!o.old&&[...db11.cargos,...cart].some(l=>(l.alumno||l.inscripcion)===student.id&&(l.concepto||l.k)===o.k&&l.periodo===period)){$('error14').textContent='Ese periodo ya está registrado. Selecciona el adeudo pendiente o elige otro mes.';return}
+ const fee=Math.min(v,o.old?.interes_pendiente||0);
+ cart.push({...o,g,inscripcion:student.id,periodo:period,cargo:o.old?.cargo_id||null,catalogo:o.id||null,capital:v-fee,interes:fee,costo:cost,vence:due});basket()
+ };
+ pay.querySelectorAll('[name=method]').forEach(el=>el.onchange=payFields);
+ payFields();basket();
+ pay.onsubmit=e=>{e.preventDefault();task(async()=>{
+ if(!cart.length||!sum())return;
+ if(F.cash?.value&&cent(F.cash.value)<sum())throw Error('El efectivo recibido es menor al total.');
+ const site=F.site.value,method=F.method.value,reference=F.ref?.value.trim()||null;
+ if(F.ref?.required&&!reference)throw Error('Indica la referencia bancaria.');
+ const body={estudiante:a.estudiante,sede:site,metodo:method,referencia:reference,total:sum(),lineas:cart.map(({inscripcion,cargo,catalogo,capital,interes,costo,vence})=>({inscripcion,cargo,catalogo,capital,interes,costo,vence}))};
+ if(!confirm((demo11?'SIMULACIÓN':'CONFIRMAR COBRO')+'\n'+a.nombre+' · '+a.matricula+'\n'+cart.map(l=>l.name+' · '+(l.periodo==='unico'?'Único':l.periodo)+' · '+money(l.capital+l.interes)).join('\n')+'\n'+sites[site]+' · '+methodNames[method]+'\n¿Recibiste '+money(body.total)+' MXN?'))return;
+ let doc;
+ if(demo11){
+ const conceptos=cart.map(l=>{
+ let c=l.old;if(!c){c={alumno:l.inscripcion,concepto:l.k,etiqueta:l.name,periodo:l.periodo,capital:l.costo,saldo:l.costo,vencimiento:l.vence};db11.cargos.push(c)}
+ c.saldo-=l.capital+l.interes;c.pagado=(c.pagado||0)+l.capital+l.interes;c.capital_pendiente=c.saldo;
+ return {etiqueta:l.name,concepto:l.k,capital_centavos:l.capital,interes_centavos:l.interes,grupo:l.g.clave,programa:l.g.programa,periodo:l.periodo,generacion:l.g.generacion,campus_grupo:sites[l.g.sede]}});
+ doc={folio:'DEMO-'+(++demoN13),fecha:pretty12(db11.hoy),hora:'12:00',nombre:a.nombre,matricula:a.matricula,conceptos,campus_receptor:sites[site],metodo:method,referencia:reference,recibio:'Demostración',total_centavos:body.total};
+ }else{
+ let fingerprint=JSON.stringify(body);
+ if(last13!==fingerprint){uuid13=crypto.randomUUID();last13=fingerprint}
+ try{doc=await api('/rest/v1/rpc/sip14_cobrar',{p_clave:uuid13,p_datos:body})}catch(err){throw Error(err.message+' · Si hubo un problema de conexión, revisa Buscar pagos antes de volver a cobrar.')}
+ try{db11=await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}})}catch{db11=null;show11(0);if(token)receipt13(doc);throw Error('Pago registrado '+doc.folio+'. Inicia sesión nuevamente para ver los saldos.')}
+ }
+ payment14=doc;last13='';uuid13='';show11(9);$('notice').textContent=(demo11?'Simulación · ':'Pago registrado · ')+doc.folio+' · '+money(body.total);receipt13(doc)
+ })}
+}
+async function download14(r,one,button){
+ const h=one?264:792;
+ button.disabled=true;
+ try{
+ const svg=$('sheet13').querySelector('svg').cloneNode(true);
+ if(one)svg.querySelectorAll('g').forEach((g,i)=>{if(i)g.remove();else g.querySelector('path')?.remove()});
+ svg.setAttribute('width',612*3);svg.setAttribute('height',h*3);svg.setAttribute('viewBox','0 0 612 '+h);
+ const im=new Image();
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+ await im.decode();
+ const c=document.createElement('canvas');c.width=1836;c.height=h*3;
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0);
+ const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.97).split(',')[1]),v=>v.charCodeAt(0));
+ const chunks=[],indexes=[0];let size=0;
+ function put(x){const buf=typeof x==='string'?new TextEncoder().encode(x):x;chunks.push(buf);size+=buf.length}
+ function obj(n,x){indexes[n]=size;put(n+' 0 obj\n'+x+'\nendobj\n')}
+ put('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 '+h+'] /Resources << /XObject << /Img 4 0 R >> >> /Contents 5 0 R >>');
+ indexes[4]=size;put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');put(jpg);put('\nendstream\nendobj\n');
+ const cmd='q 612 0 0 '+h+' 0 0 cm /Img Do Q\n';obj(5,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'endstream');
+ const offset=size;put('xref\n0 6\n0000000000 65535 f \n'+indexes.slice(1).map(i=>String(i).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+offset+'\n%%EOF\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'application/pdf'}));a.download=r.folio+(one?'_Estudiante':'_Tres_copias')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{alert('No fue posible crear el PDF. Usa Imprimir y selecciona Guardar como PDF. El pago ya fue registrado.')}finally{button.disabled=false}
+}
 
 const demo11=false;
 </script></html>
