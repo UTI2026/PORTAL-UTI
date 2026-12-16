@@ -242,9 +242,9 @@ function account12(a){
  panel11('Programas del estudiante','<div class="row">'+who+'</div>'+link);
  if($('link12'))$('link12').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.filas=[{matricula:a.matricula,nombre:a.nombre,carrera:d.carrera}];if(confirm('¿Vincular a '+a.nombre+' con '+db11.grupos.find(t=>t.id===d.grupo).programa+'?'))task(async()=>{
  db11=demo11?simulate11('alumnos',d):await api('/rest/v1/rpc/sip12_panel',{p_accion:'alumnos',p_datos:d});show11(5,db11.alumnos.find(x=>x.grupo===d.grupo&&x.matricula===a.matricula).id);$('notice').textContent='Inscripción registrada. Ya puedes configurar los costos.'})};
- const items=g.servicio==='curso'?['curso','titulacion']:['diplomado','maestria'].includes(g.servicio)?['inscripcion','mensualidad']:[g.servicio];
+ const items=g.servicio==='curso'?['curso','titulacion']:['diplomado','maestria'].includes(g.servicio)?['inscripcion','mensualidad','titulacion']:[g.servicio];
  const form=items.map(k=>{
- const own=rate12(a,k),base=groupRate(a,k),available=db11.catalogo.filter(c=>c.servicio===(k==="titulacion"?"titulacion":g.servicio)&&c.concepto===k&&c.activo),sel=available.find(c=>c.id===own?.catalogo)||available[0],price=own?.importe??base?.unitario??sel?.sugerido,once=k!=='mensualidad',exists=once&&current.some(c=>c.concepto===k);
+ const own=rate12(a,k),base=groupRate(a,k),available=db11.catalogo.filter(c=>c.servicio===(k==="titulacion"?"titulacion":g.servicio)&&c.concepto===k&&c.activo),sel=available.find(c=>c.id===own?.catalogo)||available[0],price=own?.importe??base?.unitario??sel?.sugerido,once=k!=='mensualidad',exists=once&&current.some(c=>!c.adicional15&&c.concepto===k);
  return '<div class="entry12"><label class="check"><input type="checkbox" name="use" value="'+k+'" '+(exists||!sel?'disabled':'')+'>'+(k==='titulacion'?'Trámite de titulación':label11(k))+'</label><small>'+(exists?'Ya registrado':own?'Costo individual':base?'Tarifa del grupo':sel?.sugerido?'Precio de catálogo':'Sin costo definido')+'</small>'+(sel?select11('cat'+k,'Concepto',available.map(c=>'<option value="'+c.id+'" '+(sel.id===c.id?'selected':'')+'>'+esc(c.nombre)+(c.sugerido?' · '+money(c.sugerido):'')+'</option>').join('')):'<p>Activa un concepto en el catálogo.</p>')+'<div class="fields">'+input11('cost'+k,'Costo individual (MXN)','number','min="0.01" max="9999999999.99" step="0.01" '+(exists||!sel?'disabled ':'')+'value="'+(price?price/100:'')+'" placeholder="'+(k==='mensualidad'?'Ej. 1200':'Importe en pesos')+'"',false)+input11('due'+k,once?'Vencimiento':'Vencimiento del mes','date',(exists?'disabled ':'')+'min="'+(once?a.fecha:[a.fecha,g.inicio].sort().pop())+'" '+(once?'':'max="'+g.fin+'"'),false)+'</div></div>'
  }).join('');
  const pro=esc(g.programa)+' · '+label11(g.servicio)+' · '+sites[g.sede]+' · '+esc(g.clave);
@@ -513,7 +513,7 @@ function show14(key){
  client.innerHTML='<section class="client14"><div><small>1. Estudiante seleccionado</small><h2>'+esc(a.nombre)+'</h2>'+esc(a.matricula)+' · '+esc(a.carrera)+'</div><div><small>Saldo pendiente</small><b>'+money(studentDebt)+'</b></div><button type="button" id="change14" class="light">Cambiar estudiante</button></section>';
  $('change14').onclick=()=>{if(!cart.length||confirm('¿Descartar los conceptos sin cobrar?'))show11(9)};
  const methodNames={efectivo:'Efectivo',transferencia:'Transferencia',deposito:'Depósito',tarjeta:'Tarjeta'};
- body.innerHTML='<div class="pos14"><div>'+panel11('2. Agregar conceptos','<form id="add14">'+select11('enroll','Programa o trámite',enroll.map(i=>{let g=groupOf(i);return opt11(i.id,g.programa+' · '+sites[g.sede]+' · '+g.clave)}).join(''))+'<div id="pick14"></div><div id="fields14"></div><button id="plus14" class="ok">+ Agregar al recibo</button><p id="error14" role="alert"></p></form>')+
+ body.innerHTML='<div class="pos14"><div>'+panel11('2. Agregar conceptos','<form id="add14">'+select11('enroll','Grupo de origen',enroll.map(i=>{let g=groupOf(i);return opt11(i.id,g.programa+' · '+sites[g.sede]+' · '+g.clave)}).join(''))+'<p class="note">Puedes cobrar cualquier concepto activo, incluido el trámite de titulación, sin cambiar de grupo.</p><div id="pick14"></div><div id="fields14"></div><button id="plus14" class="ok">+ Agregar al recibo</button><p id="error14" role="alert"></p></form>')+
  panel11('Conceptos del recibo','<div id="basket14"></div><small>Hasta cuatro conceptos por recibo. Los cargos nuevos se guardan al confirmar el pago.</small>')+'</div><div>'+panel11('3. Recibir pago','<form id="confirm14"><div class="price14"><span>Total a cobrar · MXN</span><strong id="total14"></strong></div>'+select11('site','Campus receptor',Object.keys(sites).filter(k=>admin||k===profile11.campus).map(k=>opt11(k,sites[k])).join(''))+'<fieldset><legend>Forma de pago</legend>'+Object.keys(methodNames).map((k,i)=>'<label><input type="radio" name="method" value="'+k+'" '+(i===0?'checked':'')+'>'+methodNames[k]+'</label>').join('')+'</fieldset><div id="paymentFields"></div><div id="changeDue"></div><button id="submit14" class="ok">'+(demo11?'Simular pago y ver recibo':'Confirmar pago y generar recibo')+'</button><p><small>Después podrás imprimir las tres copias o descargar el PDF del estudiante.</small></p></form>')+'</div></div>';
  const add=$('add14'),pay=$('confirm14'),E=add.elements,F=pay.elements,cent=v=>Math.round(Number(v)*100);
  E.enroll.value=a.id;F.site.value=admin?groupOf(a).sede:profile11.campus;
@@ -522,12 +522,14 @@ function show14(key){
  student=enroll.find(i=>i.id===E.enroll.value);g=groupOf(student);
  const rows=db11.cargos.filter(x=>x.alumno===student.id);
  const old=rows.filter(x=>x.saldo>0&&!cart.some(l=>l.old===x)).map(x=>({old:x,name:x.etiqueta||label11(x.concepto),k:x.concepto,amount:x.saldo,txt:'Pendiente · '+(x.etiqueta||label11(x.concepto))+' · '+(x.periodo==='unico'?'':x.periodo+' · ')+money(x.saldo)}));
- const fresh=db11.catalogo.filter(x=>x.activo&&(x.servicio===g.servicio||g.servicio==='curso'&&x.servicio==='titulacion')).filter(x=>x.concepto==='mensualidad'||!rows.some(r=>r.concepto===x.concepto)&&!cart.some(l=>l.inscripcion===student.id&&l.k===x.concepto)).map(x=>{
-  const own=rate12(student,x.concepto),amt=own?.importe??groupRate(student,x.concepto)?.unitario??x.sugerido;
-  return {name:x.nombre,k:x.concepto,id:x.id,amount:amt,blocked:!admin&&(!amt||own?.catalogo&&own.catalogo!==x.id),txt:'Nuevo · '+x.nombre+(amt?' · '+money(amt):'')}
+ const fresh=db11.catalogo.filter(x=>x.activo).sort((a,b)=>Number(b.servicio===g.servicio)-Number(a.servicio===g.servicio)).map(x=>{
+  const personal=rate12(student,x.concepto),own=personal?.catalogo===x.id||(!personal?.catalogo&&x.servicio===g.servicio)?personal:null;
+  const amt=own?.importe??(x.servicio===g.servicio?groupRate(student,x.concepto)?.unitario:null)??x.sugerido;
+  const used=x.concepto!=='mensualidad'&&(rows.some(r=>r.catalogo?r.catalogo===x.id:r.concepto===x.concepto&&(x.servicio===g.servicio||x.concepto==='titulacion'))||cart.some(l=>l.inscripcion===student.id&&l.catalogo===x.id));
+  return {name:x.nombre,k:x.concepto,id:x.id,service:x.servicio,amount:amt,used,blocked:used||(!admin&&!amt),txt:x.nombre+' · '+label11(x.servicio)+(used?' · Ya registrado':amt?' · '+money(amt):' · Sin precio')}
  });
- options=old.concat(fresh);
- $('pick14').innerHTML=select11('choice','Concepto a pagar',options.map((x,i)=>opt11(i,x.txt)).join('')||opt11('','Sin conceptos disponibles'));
+ options=old.concat(fresh.filter(x=>!x.used),fresh.filter(x=>x.used));
+ $('pick14').innerHTML=select11('choice','Concepto a pagar · Todo el catálogo',options.map((x,i)=>opt11(i,x.txt)).join('')||opt11('','Sin conceptos disponibles'));
  E.choice.onchange=fields;fields()
  }
  const pesos=(k,title,c,lock=false)=>input11(k,title,'number','min="0.01" max="9999999999.99" step="0.01" value="'+(c?(c/100).toFixed(2):'')+'" '+(lock?'readonly':'')); 
@@ -535,7 +537,7 @@ function show14(key){
  $('error14').textContent='';
  const o=options[Number(E.choice.value)];
  $('plus14').disabled=!o||!!o.blocked||cart.length>=4;
- if(!o||o.blocked){$('fields14').innerHTML='<p class="note">'+(!o?'Revisa el recibo o selecciona otro programa.':'Pide a superadministración que configure el costo autorizado.')+'</p>';return}
+ if(!o||o.blocked){$('fields14').innerHTML='<p class="note">'+(!o?'Revisa el recibo o selecciona otro programa.':o.used?'Este concepto ya se registró. Si hay saldo, elige la opción Pendiente.':'Solicita a superadministración que guarde el precio en Catálogo de conceptos.')+'</p>';return}
  const existing=o.old,monthly=o.k==='mensualidad',lo=monthly?[student.fecha,g.inicio].sort().pop():student.fecha;
  let date=db11.hoy<lo?lo:db11.hoy;
  if(monthly&&date>g.fin)date=g.fin;
@@ -563,7 +565,7 @@ function show14(key){
  add.onsubmit=e=>{e.preventDefault();let o=options[Number(E.choice.value)];if(!o||o.blocked||cart.length>=4)return;
  const cost=o.old?.saldo??cent(E.cost.value),v=cent(E.amount.value),due=o.old?.vencimiento??E.due.value,period=o.old?.periodo??(o.k==='mensualidad'?due.slice(0,7):'unico');
  if(!v||v>cost){$('error14').textContent='El importe debe estar entre $0.01 y '+money(cost);return}
- if(!o.old&&[...db11.cargos,...cart].some(l=>(l.alumno||l.inscripcion)===student.id&&(l.concepto||l.k)===o.k&&l.periodo===period)){$('error14').textContent='Ese periodo ya está registrado. Selecciona el adeudo pendiente o elige otro mes.';return}
+ if(!o.old&&[...db11.cargos,...cart].some(l=>(l.alumno||l.inscripcion)===student.id&&(l.catalogo?l.catalogo===o.id:(l.concepto||l.k)===o.k&&o.service===g.servicio)&&l.periodo===period)){$('error14').textContent='Ese periodo ya está registrado. Selecciona el adeudo pendiente o elige otro mes.';return}
  const fee=Math.min(v,o.old?.interes_pendiente||0);
  cart.push({...o,g,inscripcion:student.id,periodo:period,cargo:o.old?.cargo_id||null,catalogo:o.id||null,capital:v-fee,interes:fee,costo:cost,vence:due});basket()
  };
@@ -579,7 +581,7 @@ function show14(key){
  let doc;
  if(demo11){
  const conceptos=cart.map(l=>{
- let c=l.old;if(!c){c={alumno:l.inscripcion,concepto:l.k,etiqueta:l.name,periodo:l.periodo,capital:l.costo,saldo:l.costo,vencimiento:l.vence};db11.cargos.push(c)}
+ let c=l.old;if(!c){c={catalogo:l.catalogo,alumno:l.inscripcion,concepto:l.k,etiqueta:l.name,periodo:l.periodo,capital:l.costo,saldo:l.costo,vencimiento:l.vence};db11.cargos.push(c)}
  c.saldo-=l.capital+l.interes;c.pagado=(c.pagado||0)+l.capital+l.interes;c.capital_pendiente=c.saldo;
  return {etiqueta:l.name,concepto:l.k,capital_centavos:l.capital,interes_centavos:l.interes,grupo:l.g.clave,programa:l.g.programa,periodo:l.periodo,generacion:l.g.generacion,campus_grupo:sites[l.g.sede]}});
  doc={folio:'DEMO-'+(++demoN13),fecha:pretty12(db11.hoy),hora:'12:00',nombre:a.nombre,matricula:a.matricula,conceptos,campus_receptor:sites[site],metodo:method,referencia:reference,recibio:'Demostración',total_centavos:body.total};
