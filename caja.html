@@ -634,22 +634,42 @@ const child34=window!==parent && document.documentElement.hasAttribute('data-sip
 const base34=child34?'':'<!doctype html>'+document.documentElement.outerHTML;
 const wins34=new Map();
 let level34=50,selected34=0,bridge34;
+function main341(){return allowed34().filter(i=>![4,5,8].includes(i))}
+function label341(i){return i===3&&allowed34().includes(8)?'Tarifas y conceptos':menu11[i][0]}
+function hint341(i){
+ if(i===2&&allowed34().includes(5))return 'Inscripciones y estado de cuenta';
+ if(i===3&&allowed34().includes(8))return 'Catálogo de conceptos, costos y cargos';
+ return hints34[i]
+}
+function sections341(i){
+ $('sections341')?.remove();
+ const ids=([2,5].includes(i)?[2,5]:[3,4,8].includes(i)?[3,8,4]:[]).filter(n=>allowed34().includes(n));
+ if([3,8].includes(i)&&(!db11?.grupos.some(g=>g.servicio!=='diplomado'&&!escolar26(g))||i===3&&group11()&&escolar26(group11()))&&ids.includes(4))ids.splice(ids.indexOf(4),1);
+ if(ids.length<2)return;
+ const bar=document.createElement('div');bar.id='sections341';bar.className='row hidePrint';bar.style.cssText='margin:12px 0;gap:8px;flex-wrap:wrap';
+ for(const n of ids){
+ const b=document.createElement('button');b.type='button';b.className=n===i?'ok':'light';
+ b.textContent=menu11[n][0];b.setAttribute('aria-pressed',String(i===n));
+ b.onclick=()=>{if(!busy)show11(n)};bar.appendChild(b)
+ }
+ $('selector').before(bar)
+}
 const groups34=[['Gestión académica',[1,2,11]],['Configuración de cobros',[8,3,4]],['Atención y caja',[9,5,6]],['Control y seguimiento',[7,10,13,12,14]]];
 const hints34=['','Carreras y generaciones','Altas e inscripciones','Costos y ajustes','Asignación de adeudos','Saldos y movimientos','Folios y recibos','Revisión de ingresos','Cursos y trámites','Pagos y abonos','Solicitudes de autorización','Avance por estudiante','Historial de operaciones','Solicitudes de condonación','Usuarios y accesos'];
 function allowed34(){if(profile11.rol==="coord34")return [0,1,2];return profile11.rol==='superadmin'?[0,1,2,11,8,3,4,9,5,6,7,10,12,14]:profile11.rol==='caja'?[0,1,2,11,8,3,4,9,5,6,7,10]:[0,1,2,11,3,5,6,7,10,13,12]}
 function icon34(i){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+menu11[i][1]+'"/></svg>'}
 function nav11(){
  if(child34)return;
- $('nav11').innerHTML=allowed34().map(i=>'<button data-to="'+i+'" title="'+menu11[i][0]+'" class="'+(selected34===i?'current':'')+'">'+icon34(i)+'<span>'+menu11[i][0]+'</span>'+(i===9?'<kbd>F2</kbd>':'')+'</button>').join('');
+ $('nav11').innerHTML=main341().map(i=>'<button data-to="'+i+'" title="'+menu11[i][0]+'" class="'+(selected34===i?'current':'')+'">'+icon34(i)+'<span>'+label341(i)+'</span>'+(i===9?'<kbd>F2</kbd>':'')+'</button>').join('');
  $('nav11').onclick=e=>{const b=e.target.closest('[data-to]');if(b&&!busy)open34(+b.dataset.to)}
 }
 function home34(){
  if(child34)return;
  selected34=0;nav11();
- const allowed=allowed34();
- $('work').innerHTML='<div id="front34"><div class="banner34"><div><small>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</small><h1>Centro de operaciones</h1><span>Coordinación operativa y personal de campus</span></div><div class="art34">'+icon34(1)+'</div></div><div class="tools34"><h2>Funciones de la plataforma</h2><input id="q34" type="search" aria-label="Buscar función" placeholder="Buscar función…"></div><div id="tiles34">'+groups34.map(([title,ids],k)=>'<div class="block34 c'+k+'"><h3>'+title+'</h3>'+ids.filter(i=>allowed.includes(i)).map(i=>'<button data-app="'+i+'">'+icon34(i)+'<span>'+menu11[i][0]+'<small>'+hints34[i]+'</small></span><i>'+(i===9?'F2':'↗')+'</i></button>').join('')+'</div>').join('')+'</div><p id="none34" hidden>No hay funciones que coincidan con la búsqueda.</p></div>';
+ const allowed=main341();
+ $('work').innerHTML='<div id="front34"><div class="banner34"><div><small>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</small><h1>Centro de operaciones</h1><span>Coordinación operativa y personal de campus</span></div><div class="art34">'+icon34(1)+'</div></div><div class="tools34"><h2>Funciones de la plataforma</h2><input id="q34" type="search" aria-label="Buscar función" placeholder="Buscar función…"></div><div id="tiles34">'+groups34.map(([title,ids],k)=>'<div class="block34 c'+k+'"><h3>'+title+'</h3>'+ids.filter(i=>allowed.includes(i)).map(i=>'<button data-app="'+i+'">'+icon34(i)+'<span>'+label341(i)+'<small>'+hint341(i)+'</small></span><i>'+(i===9?'F2':'↗')+'</i></button>').join('')+'</div>').join('')+'</div><p id="none34" hidden>No hay funciones que coincidan con la búsqueda.</p></div>';
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- $('q34').oninput=()=>{for(let b of $('tiles34').querySelectorAll('button'))b.hidden=!norm(b.innerText||b.textContent).includes(norm($('q34').value.trim()));for(let g of $('tiles34').children)g.hidden=!g.querySelector('button:not([hidden])');$('none34').hidden=!!$('tiles34').querySelector('button:not([hidden])')};
+ $('q34').oninput=()=>{for(let b of $('tiles34').querySelectorAll('button'))b.hidden=!norm((b.innerText||b.textContent)+(b.dataset.app==='3'&&allowed34().includes(4)?' generar cargos':'')).includes(norm($('q34').value.trim()));for(let g of $('tiles34').children)g.hidden=!g.querySelector('button:not([hidden])');$('none34').hidden=!!$('tiles34').querySelector('button:not([hidden])')};
  $('q34').onkeydown=e=>{if(e.key==='Enter')$('tiles34').querySelector('button:not([hidden])')?.click()};
  $('tiles34').onclick=e=>{let b=e.target.closest('[data-app]');if(b)open34(+b.dataset.app)};
  for(const g of $('tiles34').children)g.hidden=!g.querySelector('button');if(!$('dock34'))$('panel').insertAdjacentHTML('beforeend','<div id="dock34"></div>');
@@ -729,7 +749,7 @@ function consult34(i){
 const fakeUsers34=[];
 function users34(){
  if(profile11.rol!=='superadmin')return;
- $('work').innerHTML=panel11('Personal de campus','<p>Coordinación administrativa · '+(demo11?'Simulación local. Use únicamente datos ficticios.':'El correo institucional será el usuario. Verifique el correo antes de confirmar el alta.')+'</p><form id="staff34" autocomplete="off"><div class="row"><label>Nombre completo<input name="nombre" required minlength="3" maxlength="120"></label><label>Correo institucional<input name="email" type="email" required></label><label>Campus<select name="campus" required><option value="">Seleccionar</option>'+Object.entries(sites).map(([k,v])=>opt11(k,v)).join('')+'</select></label></div><div class="row"><label>Acceso<select name="rol"><option value="coord34">Coordinación · Solo consulta</option><option value="caja">Coordinación con Caja</option></select></label><label>Contraseña inicial<input type="password" autocomplete="new-password" name="clave" minlength="12" maxlength="64" required placeholder="Mínimo 12 caracteres"></label><label>Confirmar contraseña<input name="repite" type="password" autocomplete="new-password" required></label><button class="ok">Crear cuenta</button></div><p id="detail34"></p></form><div role="status" id="status34"></div>')+panel11('Cuentas creadas desde este módulo','<div id="staffList34"></div>');
+ $('work').innerHTML=panel11('Personal de campus','<p>Coordinación administrativa · '+(demo11?'Simulación local. Use únicamente datos ficticios.':'El correo institucional será el usuario. Verifique el correo antes de confirmar el alta.')+'</p><form id="staff34" autocomplete="off"><div class="row"><label>Nombre completo<input name="nombre" required minlength="3" maxlength="120"></label><label>Correo institucional<input name="email" type="email" required></label><label>Campus<select name="campus" required><option value="">Seleccionar</option>'+Object.entries(sites).map(([k,v])=>opt11(k,v)).join('')+'</select></label></div><div class="row"><label>Acceso<select name="rol"><option value="coord34">Coordinación · Solo consulta</option><option value="caja">Coordinación con Caja</option></select></label><label>Contraseña inicial<input type="password" autocomplete="new-password" name="clave" minlength="8" maxlength="8" required placeholder="8 caracteres exactos"></label><label>Confirmar contraseña<input name="repite" type="password" minlength="8" maxlength="8" autocomplete="new-password" required></label><button class="ok">Crear cuenta</button></div><p id="detail34"></p></form><div role="status" id="status34"></div>')+panel11('Cuentas creadas desde este módulo','<div id="staffList34"></div>');
  const form=$('staff34'),status=$('status34'),list=$('staffList34'),role=form.elements.rol;
  role.onchange=()=>$('detail34').textContent=role.value==='caja'?'Incluye los permisos completos de Caja, con cobros desde el campus asignado.':'Consulta de grupos y estudiantes del campus. Sin acceso a Caja.';role.onchange();
  async function call(op,d={}){
@@ -744,6 +764,7 @@ function users34(){
  if(op==='crear'){form.reset();role.onchange();status.textContent=demo11?'Alta simulada.':'Cuenta creada. Entregue la contraseña por un canal privado y solicite su cambio al ingresar.'}
  }
  form.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(form));status.textContent='';
+ if(d.clave.length!==8||d.clave.trim().length!==8){status.textContent='Use exactamente 8 caracteres, sin espacios al inicio ni al final.';return}
  if(d.clave!==d.repite){status.textContent='Las contraseñas no coinciden.';return}delete d.repite;
  if(confirm('¿Crear la cuenta de '+d.nombre+' en '+sites[d.campus]+' con acceso de '+(d.rol==='caja'?'Caja':'consulta')+'?'))task(()=>call('crear',d))};
  task(()=>call('listar'))
@@ -1102,7 +1123,7 @@ function conectarAlumnos23(form,g){
 function show11(i,key=''){
  if(child34&&bridge34){if(i===0){bridge34.home();return}bridge34.title(menu11[i][0])}
  if(!child34&&i===0&&db11){home34();return}
- if(i===14){page11=i;users34();return}
+ if(i===14){sections341(i);page11=i;users34();return}
  if(profile11.rol==='coord34'){if(db11&&[1,2].includes(i))consult34(i);else $('work').textContent='No se pudo abrir la consulta.';return}
  
  if(i!==9||!key)restore22();
@@ -1110,7 +1131,7 @@ function show11(i,key=''){
   const chosen=db11?.alumnos.find(x=>x.id===key);
   if(chosen){task(()=>open22(chosen.matricula,null,chosen.id));return}
  }
- page11=i;nav11();$('notice').textContent='';$('work').innerHTML='';$('selector').hidden=true;
+ page11=i;nav11();sections341(i);$('notice').textContent='';$('work').innerHTML='';$('selector').hidden=true;
  $('finder').hidden=i!==6;$('cut11').hidden=i!==7;$('cash11').hidden=i!==7;
  window.scrollTo(0,0);
  if(!db11&&i!==6&&i!==7){
@@ -1150,7 +1171,7 @@ function show11(i,key=''){
  html=(canAdd&&g.servicio!=='titulacion'?panel11('Inscribir estudiantes',form11('alumnos',campos23(g),'Inscribir en el grupo')):'')
 +panel11(g.servicio==='titulacion'?'Egresados de '+esc(carrera23(g)||g.programa):'Estudiantes del grupo',table11(['Matrícula','Nombre','Programa','Estado de pago',''],list.map(a=>[esc(a.matricula),esc(a.nombre),esc(a.carrera),importe29(a),btn11('Abrir cuenta',5,a.id,'light')+(['caja','superadmin'].includes(profile11.rol)?' '+btn11('Cobrar',9,a.id,'ok'):'')])),btn11('Tarifas',3))
  }
- if(i===3){view16(g);return}
+ if(i===3){if(escolar26(g)&&allowed34().includes(9))html=panel11('Cargos de este grupo','<p>El primer pago genera el cargo automáticamente. Los abonos reducen el saldo.</p>',btn11('Ir a Cobrar',9));$('work').innerHTML=html;view16(g);return}
 
 
 
