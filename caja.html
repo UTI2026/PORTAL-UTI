@@ -749,9 +749,26 @@ function consult34(i){
 const fakeUsers34=[];
 function users34(){
  if(profile11.rol!=='superadmin')return;
- $('work').innerHTML=panel11('Personal de campus','<p>Coordinación administrativa · '+(demo11?'Simulación local. Use únicamente datos ficticios.':'El correo institucional será el usuario. Verifique el correo antes de confirmar el alta.')+'</p><form id="staff34" autocomplete="off"><div class="row"><label>Nombre completo<input name="nombre" required minlength="3" maxlength="120"></label><label>Correo institucional<input name="email" type="email" required></label><label>Campus<select name="campus" required><option value="">Seleccionar</option>'+Object.entries(sites).map(([k,v])=>opt11(k,v)).join('')+'</select></label></div><div class="row"><label>Acceso<select name="rol"><option value="coord34">Coordinación · Solo consulta</option><option value="caja">Coordinación con Caja</option></select></label><label>Contraseña inicial<input type="password" autocomplete="new-password" name="clave" minlength="8" maxlength="8" required placeholder="8 caracteres exactos"></label><label>Confirmar contraseña<input name="repite" type="password" minlength="8" maxlength="8" autocomplete="new-password" required></label><button class="ok">Crear cuenta</button></div><p id="detail34"></p></form><div role="status" id="status34"></div>')+panel11('Cuentas creadas desde este módulo','<div id="staffList34"></div>');
+ $('work').innerHTML=panel11('Personal de campus','<p>Solo superadministración · '+(demo11?'Simulación local. Use únicamente datos ficticios.':'Seleccione el cargo antes de registrar a la persona.')+'</p><form id="staff34" autocomplete="off"><div class="row"><label>Nombre completo<input name="nombre" required minlength="3" maxlength="120"></label><label>Correo institucional<input name="email" type="email" required></label><label>Cargo / Acceso<select name="rol"><option value="coord34">Coordinación · Solo consulta</option><option value="caja">Coordinación con Caja</option><option value="dir_regional">Dirección Regional</option><option value="adm_regional">Administradora Regional</option><option value="dir_campus">Director de Campus</option></select></label><label>Campus<select name="campus" required><option value="">Seleccionar</option>'+Object.entries(sites).map(([k,v])=>opt11(k,v)).join('')+'</select></label></div><div class="row"><label>Contraseña inicial<input type="password" autocomplete="new-password" name="clave" minlength="8" maxlength="8" required placeholder="8 caracteres exactos"></label><label>Confirmar contraseña<input name="repite" type="password" minlength="8" maxlength="8" autocomplete="new-password" required></label><button class="ok">Crear cuenta</button></div><p id="detail34"></p></form><div role="status" id="status34"></div>')+panel11('Personal pendiente de permisos','<div id="pending342"></div>')+panel11('Cuentas creadas desde este módulo','<div id="staffList34"></div>');
  const form=$('staff34'),status=$('status34'),list=$('staffList34'),role=form.elements.rol;
- role.onchange=()=>$('detail34').textContent=role.value==='caja'?'Incluye los permisos completos de Caja, con cobros desde el campus asignado.':'Consulta de grupos y estudiantes del campus. Sin acceso a Caja.';role.onchange();
+ const titles={dir_regional:'Dirección Regional',adm_regional:'Administradora Regional',dir_campus:'Director de Campus'};
+ const pending=$('pending342'),camp=form.elements.campus,submit=form.querySelector('button');
+ const isPending=r=>Object.hasOwn(titles,r);
+ role.onchange=()=>{
+  const r=role.value,wait=isPending(r),regional=wait&&r!=='dir_campus';
+  camp.disabled=regional;camp.required=!regional;camp.closest('label').style.display=regional?'none':'';
+  if(regional)camp.value='';
+  for(const el of [form.elements.clave,form.elements.repite]){
+   el.value='';el.disabled=wait;el.required=!wait;el.closest('label').style.display=wait?'none':'';
+  }
+  submit.textContent=wait?'Registrar personal':'Crear cuenta';
+  $('detail34').textContent=wait?(regional?'Cargo regional sin campus asignado. ':'Seleccione el campus de adscripción. ')+'El registro quedará pendiente de permisos, sin contraseña ni acceso al sistema.':r==='caja'?'Incluye los permisos completos de Caja, con cobros desde el campus asignado.':'Consulta de grupos y estudiantes del campus. Sin acceso a Caja.';
+ };role.onchange();
+ async function pendingList(op,d={}){
+  const rows=await api('/rest/v1/rpc/sip342_personal',{p_op:op,p_d:d});
+  pending.innerHTML=table11(['Nombre','Correo institucional','Cargo','Adscripción','Estado'],rows.map(u=>[esc(u.nombre),esc(u.email),esc(titles[u.rol]),u.campus?esc(sites[u.campus]||u.campus):'Regional','Pendiente de permisos']));
+  if(op==='registrar'){form.reset();role.onchange();status.textContent='Registro guardado. El acceso queda pendiente de autorización.'}
+ }
  async function call(op,d={}){
  let rows;
  if(demo11){
@@ -764,10 +781,15 @@ function users34(){
  if(op==='crear'){form.reset();role.onchange();status.textContent=demo11?'Alta simulada.':'Cuenta creada. Entregue la contraseña por un canal privado y solicite su cambio al ingresar.'}
  }
  form.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(form));status.textContent='';
+ if(isPending(d.rol)){
+  const campus=d.rol==='dir_campus'?d.campus:null;
+  if(confirm('¿Registrar a '+d.nombre+' como '+titles[d.rol]+(campus?' en '+sites[campus]:'')+' sin habilitar acceso?'))task(()=>pendingList('registrar',{nombre:d.nombre,email:d.email,rol:d.rol,campus}));
+  return
+ }
  if(d.clave.length!==8||d.clave.trim().length!==8){status.textContent='Use exactamente 8 caracteres, sin espacios al inicio ni al final.';return}
  if(d.clave!==d.repite){status.textContent='Las contraseñas no coinciden.';return}delete d.repite;
  if(confirm('¿Crear la cuenta de '+d.nombre+' en '+sites[d.campus]+' con acceso de '+(d.rol==='caja'?'Caja':'consulta')+'?'))task(()=>call('crear',d))};
- task(()=>call('listar'))
+ task(async()=>{await Promise.all([pendingList('listar').catch(e=>pending.textContent=e.message),call('listar').catch(e=>list.textContent=e.message)])})
 }
 window.fake34=()=>fakeUsers34;
 
@@ -1123,7 +1145,7 @@ function conectarAlumnos23(form,g){
 function show11(i,key=''){
  if(child34&&bridge34){if(i===0){bridge34.home();return}bridge34.title(menu11[i][0])}
  if(!child34&&i===0&&db11){home34();return}
- if(i===14){sections341(i);page11=i;users34();return}
+ if(i===14){if(profile11?.rol!=="superadmin")return;sections341(i);page11=i;users34();return}
  if(profile11.rol==='coord34'){if(db11&&[1,2].includes(i))consult34(i);else $('work').textContent='No se pudo abrir la consulta.';return}
  
  if(i!==9||!key)restore22();
