@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 39.3 · Panel administrativo</title>
+<title>SIP-UTI 39.5 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -2042,13 +2042,15 @@ function sheet(r){
  rect(24,y,564,h,i%2?'#edf4f7':'#f7fafb');txt(31,b,item,z,navy,true,'start',151);txt(190,b,period,z,navy,false,'start',104);
  [cap,fee,cap+fee].forEach((a,k)=>txt([379,473,580][k],b,mx(a),z,navy,k===2,'end',81))
  });
- rect(24,164,564,.65,line);txt(26,176,'IMPORTE CON LETRA',7,teal);txt(26,188,words(total(r)),8,navy,true,'start',357);
- rect(392,166,196,27,teal);txt(401,183,'TOTAL MXN',8.5,'white');txt(579,184,mx(total(r)),14,'white',true,'end',116);
- txt(26,205,'RECIBIÓ EN CAJA',7,teal);txt(26,217,r.cashier,9,navy,true,'start',169);
- rect(222,217,151,.7,sub);rect(425,217,150,.7,sub);
- txt(298,228,'Firma de quien recibe',8,sub,false,'middle');txt(500,228,'Firma del estudiante',8,sub,false,'middle');
- if(demo11)txt(26,229,'MUESTRA · SIN VALOR DE PAGO',7.5,'#903e26');
- txt(26,243,'Este recibo ampara únicamente los conceptos indicados. Conserva tu ejemplar para aclaraciones sobre pagos o adeudos anteriores.',7.65,sub,false,'start',556);
+ rect(24,164,564,.65,line);txt(26,176,'IMPORTE CON LETRA',7,teal);txt(26,188,words(total(r)),8,navy,true,'start',365);
+ rect(398,167,190,22,teal);txt(407,181,'TOTAL MXN',8,'white');txt(578,182,mx(total(r)),13,'white',true,'end',98);
+ txt(26,209,'RECIBIÓ EN CAJA',7,teal);txt(26,222,r.cashier,9,navy,true,'start',93);
+ rect(127,224,149,.7,sub);rect(298,224,145,.7,sub);
+ txt(201.5,235,'Firma de quien recibe',8,sub,false,'middle');txt(370.5,235,'Firma del estudiante',8,sub,false,'middle');
+ svg+='<rect x="462" y="194" width="125" height="34" rx="3" fill="white" stroke="#819ba7" stroke-width=".65" stroke-dasharray="3 2"/>';
+ txt(524.5,238,'SELLO UTI',7,teal,true,'middle');
+ if(demo11)txt(26,235,'MUESTRA · SIN VALOR DE PAGO',7.5,'#903e26',true,'start',96);
+ txt(26,249,'Este recibo ampara únicamente los conceptos indicados. Conserva tu ejemplar para aclaraciones sobre pagos o adeudos anteriores.',7.5,sub,false,'start',560);
  if(j<2)svg+='<path d="M16 264H596" stroke="#768e9b" stroke-width=".65" stroke-dasharray="4 3"/>';
  svg+='</g>';
  }
