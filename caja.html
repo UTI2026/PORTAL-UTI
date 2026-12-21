@@ -820,14 +820,14 @@ function simple381(d,ok,review){
  const root=$('results'),old=root.firstElementChild;
  $('history').hidden=true;
  const tools=document.createElement('div');tools.className='tools381 hidePrint';
- for(const btn of old.querySelectorAll('[data-act="print"],[data-act="xlsx"],[data-act="csv"]'))tools.append(btn);
+ for(const btn of old.querySelectorAll('[data-act="print"],[data-act="xlsx"],[data-act="csv"],[data-act="finalizar40"]'))tools.append(btn);
  const show=document.createElement('button');show.type='button';show.className='light';show.textContent='Ver detalle de ingresos';tools.prepend(show);
  show.onclick=()=>{const state=root.classList.toggle('more381');show.textContent=state?'Ocultar detalle':'Ver detalle de ingresos';show.setAttribute('aria-expanded',String(state))};
  root.className='compact381';root.insertBefore(tools,root.children[1]);
  if(d.modo!=='previa'){
  if(review){
  const back=document.createElement('button');back.className='light';back.textContent='Volver a caja';back.onclick=()=>$('today381').click();tools.prepend(back);
- if(d.estado==='en_revision'&&(review.propio||d.rol==='caja'))old.insertAdjacentHTML('afterbegin','<p class="wait381 hidePrint">Corte anterior pendiente. El operador que lo registró puede finalizarlo e imprimirlo.</p>')
+ if(d.estado==='en_revision'&&['caja','superadmin'].includes(d.rol))old.insertAdjacentHTML('afterbegin','<p class="wait381 hidePrint">Corte anterior pendiente. Caja o Superadministración puede finalizarlo e imprimirlo.</p>')
  }
  return
  }
@@ -837,8 +837,8 @@ function simple381(d,ok,review){
  const heading='<div class="head381"><h2>Arqueo y cierre</h2><span>'+d.cantidad+' recibo'+(d.cantidad===1?'':'s')+' sin corte · Hasta '+esc(dt(d.hasta))+'</span></div>';
  const amounts='<div class="metrics381"><div>Efectivo registrado<b>'+money(cash)+'</b></div><div>Otros medios<b>'+money(d.total-cash)+'</b></div><div>Total de ingresos<b>'+money(d.total)+'</b></div></div>';
  if(d.revision){
- const reviewable=['director','superadmin'].includes(d.rol)&&pending&&!pending.propio;
- entry.innerHTML='<div class="wait381"><div><b>Corte en revisión · '+esc(pending?.folio||sites[d.sede])+'</b><p>'+(reviewable?'Revisa el corte anterior para aprobarlo o devolverlo.':'Abre el corte pendiente. Su operador puede finalizarlo e imprimirlo.')+'</p></div>'+button('ver',reviewable?'Revisar corte':'Ver corte pendiente','ok',d.revision)+'</div><h3>Ingresos pendientes del siguiente cierre</h3>'+amounts+'<p>Estos ingresos siguen sin corte. Cuando se resuelva el anterior, pulsa <b>Actualizar</b>.</p>'+(can?'<button type="button" disabled>Cerrar corte</button>':'');return
+ const reviewable=d.rol==='director'&&pending&&!pending.propio;
+ entry.innerHTML='<div class="wait381"><div><b>Corte en revisión · '+esc(pending?.folio||sites[d.sede])+'</b><p>'+(reviewable?'Revisa el corte anterior para aprobarlo o devolverlo.':'Abre el corte pendiente para finalizarlo e imprimirlo.')+'</p></div>'+button('ver',reviewable?'Revisar corte':'Ver corte pendiente','ok',d.revision)+'</div><h3>Ingresos pendientes del siguiente cierre</h3>'+amounts+'<p>Estos ingresos siguen sin corte. Cuando se resuelva el anterior, pulsa <b>Actualizar</b>.</p>'+(can?'<button type="button" disabled>Cerrar corte</button>':'');return
  }
  entry.innerHTML=heading+amounts;
  if(!ok||!d.cantidad||!can){entry.insertAdjacentHTML('beforeend','<p class="note">'+(!ok?'Revisa el detalle. Los totales no coinciden.':!d.cantidad?'No hay ingresos pendientes de cierre.':'Caja debe cerrar el corte.')+'</p>');return}
@@ -911,8 +911,8 @@ function render(d){
  }).join('');
  let actions=button('print',review?'Imprimir corte con firmas / PDF':'Imprimir / PDF','light')+button('xlsx','Excel','light')+button('csv','CSV','light');
 
- if(review&&review.propio&&['caja','superadmin'].includes(d.rol)&&d.estado==='en_revision'&&ok)actions+=button('finalizar40','Finalizar corte pendiente e imprimir','ok');
- if(can&&review&&!review.propio&&d.estado==='en_revision')actions+=(ok?button('aprobar','Aprobar corte','ok'):'')+button('devolver','Devolver','warn');
+ if(review&&['caja','superadmin'].includes(d.rol)&&d.estado==='en_revision'&&ok)actions+=button('finalizar40','Finalizar corte pendiente e imprimir','ok');
+ if(d.rol==='director'&&review&&!review.propio&&d.estado==='en_revision')actions+=(ok?button('aprobar','Aprobar corte','ok'):'')+button('devolver','Devolver','warn');
  let period=(d.desde?(d.modo==='reporte'?'Desde ':'Después de ')+dt(d.desde):'Desde '+dt(d.lineas[0]?.instante))+' hasta '+dt(d.hasta);
  let lines=d.lineas.map(x=>[esc(x.folio)+'<br>'+dt(x.instante),esc(x.estudiante)+'<br>'+esc(x.matricula),esc(x.servicio+' · '+x.programa)+'<br>'+esc(x.concepto+' · '+x.periodo),esc(x.carrera)+(can&&!stored&&x.inscripcion?'<br>'+button('carrera','Editar carrera','light',x.inscripcion):''),esc(labels[x.metodo])+'<br>'+esc(x.referencia),esc(x.recibio),esc(labels[d.estado||x.estado]),money(x.capital),money(x.interes),money(x.total)]);
  $('results').innerHTML='<section><h2>'+(review?'SIP-UTI · Corte de caja · ':'')+sites[d.sede]+' · '+esc(labels[d.estado||d.modo])+'</h2><p>'+period+' · Hora del centro de México</p>'+
