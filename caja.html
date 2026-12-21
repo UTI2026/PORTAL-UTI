@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 45 · Panel administrativo</title>
+<title>SIP-UTI 46B · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -733,7 +733,7 @@ async function api(path,body){
   throw Error('Se perdió la conexión con Supabase. Verifica tu red. Si estabas guardando un movimiento, comprueba su estado antes de repetirlo.');
  }
  if(r.status===401&&token){reset();throw Error('La sesión dejó de ser válida. Vuelve a ingresar.')}
- if(r.ok&&child34&&(path.endsWith('sip35_control')&&body.p_accion!=='listar'||/sip(13_cobrar|14_cobrar|32_grupos|33_archivar)$/.test(path)||path.endsWith('sip31_sede')&&body.p_sede||/sip(12_panel|21_seguimiento|37_caja)$/.test(path)&&!['leer','buscar22','pendientes','previa','reporte','ver'].includes(body.p_accion)))bridge34.changed();
+ if(r.ok&&child34&&(path.endsWith('sip35_control')&&body.p_accion!=='listar'||/sip(13_cobrar|14_cobrar|32_grupos|33_archivar)$/.test(path)||path.endsWith('sip31_sede')&&body.p_sede||/sip(12_panel|46_permisos|21_seguimiento|37_caja)$/.test(path)&&!['leer','buscar22','pendientes','previa','reporte','ver'].includes(body.p_accion)))bridge34.changed();
  if(r.status===204)return;
  let j;
  try{j=await r.json()}catch{throw Error('Respuesta inesperada de Supabase (HTTP '+r.status+'). Verifica el resultado antes de repetir una operación.')}
@@ -1509,7 +1509,7 @@ function alcance45(p){
  return {global:true,allowed:Object.keys(sites),rpc:'sip39_tablero'}
 }
 function detalle45(r){
- return ({dir_regional:'Todos los campus · Tablero financiero y autorizaciones existentes.',adm_regional:'Todos los campus · Consulta financiera, Excel e impresión. Sin permisos de cobro ni autorización.',dir_campus:'Campus asignado · Autorizaciones existentes. Sin tablero financiero.',caja:'Ingresos · Cobros y corte individual del campus asignado.',coord34:'Consulta de grupos y estudiantes del campus. Sin cobros.'})[r]||''
+ return ({dir_regional:'Todos los campus · Tablero financiero, cancelaciones, tarifas y recargos.',adm_regional:'Todos los campus · Tablero financiero, cancelaciones, tarifas y recargos. Sin cobros.',dir_campus:'Campus asignado · Cancelaciones, tarifas y recargos. Sin tablero financiero.',caja:'Ingresos · Cobros y corte individual del campus asignado.',coord34:'Consulta de grupos y estudiantes del campus. Sin cobros.'})[r]||''
 }
 async function identidad45(p,usuario){
  const cargo=cargos343[p.rol]||({director:'Dirección de Campus',regional:'Dirección Regional',superadmin:'Superadministración'})[p.rol]||p.rol;
@@ -1518,13 +1518,52 @@ async function identidad45(p,usuario){
  dibujar(usuario);
  if(!usuario)try{const a=await api('/rest/v1/rpc/sip45_mi_usuario',{});if(token===original&&a)dibujar(a)}catch{}
 }
+function puede46(rol){
+ return ['superadmin','director','regional','dir_regional','dir_campus','adm_regional'].includes(rol)
+}
+async function abrir46(gid,aid){
+ const zone=$('local46'),session=token;
+ if(!zone)return;
+ const seq=zone.seq=(zone.seq||0)+1;
+ zone.textContent='Consultando tarifas y recargos…';
+ try{
+ const info=await api('/rest/v1/rpc/sip46_permisos',{p_accion:'leer',p_datos:{}});
+ if(!zone.isConnected||seq!==zone.seq||token!==session)return;
+ db11=info;
+ dibujar46(gid,aid)
+ }catch(e){if(zone.isConnected&&seq===zone.seq&&token===session)zone.textContent=e.message}
+}
+function dibujar46(gid,aid){
+ const zone=$('local46'),gr=db11.grupos,al=db11.alumnos;
+ const grupoCargo=l=>al.find(a=>a.id===db11.cargos.find(c=>c.cargo_id===l.cargo)?.alumno)?.grupo;
+ const pend=db11.llaves16.filter(l=>l.estado==='pendiente');
+ const g=gr.find(x=>x.id===gid)||gr.find(x=>x.id===grupoCargo(pend[0]||{}))||gr[0];
+ const a=al.find(x=>x.id===aid&&x.grupo===g?.id);
+ const grupos=gr.map(x=>{
+ const n=pend.filter(l=>grupoCargo(l)===x.id).length;
+ return '<option value="'+esc(x.id)+'">'+esc([sites[x.sede]||x.sede,x.clave,x.programa,x.generacion,x.ciclo,n?n+' por revisar':''].filter(Boolean).join(' · '))+'</option>'
+ }).join('');
+ zone.innerHTML='<div class="titleRow"><h2>Tarifas y recargos</h2><button class="light" type="button" id="actual46">Actualizar</button></div><p>'+pend.length+' solicitudes de condonación pendientes en tus campus.</p>'+(g?'<label>Campus y grupo<select style="width:100%;margin:8px 0 16px" id="gr46">'+grupos+'</select></label><div id="vista46"></div>':'<p>Sin grupos activos disponibles.</p>');
+ $('actual46').onclick=()=>abrir46(g?.id,a?.id);
+ if(!g)return;
+ $('gr46').value=g.id;$('gr46').onchange=e=>dibujar46(e.target.value);
+ $('vista46').onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;e.stopPropagation();dibujar46(g.id,b.dataset.to==='5'?b.dataset.k:null)};
+ view16(g,a||null)
+}
+
 function direccion45(own){
- const nav=$('nav11'),work=$('work'),fin=!!alcance45(own),autoriza=['dir_regional','dir_campus'].includes(own.rol);
+ const nav=$('nav11'),work=$('work'),fin=!!alcance45(own),autoriza=['dir_regional','adm_regional','dir_campus'].includes(own.rol);
  nav.innerHTML=(fin?'<button type="button" id="navFin45">'+icon34(15)+'<span>Tablero financiero</span></button>':'')+
- (autoriza?'<button type="button" id="limitedNav36">'+icon34(10)+'<span>Autorizaciones</span><strong class="count36" id="limitCount36">…</strong></button>':'');
+ (autoriza?'<button type="button" id="limitedNav36">'+icon34(10)+'<span>Autorizaciones</span><strong class="count36" id="limitCount36">…</strong></button><button type="button" id="nav46">'+icon34(3)+'<span>Tarifas y recargos</span></button>':'');
  work.innerHTML='<div class="hidePrint" style="margin-bottom:14px"><b>'+esc(cargos343[own.rol])+'</b> · '+esc(own.campus?sites[own.campus]:'Todos los campus')+'</div>'+
- (fin?'<div id="fin45"></div>':'')+(autoriza?'<section id="aut45" hidden><h2>Autorizaciones</h2><div id="limited36" class="bandeja35"></div></section>':'');
+ (fin?'<div id="fin45"></div>':'')+(autoriza?'<section id="aut45" hidden><h2>Autorizaciones</h2><div id="limited36" class="bandeja35"></div></section><section id="local46" hidden></section>':'');
+ $('nav46').onclick=()=>{
+ if(fin){$('fin45').hidden=true;$('navFin45').classList.toggle('current',false)}
+ $('aut45').hidden=true;$('limitedNav36').classList.toggle('current',false);
+ $('nav46').classList.toggle('current',true);$('local46').hidden=false;abrir46()
+ };
  function mostrar(tablero){
+ $('local46').hidden=true;$('nav46').classList.toggle('current',false);
   if(fin){$('fin45').hidden=!tablero;$('navFin45').classList.toggle('current',tablero)}
   if(autoriza){$('aut45').hidden=tablero;$('limitedNav36').classList.toggle('current',!tablero)}
   if(tablero&&fin)tablero39($('fin45'));
@@ -2652,7 +2691,7 @@ async function download14(r,one,button){
 }
 
 const niveles18={alumno:'Egresado UTI · Fidelidad',colaborador:'Colaborador',externo:'Externo'};
-const regla18=(grupo,catalogo)=>db11.reglas18.find(t=>t.grupo===grupo&&t.catalogo===catalogo)?.regla;
+const regla18=(grupo,catalogo)=>db11.sedes46?.find(x=>x.grupo===grupo&&x.catalogo===catalogo)?.regla||db11.reglas18.find(t=>t.grupo===grupo&&t.catalogo===catalogo)?.regla;
 function etapa18(r,d){
  return d<=r.finpromo?['Promoción',r.promo]:d<=r.finord?['Ordinario',r.ordinario]:['Siguiente generación',r.extra]
 }
@@ -2663,14 +2702,21 @@ function tabla18(r,pagado=0,liquidado=false){
 function price16(a,c,src=db11){
  if(!c)return {};
  const base=src.bases16.some(t=>t.grupo===a.grupo&&t.catalogo===c.id);
- const rate=base?src.tarifas.find(p=>p.grupo===a.grupo&&p.concepto===c.concepto):null;
+ let rate=base?src.tarifas.find(p=>p.grupo===a.grupo&&p.concepto===c.concepto):null;
  const fixed=src.especiales16.find(t=>t.grupo===a.grupo&&t.catalogo===c.id);
  const record=src.personales.find(t=>t.alumno===a.id&&t.concepto===c.concepto&&(t.catalogo===c.id||(!t.catalogo&&base)));
  const own=record&&(!record.fin16||record.fin16>=src.hoy)?record:null;
- const r=src.reglas18.find(t=>t.grupo===a.grupo&&t.catalogo===c.id)?.regla,cat=src.categorias18[a.id];
+ const local=src.sedes46?.find(x=>x.grupo===a.grupo&&x.catalogo===c.id)?.regla;
+ const r=local?(c.concepto==='curso'?null:local):src.reglas18.find(t=>t.grupo===a.grupo&&t.catalogo===c.id)?.regla,cat=src.categorias18[a.id];
  let general=rate?.unitario??fixed?.importe??c.sugerido,source=rate||fixed?'Generación':c.sugerido?'Catálogo':'Sin tarifa';
  if(r?.alumno){general=r[cat];source=niveles18[cat]||'Asignar categoría'}
  if(r?.finpromo)[source,general]=etapa18(r,src.hoy);
+ if(local){
+ const z=local;
+ general=z.finpromo?etapa18(z,src.hoy)[1]:z.ordinario;
+ source='Generación';
+ rate={ordinario:z.ordinario/100,promo:z.promo?z.promo/100:null,extra:z.extra?z.extra/100:null,finpromo:z.finpromo,finord:z.finord,unitario:general};
+ }
  return {base,rate,own,record,general,value:own?.importe??general,source:own?'Individual':source,r}
 }
 function servicio18(x,g){
@@ -2685,7 +2731,7 @@ function bloqueo18(c,prev,g){
 }
 function view16(g,a=null){
  if(g.servicio==='diplomado')return;
- const W=$('work'),role=profile11.rol,dir=['director','regional'].includes(role),cash=['superadmin','caja'].includes(role);
+ const role=profile11.rol,W=limitado343(role)?$('vista46'):$('work'),dir=puede46(role),cash=['superadmin','caja'].includes(role);
  if(!db11.version18){W.insertAdjacentHTML('beforeend',panel11('Tarifas','No se recibieron las reglas de tarifas. Verifica la conexión al proyecto de pagos de SIP-UTI 22.'));return}
  const target=a||{grupo:g.id},actions=[];
  function button(t,fn,style='light'){return '<button type="button" class="'+style+'" data-s16="'+(actions.push(fn)-1)+'">'+esc(t)+'</button>'}
@@ -2726,29 +2772,40 @@ function view16(g,a=null){
  modal.querySelector('form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,d={grupo:g.id,...params};
  for(const [k,v] of new FormData(f))d[k]=v.trim()||null;
+ if(op==='general16'&&tipo==='curso'&&[d.promo,d.extra,d.finpromo,d.finord].some(Boolean)&&![d.promo,d.extra,d.finpromo,d.finord].every(Boolean)){$('error16').textContent='Completa ambos precios especiales y sus fechas o deja los cuatro campos vacíos.';return}
  if(!d.motivo){$('error16').textContent='El motivo es obligatorio.';return}
  if(d.razon)d.motivo=d.razon+' · '+d.motivo;if(tit&&(d.finpromo>=d.finord||Number(d.promo)>Number(d.importe)||Number(d.extra)<Number(d.importe))){$('error16').textContent='Revisa el orden de las fechas y los tres importes.';return}
  for(const key of ['importe','colaborador','externo'])if(d[key])d[key]=Math.round(100*Number(d[key]));
  const save=f.querySelector('.ok');save.disabled=true;
  try{
- db11=demo11?simulateEdit22(op,d):await api('/rest/v1/rpc/sip12_panel',{p_accion:op,p_datos:d});modal.close();show11(a?5:3,a?.id||g.id);
+ if(!demo11&&['general16','personal16','restaurar16','autorizar16','rechazar16'].includes(op)){
+ const session=token;
+ modal.oncancel=e=>e.preventDefault();f.inert=true;
+ await api('/rest/v1/rpc/sip46_permisos',{p_accion:op,p_datos:d});
+ modal.close();if(token!==session)return;
+ if(limitado343(role)){await abrir46(g.id,a?.id);if(token!==session)return}
+ else{
+ try{const data=await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});if(token!==session)return;db11=data;show11(a?5:3,a?.id||g.id)}
+ catch(e){$('notice').textContent='Cambio guardado. Actualiza la página para ver los datos.';return}
+ }
+ }else{db11=demo11?simulateEdit22(op,d):await api('/rest/v1/rpc/sip12_panel',{p_accion:op,p_datos:d});modal.close();show11(a?5:3,a?.id||g.id)}
  $('notice').textContent=({vincular18:'Cuenta actualizada con las tres etapas de titulación.',categoria18:'Categoría guardada para los próximos cargos de maestría.',fecha16:'Vencimiento actualizado. Se conservaron los recargos.',autorizar16:'Condonación aplicada y llave utilizada.',rechazar16:'Solicitud rechazada. Se conserva el recargo.',solicitar16:'Solicitud enviada. El saldo se mantiene hasta la autorización.'})[op]||'Tarifa actualizada para cargos nuevos. Los adeudos anteriores se conservan.'
- }catch(err){$('error16').textContent=err.message;save.disabled=false}
+ }catch(err){f.inert=false;modal.oncancel=null;if(modal.open){$('error16').textContent=err.message;save.disabled=false}}
  };modal.showModal()
  }
  const cats=db11.catalogo.filter(c=>c.activo&&catalogo27(c)).sort((x,y)=>Number(y.servicio===g.servicio)-Number(x.servicio===g.servicio));
  const rows=cats.map(c=>{
  const {base,own,general,value,source,rate,r}=price16(target,c);
- const params={catalogo:c.id,alumno:a?.id,anterior:price16(target,c).record?.id||null};
- const caption=c.nombre+' · '+(a?a.nombre+' · '+a.matricula:g.programa+' · '+g.generacion+' · '+g.ciclo);
- let controls=(a?cash:role==='superadmin')?button(a?'Ajustar':value?'Editar':'Definir',()=>edit(a?'personal16':'general16',a?'Ajuste individual':'Tarifa de la generación',caption,params,!a?(r?.ordinario||r?.alumno||rate?.ordinario*100||value||null):value||null,!a&&base?(rate||{}):null)):'';
- if(a&&own&&(cash))controls+=' '+button('Restaurar',()=>edit('restaurar16','Restaurar tarifa general',caption+' · '+fmt(general),params));
+ const params={revision:db11.sedes46?.find(t=>t.grupo===g.id&&t.catalogo===c.id)?.revision||null,catalogo:c.id,alumno:a?.id,anterior:price16(target,c).record?.id||null};
+ const caption=(sites[g.sede]||g.sede)+' · '+c.nombre+' · '+(a?a.nombre+' · '+a.matricula:g.programa+' · '+g.generacion+' · '+g.ciclo);
+ let controls=dir?button(a?'Ajustar':value?'Editar':'Definir',()=>edit(a?'personal16':'general16',a?'Ajuste individual':'Tarifa de la generación',caption,params,!a?(r?.ordinario||r?.alumno||rate?.ordinario*100||value||null):value||null,!a&&base?(rate||{}):null)):'';
+ if(a&&price16(target,c).record&&dir)controls+=' '+button('Restaurar',()=>edit('restaurar16','Restaurar tarifa general',caption+' · '+fmt(general),params));
  const name='<b>'+esc(c.nombre)+'</b><br><small>'+esc(label11(c.servicio))+(base?' · Base del grupo':'')+'</small>';
  if(!a&&r?.alumno)return [name,'—',Object.entries(niveles18).map(([k,l])=>l+' · <b>'+money(r[k])+'</b>').join('<br>'),'—','Por categoría',controls];
  if(!a&&r?.finpromo)return [name,money(r.promo)+'<br>Hasta '+pretty12(r.finpromo),money(r.ordinario)+'<br>Hasta '+pretty12(r.finord),money(r.extra)+'<br>Después del '+pretty12(r.finord),'<b>'+fmt(value)+'</b><br>'+source,controls];
  return a?[name,fmt(general),'<b>'+fmt(value)+'</b>',source+(own?'<br><small>'+esc(own.autor)+' · '+esc(own.motivo)+(own.fin16?'<br>Hasta '+pretty12(own.fin16):'')+'</small>':''),controls]:[name,rate?.promo?money(rate.promo*100)+' hasta '+pretty12(rate.finpromo):'—',rate?money(rate.ordinario*100)+(rate.finord?' hasta '+pretty12(rate.finord):''):fmt(value),rate?.extra?money(rate.extra*100):'—','<b>'+fmt(value)+'</b><br><small>'+source+'</small>',controls]
  });
- let body=panel11(a?'Tarifas de '+esc(a.nombre):'Tarifas de la generación','<p>'+(a?'Los ajustes solo se aplican a cargos nuevos de esta inscripción. Restaurar vuelve al precio general.':'Los cambios aplican a todos los grupos del programa, generación y ciclo seleccionados. Define el curso y el trámite de titulación por separado. El primer pago registra el cargo correspondiente.')+'</p>'+table11(a?['Concepto','General','Alumno','Origen','']:['Concepto','Promoción','Ordinario','Siguiente generación / Extemporáneo','Vigente hoy',''],rows),a?btn11('Ver grupo',3,g.id):(cash?btn11('Ir a Ingresos',9):''));
+ let body=panel11(a?'Tarifas de '+esc(a.nombre):'Tarifas de la generación','<p>'+(a?'Los ajustes solo se aplican a cargos nuevos de esta inscripción. Restaurar vuelve al precio general.':'Los cambios aplican solo en '+esc(sites[g.sede]||g.sede)+', a los grupos del mismo programa, generación y ciclo. Se conservan los cargos existentes. Define el curso y el trámite de titulación por separado. El primer pago registra el cargo correspondiente.')+'</p>'+table11(a?['Concepto','General','Alumno','Origen','']:['Concepto','Promoción','Ordinario','Siguiente generación / Extemporáneo','Vigente hoy',''],rows),a?btn11('Ver grupo',3,g.id):(cash?btn11('Ir a Ingresos',9):''));
  const members=a?[a]:members11(g),charges=db11.cargos.filter(x=>members.some(y=>y.id===x.alumno));
  
  if(a&&role==='superadmin')for(const c of charges.filter(x=>x.concepto==='titulacion'&&!x.escala18&&x.capital_pendiente>0)){
@@ -2932,7 +2989,7 @@ form17.onsubmit=async e=>{
 let local22=null;
 const initials22=n=>String(n||'').trim().split(/\s+/).filter(Boolean).map(v=>v[0].toUpperCase()).join('')||'—';
 const oper22=()=>['caja','superadmin'].includes(profile11.rol);
-const director22=()=>['director','regional'].includes(profile11.rol);
+const director22=()=>['director','regional','superadmin'].includes(profile11.rol);
 const totals22=rows=>rows.reduce((r,c)=>{
  const capital=Number(c.capital)||0,paid=Number(c.pagado)||0,fee=Number(c.interes_pendiente)||0;
  r.capital+=capital;r.paid+=paid;r.saldo+=Number(c.saldo)||0;r.fee+=fee;
@@ -3123,7 +3180,7 @@ function tablero39(destino=$('work')){
  '<h2>Situación al '+pretty(d.hoy)+'</h2><div class="k39 current39">'+metric('Alumnos liquidados',d.liquidados,'Con cargos y saldo cero')+metric('Alumnos con adeudo',d.deudores,'Con saldo pendiente')+metric('Cortes en revisión',waiting,'Todos los grupos del campus')+metric('Efectivo por entregar',money(due),'Cortes aprobados con arqueo')+'</div>'+
  '<p class="note39">Los saldos consideran cargos registrados de cursos y titulación en inscripciones activas, según el campus de origen y la generación. Los cortes pendientes se muestran por campus receptor, sin filtro de generación ni fecha.</p>'+
  '<details '+(cuts.length?'open':'')+'><summary>Cortes pendientes ('+cuts.length+')</summary>'+table11(['Campus','Folio','Cierre','Estado','Contado'],cuts.map(x=>[...x.slice(0,4).map(esc),typeof x[4]==='number'?money(Math.round(x[4]*100)):x[4]]))+'</details><details><summary>Detalle diario</summary>'+daily+'</details>';
- $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 45',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
+ $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 46B',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
  $('pdf39').onclick=()=>{const closed=[...view.querySelectorAll('details:not([open])')];closed.forEach(a=>a.open=true);try{window.print()}finally{closed.forEach(a=>a.open=false)}}
  }
  async function load(){
@@ -3215,7 +3272,7 @@ function board38(){
 }
 function changes38(x){
  const a=x.anterior||{},b=x.nuevo||{},keys=[...new Set([...Object.keys(a),...Object.keys(b)])];
- const val=(o,k)=>Object.hasOwn(o,k)?esc(typeof o[k]==='object'?JSON.stringify(o[k]):String(o[k])):'—';
+ const val=(o,k)=>['general16','personal16','restaurar16','autorizar16','rechazar16'].includes(x.operacion)&&['importe','promo','ordinario','extra','saldo','solicitado'].includes(k)&&Number.isFinite(o[k])?money(o[k]):Object.hasOwn(o,k)?esc(typeof o[k]==='object'?JSON.stringify(o[k]):String(o[k])):'—';
  return '<div class="changes38">'+table11(['Campo','Anterior','Nuevo'],keys.filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k])).map(k=>[esc(k.replaceAll('_',' ')),val(a,k),val(b,k)]))+'</div>'
 }
 function download38(result,page,desc,amount,pdf){
@@ -3230,8 +3287,8 @@ function audit22(){
  const form=$('auditForm22');let page=1,result={filas:[],cantidad:0};
  board38();const labelsEnt={accesos:'Acceso',arqueos:'Arqueo',cancelaciones:'Cancelación',respaldos:'Respaldo',cargos:'Cargo',pagos:'Cobro',pago_detalle:'Partida del cobro',intereses:'Recargo automático',llaves_interes:'Llave de recargo',condonaciones:'Condonación',precios12:'Tarifa individual',tarifas:'Tarifa general',tarifas16:'Tarifa general',reglas18:'Escala de precios',notas21:'Acuerdo / observación',cortes:'Corte de caja',inscripciones:'Inscripción',grupos:'Grupo',estudiantes:'Estudiante',catalogo12:'Catálogo'};
  const cambio=x=>x.entidad==='grupos'&&x.nuevo?.cambio32?.lote!==x.anterior?.cambio32?.lote?x.nuevo?.cambio32:null;
- const desc=x=>cambio(x)?('Grupo · '+({eliminar:'Eliminado',corregir:'Corregido',restaurar:'Restaurado'}[cambio(x).accion]||'Cambio')+' · '+x.nuevo.clave):(labelsEnt[x.entidad]||x.entidad)+' · '+({INSERT:'Alta',UPDATE:'Modificación',DELETE:'Baja'}[x.operacion]||x.operacion);
- function amount(x){const o=x.nuevo||x.anterior||{};let v=o.importe_centavos??o.capital_centavos??o.centavos??o.solicitado_centavos??o.total_centavos??o.importe; if(x.entidad==='pago_detalle')v=(o.capital_centavos||0)+(o.interes_centavos||0);return Number.isFinite(v)?money(v):'—'}
+ const desc=x=>cambio(x)?('Grupo · '+({eliminar:'Eliminado',corregir:'Corregido',restaurar:'Restaurado'}[cambio(x).accion]||'Cambio')+' · '+x.nuevo.clave):(labelsEnt[x.entidad]||x.entidad)+' · '+({INSERT:'Alta',UPDATE:'Modificación',DELETE:'Baja',general16:'Cambio por campus',personal16:'Ajuste individual',restaurar16:'Restauración',autorizar16:'Condonación autorizada',rechazar16:'Condonación rechazada'}[x.operacion]||x.operacion);
+ function amount(x){const o=x.nuevo||x.anterior||{};let v=o.importe_centavos??o.capital_centavos??o.centavos??o.solicitado_centavos??o.total_centavos??o.importe??o.ordinario??o.solicitado; if(x.entidad==='pago_detalle')v=(o.capital_centavos||0)+(o.interes_centavos||0);return Number.isFinite(v)?money(v):'—'}
  async function load(){
  const d=Object.fromEntries(new FormData(form));
  if(d.desde>d.hasta)throw Error('Revisa las fechas.');
@@ -3268,7 +3325,7 @@ async function mantenimiento41(){
  const tiles=arr=>'<div class="tiles43">'+arr.map(k=>'<div>'+esc(labels[k])+'<b>'+Number(d[k]).toLocaleString('es-MX')+'</b></div>').join('')+'</div>';
  box.innerHTML=`<style>#m43 .tiles43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px;margin:12px 0}#m43 .tiles43 div{background:#eef6f8;padding:10px 12px;border-radius:10px;font-size:13px;color:#365870}#m43 .tiles43 b{display:block;color:#006c66;font-size:21px}#m43 h3{margin-top:18px}#m43 button{font-size:14px}#m43 button:disabled{cursor:not-allowed}#m43 td{overflow-wrap:anywhere}#m43 #confirmar43{padding:16px;background:#fff4eb;border-left:4px solid #ab411b;margin:14px 0;border-radius:9px}#m43 label{margin-bottom:12px}#m43 input{width:100%;min-width:0}#m43 #mensaje43{color:#963713;margin-top:10px}</style>
  <div class="head36"><h2>Mantenimiento del sistema</h2><button class="light" id="reload43">Actualizar</button></div>
- <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 45</p>
+ <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 46B</p>
  ${tiles(Object.keys(labels).slice(0,9))}<details><summary>Ver más registros</summary>${tiles(Object.keys(labels).slice(9))}</details>
  <h3>Próximos folios por campus</h3>${table11(['Campus','Recibo','N.º de corte'],(v.series||[]).map(s=>[esc(s.nombre),esc(s.prefijo)+'-'+String(s.recibo).padStart(6,'0'),String(s.corte).padStart(6,'0')]))}
  <small>Los cortes siguen siendo individuales. Cada campus comparte la numeración.</small>
