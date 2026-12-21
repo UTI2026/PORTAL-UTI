@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 36 · Panel administrativo</title>
+<title>SIP-UTI 37 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -74,6 +74,24 @@ body.on:not(.printing13){background:white}body.on:not(.printing13) #results{colo
 #hub36 .bandeja35{padding:0;border:none;max-height:none;overflow:visible}
 #hub36 .keys36{overflow:auto}
 #hub36 .search36{width:min(100%,340px);padding:9px;border:1px solid #b5ceda;border-radius:8px;font:inherit;margin-bottom:8px}
+.count37{width:min(760px,96vw);max-height:94vh;padding:clamp(13px,2vw,24px);border:0;border-radius:18px;color:#10324b;overflow:auto}
+.count37::backdrop{background:#06213799}
+.count37 h2,.count37 p{margin:0 0 10px}
+.count37 h3,.proof37 h3{margin:8px 0;color:#055d60}
+.tot37,.pieces37{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:10px 0}
+.tot37>div{background:#e7f5f4;padding:12px;border-radius:10px;font-size:14px}
+.tot37>div:first-child{background:#0a3452;color:white}
+.tot37 b{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
+.pieces37{grid-template-columns:1fr 1fr;gap:18px}
+.pieces37 label{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;gap:5px;margin-bottom:4px;font-size:14px}
+.pieces37 small{text-align:right;overflow-wrap:anywhere}
+.pieces37 input{width:100%;padding:6px;min-width:0;min-height:32px}
+.count37 textarea{width:100%;font:inherit;border:1px solid #aac3cb;border-radius:8px;padding:8px}
+.count37 .yes37{display:flex;align-items:center;gap:10px;margin:12px 0}
+.yes37 input{width:20px;height:20px;min-height:0}
+.proof37{border-top:1px solid #c4dae5;margin:12px 0;break-inside:avoid}
+@media(max-width:620px){.pieces37{grid-template-columns:1fr}.tot37{gap:4px}.tot37>div{padding:6px;font-size:12px}.tot37 b{font-size:13px}.count37 .tot37{position:sticky;top:0;background:white;z-index:1}}
+@media print{.proof37 .tot37>div{color:black;background:white;border:1px solid #aaa}.proof37 .tot37 b{font-size:12px}}
 </style>
 <style>
 body{background:#f1f5f9;color:#14324b;font-family:Inter,"Segoe UI",Arial,sans-serif}header{border:0}main{width:min(96%,1480px)}
@@ -585,7 +603,7 @@ dialog.modal35{width:min(470px,95vw);max-height:92dvh;overflow:auto;border:0;bor
 <div class="row"><label>Campus receptor<select id="site"></select></label><label>Consulta<select id="mode"><option value="previa">Vista previa de cierre</option><option value="reporte">Reporte por periodo</option></select></label>
 <label id="startBox" style="display:none">Desde<input type="datetime-local" step="1" id="start"></label>
 <label>Hasta, hora del centro de México<input type="datetime-local" step="1" id="end"></label>
-<button id="load">Consultar</button><button id="now" class="light">Hasta ahora</button></div></section>
+<button id="load">Consultar</button><button id="now" class="light">Hasta ahora</button><button type="button" id="past37" class="light">Cortes anteriores</button></div></section>
 <div id="cash11" hidden><div id="results"></div><section id="history"></section></div></div></main>
 <dialog id="clave17" class="edit16" aria-labelledby="titulo17">
 <form id="form17">
@@ -619,7 +637,7 @@ async function api(path,body){
   throw Error('Se perdió la conexión con Supabase. Verifica tu red. Si estabas guardando un movimiento, comprueba su estado antes de repetirlo.');
  }
  if(r.status===401&&token){reset();throw Error('La sesión dejó de ser válida. Vuelve a ingresar.')}
- if(r.ok&&child34&&(path.endsWith('sip35_control')&&body.p_accion!=='listar'||/sip(13_cobrar|14_cobrar|32_grupos|33_archivar)$/.test(path)||path.endsWith('sip31_sede')&&body.p_sede||/sip(12_panel|21_seguimiento|09_caja)$/.test(path)&&!['leer','buscar22','pendientes','previa','reporte'].includes(body.p_accion)))bridge34.changed();
+ if(r.ok&&child34&&(path.endsWith('sip35_control')&&body.p_accion!=='listar'||/sip(13_cobrar|14_cobrar|32_grupos|33_archivar)$/.test(path)||path.endsWith('sip31_sede')&&body.p_sede||/sip(12_panel|21_seguimiento|37_caja)$/.test(path)&&!['leer','buscar22','pendientes','previa','reporte','ver'].includes(body.p_accion)))bridge34.changed();
  if(r.status===204)return;
  let j;
  try{j=await r.json()}catch{throw Error('Respuesta inesperada de Supabase (HTTP '+r.status+'). Verifica el resultado antes de repetir una operación.')}
@@ -686,15 +704,18 @@ function resetView(){data=null;$('results').innerHTML=$('history').innerHTML=''}
 for(let id of ['start','end','site','mode'])$(id).oninput=()=>{resetView();$('startBox').style.display=$('mode').value==='reporte'?'grid':'none'}
 $('site').onchange=()=>{if(page11===7){$('end').value='';if($('mode').value==='previa')task(()=>query())}};
 $('load').onclick=()=>task(()=>query());$('now').onclick=()=>task(async()=>{$('end').value='';await query()})
-async function query(action=$('mode').value,cut=null,note=null,ins=null){
- let params={p_sede:$('site').value,p_accion:action,p_desde:$('start').value||null,p_hasta:$('end').value||null,p_corte:cut,p_nota:note,p_firma:data?.firma||null,p_inscripcion:ins};
+async function query(action=$('mode').value,cut=null,note=null,ins=null,arqueo=null){
+ let params={p_sede:$('site').value,p_accion:action,p_desde:$('start').value||null,p_hasta:$('end').value||null,p_corte:cut,p_nota:note,p_firma:data?.firma||null,p_inscripcion:ins,p_arqueo:arqueo};
  if(action==='reporte'&&!params.p_desde)throw Error('Indica el inicio del reporte.');
- let d=await api('/rest/v1/rpc/sip09_caja',params);
+ let d=await api('/rest/v1/rpc/sip37_caja',params);
+ if(!d?.version37)throw Error('Comprueba la instalación de Supabase 37.');
+ if(params.p_sede!==$('site').value)return;
  if(action==='carrera')return query();
  if(['enviar','devolver','aprobar'].includes(action))clear10();data=d;if(d.modo!=='ver')$('end').value=d.hasta;
  if(!$('start').value)$('start').value=d.hasta.slice(0,10)+'T00:00';
  render(d)
 }
+$('past37').onclick=()=>task(async()=>{if(!data){$('end').value='';await query('previa')}if(data)$('history').scrollIntoView({block:'start'})});
 const button=(act,name,cls='',key='')=>'<button class="'+cls+'" data-act="'+act+'" data-key="'+esc(key)+'">'+esc(name)+'</button>';
 const table=(heads,rows,foot='')=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>'+foot+'</table></div>';
 const sums=[['programa','Ingresos por curso y programa'],['carrera','Ingresos por carrera'],['metodo','Formas de pago']];
@@ -705,8 +726,8 @@ function render(d){
   let rows=d.grupos.filter(x=>x.tipo===key),sum=rows.reduce((s,x)=>s+x.monto,0);ok=ok&&sum===total;
   return '<div class="box"><h3>'+title+'</h3>'+table(['Concepto','Importe'],rows.map(x=>[esc(key==='metodo'?labels[x.etiqueta]:x.etiqueta),money(x.monto)]),'<tfoot><tr><td>Total</td><td>'+money(sum)+'</td></tr></tfoot>')+'</div>'
  }).join('');
- let actions=button('print',review?'Imprimir corte con firmas / PDF':'Imprimir / PDF','light')+button('csv','Descargar CSV','light');
- if(ok&&d.cantidad&&d.modo==='previa'&&!d.revision&&['caja','superadmin'].includes(d.rol))actions+=button('enviar','Cerrar corte','ok');
+ let actions=button('print',review?'Imprimir corte con firmas / PDF':'Imprimir / PDF','light')+button('xlsx','Excel','light')+button('csv','CSV','light');
+ if(ok&&d.cantidad&&d.modo==='previa'&&!d.revision&&['caja','superadmin'].includes(d.rol))actions+=button('enviar','Realizar arqueo','ok');
  if(can&&review&&!review.propio&&d.estado==='en_revision')actions+=(ok?button('aprobar','Aprobar corte','ok'):'')+button('devolver','Devolver','warn');
  let period=(d.desde?(d.modo==='reporte'?'Desde ':'Después de ')+dt(d.desde):'Desde '+dt(d.lineas[0]?.instante))+' hasta '+dt(d.hasta);
  let lines=d.lineas.map(x=>[esc(x.folio)+'<br>'+dt(x.instante),esc(x.estudiante)+'<br>'+esc(x.matricula),esc(x.servicio+' · '+x.programa)+'<br>'+esc(x.concepto+' · '+x.periodo),esc(x.carrera)+(can&&!stored&&x.inscripcion?'<br>'+button('carrera','Editar carrera','light',x.inscripcion):''),esc(labels[x.metodo])+'<br>'+esc(x.referencia),esc(x.recibio),esc(labels[d.estado||x.estado]),money(x.capital),money(x.interes),money(x.total)]);
@@ -715,8 +736,8 @@ function render(d){
  (review?.automatico19?desglose19(d):'<div class="big">'+money(total)+' MXN</div>')+'<p>'+d.cantidad+' recibos · '+d.lineas.length+' conceptos</p><p class="tag">'+(ok?'Los tres resúmenes coinciden con el total':'Diferencia detectada. Revisa los importes.')+'</p>'+
  (d.modo==='previa'?'<p>Solo incluye ingresos sin corte. El inicio se fija con el último corte aprobado.</p>':'')+
  (d.revision&&!stored?'<p class="hidePrint">Hay un corte en revisión. '+button('ver','Abrir corte','light',d.revision)+'</p>':'')+
- '<div class="row">'+actions+'</div></section><div class="grid">'+groups+'</div><section><h2>Detalle por concepto</h2><p>Un mismo recibo puede incluir varios conceptos. Cada fila muestra únicamente el importe de esa partida.</p>'+table(['Folio y fecha','Estudiante','Programa y concepto','Carrera','Forma y referencia','Recibió','Estado','Capital','Interés','Importe'],lines)+(review?firmas19(d,review):'')+'</section>';
- $('history').innerHTML='<h2>Concentrado de cortes · '+esc(sites[d.sede])+'</h2><p>Hora del centro de México · Último límite aprobado '+(d.ultimo?dt(d.ultimo):'Sin cierre anterior')+'</p>'+table11(['Corte','Periodo','Cerró','Total registrado','Efectivo registrado','Otros medios','Estado','Revisó','Observaciones',''],d.hist.map(h=>['<b>'+esc(h.folio)+'</b>',dt(h.desde)+'<br>'+dt(h.hasta),esc(h.autor)+'<br>'+dt(h.enviado),money(h.total),h.efectivo19==null?'—':money(h.efectivo19),h.otros19==null?'—':money(h.otros19),labels[h.estado],esc(h.revisor),esc(h.comentario)+'<br>'+esc(h.nota),button('ver','Consultar','light',h.id)]))
+ (review?proof37(d,review,can):'')+'<div class="row">'+actions+'</div></section><div class="grid">'+groups+'</div><section><h2>Detalle por concepto</h2><p>Un mismo recibo puede incluir varios conceptos. Cada fila muestra únicamente el importe de esa partida.</p>'+table(['Folio y fecha','Estudiante','Programa y concepto','Carrera','Forma y referencia','Recibió','Estado','Capital','Interés','Importe'],lines)+(review?firmas19(d,review):'')+'</section>';
+ history37(d)
 }
 function csv(d){
  const amount=n=>(n/100).toFixed(2);
@@ -728,6 +749,16 @@ function csv(d){
 }
 $('panel').onclick=e=>{let b=e.target.closest('[data-act]');if(!b||!data)return;
  let {act,key}=b.dataset;
+ if(act==='xlsx')return report37(data);
+ if(act==='recibir'){
+ const d=data, h=d.hist.find(v=>v.id===d.id);
+ const value=prompt('Recepción física · '+sites[d.sede]+' · '+h.folio+'\nCuenta el efectivo entregado y escribe el importe recibido en pesos sin separador de miles.');
+ if(value===null)return;
+ const n=value.trim().replace(',','.');
+ if(!/^\d{1,12}(?:\.\d{1,2})?$/.test(n)||Math.round(Number(n)*100)!==d.arqueo.contado)return alert('El importe debe coincidir con el efectivo contado. Verifica la entrega antes de confirmar.');
+ if(confirm('Confirmo que recibí físicamente '+money(d.arqueo.contado)+' de '+h.autor+' por el corte '+h.folio+'.'))task(()=>query('recibir',d.id,null,null,{recibido:d.arqueo.contado}));return
+ }
+ if(act==='aprobar'&&data.arqueo&&!confirm('Revisión de efectivo · '+delta37(data.arqueo.contado-data.arqueo.esperado)+'\n'+(data.arqueo.motivo||'')+'\nLa entrega física se confirma después de aprobar. ¿Continuar?'))return;
  if(act==='enviar')return iniciarCierre16(data);if(act==='print')return window.print();if(act==='csv')return csv(data);
  if(act==='ver')return task(async()=>{await query('ver',key);window.scrollTo(0,0)});
  if(act==='carrera'){let x=data.lineas.find(y=>y.inscripcion===key);let note=prompt('Carrera de '+x.estudiante+' para esta inscripción. Los cortes enviados conservan su información.',x.carrera==='Sin carrera registrada'?'':x.carrera);if(note?.trim())task(()=>query('carrera',null,note.trim(),key));return}
@@ -2484,26 +2515,75 @@ function desglose19(d){
  return '<div class="importe19"><div>Efectivo registrado <b>'+money(cash)+'</b></div><div>Otros medios <b>'+money(d.total-cash)+'</b></div><div>Total registrado <b>'+money(d.total)+' MXN</b></div></div>'
 }
 function firmas19(d,h){
+ if(d.arqueo)return '<div class="firmas19"><div class="cab19">'+esc(h.folio)+' · '+esc(sites[d.sede])+' · Efectivo contado '+money(d.arqueo.contado)+' · '+esc(status37(h))+'</div><div><strong>Responsable del cierre</strong><div class="trazo19"></div>'+esc(h.autor)+'</div><div><strong>Recepción de efectivo</strong><div class="trazo19"></div>'+esc(d.arqueo.recibe||status37(h))+'</div></div>';
  return '<div class="firmas19"><div class="cab19">SIP-UTI · '+esc(sites[d.sede])+' · '+esc(h.folio)+' · '+dt(h.enviado)+' · '+money(d.total)+' MXN</div>'+
  '<div><strong>Persona que registra el corte</strong><div class="trazo19"></div><b>'+esc(h.autor)+'</b><small>Firma de quien registra</small></div>'+
  '<div><strong>Persona que recibe el corte</strong><div class="trazo19"></div><b>Nombre y firma de quien recibe</b><small>Fecha y hora ____________________</small></div></div>'
 }
+const den37=[100000,50000,20000,10000,5000,2000,2000,1000,500,200,100,50,20,10,5];
+const cash37=d=>d.lineas.filter(x=>x.metodo==='efectivo').reduce((n,x)=>n+x.total,0);
+const delta37=n=>n===0?'Sin diferencia':(n<0?'Faltante ':'Sobrante ')+money(Math.abs(n));
+const status37=h=>h.fisico==null?'Sin arqueo 37':h.estado==='devuelto'?'Devuelto':h.estado!=='aprobado'?'Por aprobar':!h.fisico?'Sin efectivo':h.fecha_recibe?'Recibido':'Por entregar';
 function iniciarCierre16(d){
  if(busy||!d||d.modo!=='previa'||d.revision||!d.cantidad)return;
- if(!d.version19){$('msg').textContent='La respuesta no confirma el cierre automático. Verifica la función de cortes antes de cerrar.';window.scrollTo(0,0);return}
- const modal=document.createElement('dialog');modal.className='edit16';document.body.appendChild(modal);
- modal.innerHTML='<form><h2>Cerrar corte · '+esc(sites[d.sede])+'</h2><p><b>'+esc(d.nombre)+'</b><br>'+dt(d.desde||d.lineas[0].instante)+' — '+dt(d.hasta)+'</p>'+desglose19(d)+
- '<small>Los importes se calculan con los '+d.cantidad+' recibos del periodo. Al cerrar podrás imprimir el corte para recabar ambas firmas.</small>'+
- '<div class="row"><button type="button" class="light">Cancelar</button><button class="ok">Cerrar y enviar a Dirección</button></div></form>';
- modal.onclose=()=>modal.remove();modal.querySelector('button').onclick=()=>modal.close();
- modal.querySelector('form').onsubmit=e=>{
- e.preventDefault();if(busy)return;
- modal.close();
- task(async()=>{
- if(data!==d||$('site').value!==d.sede)throw Error('Actualiza la vista previa del campus.');
- $('end').value=d.hasta;
- await query('enviar',null,null);$('end').value='';window.scrollTo(0,0)
- })};modal.showModal()
+ const modal=document.createElement('dialog'),expected=cash37(d);
+ modal.className='count37';document.body.append(modal);
+ const pieces=(lo,hi)=>den37.slice(lo,hi).map((v,k)=>'<label>'+money(v)+'<input type="number" min="0" max="999999" step="1" placeholder="0" inputmode="numeric" aria-label="Piezas de '+money(v)+'"><small>—</small></label>').join('');
+ modal.innerHTML='<form><h2>Arqueo de caja · '+esc(sites[d.sede])+'</h2><p>'+esc(d.nombre)+' · '+dt(d.hasta)+' · '+d.cantidad+' recibos</p><div class="tot37"><div>Efectivo registrado<b>'+money(expected)+'</b></div><div>Contado<b></b></div><div>Diferencia<b aria-live="polite"></b></div></div><p>Cuenta solo el efectivo de este corte. Excluye el fondo de cambio y los pagos electrónicos.</p><div class="pieces37"><div><h3>Billetes · piezas</h3>'+pieces(0,6)+'</div><div><h3>Monedas · piezas</h3>'+pieces(6)+'</div></div><label>Observaciones o justificación<textarea maxlength="500" rows="2" placeholder="Obligatoria si existe una diferencia"></textarea></label><label class="yes37"><input type="checkbox" required>Confirmo el conteo físico y la diferencia indicada.</label><div class="row"><button type="button" class="light">Volver</button><button class="ok">Enviar a Dirección</button></div></form>';
+ const f=modal.firstChild,inputs=[...f.querySelectorAll('[type=number]')],note=f.querySelector('textarea'),check=f.querySelector('[type=checkbox]'),tot=f.querySelectorAll('b');
+ function update(){
+ const p=inputs.map((el,i)=>{const n=Number(el.value);el.nextElementSibling.textContent=n&&el.validity.valid?money(n*den37[i]):'—';return n});
+ const sum=p.reduce((s,n,i)=>s+n*den37[i],0);
+ tot[1].textContent=money(sum);tot[2].textContent=delta37(sum-expected);tot[2].style.color=sum===expected?'#006e60':'#ad2222';
+ note.required=sum!==expected;note.setCustomValidity(note.required&&note.value.replace(/\s+/g,' ').trim().length<5?'Explica la diferencia en al menos cinco caracteres.':'');
+ return p
+ }
+ f.oninput=e=>{if(e.target!==check)check.checked=false;update()};update();
+ modal.onclose=()=>modal.remove();f.querySelector('button').onclick=()=>modal.close();
+ f.onsubmit=e=>{e.preventDefault();if(busy)return;const piezas=update();if(!f.reportValidity())return;
+ task(async()=>{if(d!==data||$('site').value!==d.sede)throw Error('Actualiza la vista previa.');
+ $('end').value=d.hasta;modal.close();await query('enviar',null,null,null,{piezas,motivo:note.value,confirmado:true});$('end').value='';window.scrollTo(0,0)})};
+ modal.showModal()
+}
+function proof37(d,h,can){
+ const a=d.arqueo;
+ if(!a)return '<p>Corte anterior a la versión 37. Se conservan sus datos originales.</p>';
+ return '<div class="proof37"><h3>Arqueo y entrega de efectivo · '+esc(status37(h))+'</h3><div class="tot37"><div>Registrado<b>'+money(a.esperado)+'</b></div><div>Contado<b>'+money(a.contado)+'</b></div><div>Diferencia<b style="color:'+(a.contado===a.esperado?'#006e60':'#ad2222')+'">'+delta37(a.contado-a.esperado)+'</b></div></div><p>'+a.piezas.map((n,i)=>Number(n)?(i<6?'Billete ':'Moneda ')+money(den37[i])+' × '+Number(n):'').filter(Boolean).join(' · ')+'</p><p>Observaciones de Caja · '+esc(a.motivo||'Sin observaciones')+'</p>'+(a.fecha?'<p><b>Comprobante de recepción · '+esc(h.folio)+'</b><br>Responsable del cierre · '+esc(h.autor)+'<br>Recibió '+esc(a.recibe)+' · '+dt(a.fecha)+' · '+money(a.contado)+' MXN</p>':status37(h)==='Por entregar'&&can&&!h.propio?button('recibir','Confirmar recepción de efectivo','ok'):'')+'</div>'
+}
+function history37(d){
+ const box=$('history');
+ box.innerHTML='<div class="row"><h2>Historial · '+esc(sites[d.sede])+'</h2><button class="light" id="export37">Excel del historial</button></div><div class="row hidePrint"><label>Folio o responsable<input type="search"></label><label>Estado<select><option value="">Todos</option><option value="en_revision">En revisión</option><option value="aprobado">Aprobado</option><option value="devuelto">Devuelto</option><option value="entrega">Por entregar</option></select></label><label>Cierre desde<input type="date"></label><label>Hasta<input type="date"></label></div><div id="rows37"></div>';
+ const [q,st,lo,hi]=box.querySelectorAll('input,select');
+ const draw=()=>{
+ const list=d.hist.filter(h=>(!st.value||(st.value==='entrega'?status37(h)==='Por entregar':h.estado===st.value))&&[h.folio,h.autor,h.revisor].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())&&(!lo.value||h.enviado.slice(0,10)>=lo.value)&&(!hi.value||h.enviado.slice(0,10)<=hi.value));
+ $('rows37').innerHTML='<p>'+list.length+' cortes · Hora del centro de México</p>'+table11(['Folio y cierre','Responsable','Total','Efectivo contado','Diferencia','Estado','Entrega',''],list.map(h=>['<b>'+esc(h.folio)+'</b><br>'+dt(h.enviado),esc(h.autor),money(h.total),h.fisico==null?'—':money(h.fisico),h.diferencia==null?'—':delta37(h.diferencia),esc(labels[h.estado]),esc(status37(h)),button('ver','Consultar','light',h.id)]));
+ $('export37').onclick=()=>excel37('Historial-'+d.sede,[['Campus','Folio','Cierre','Responsable','Desde','Hasta','Total MXN','Efectivo registrado','Contado','Diferencia','Estado','Revisó','Entrega','Recibió','Fecha de recepción'],...list.map(h=>[sites[d.sede],h.folio,dt(h.enviado),h.autor,dt(h.desde),dt(h.hasta),h.total/100,...[h.efectivo19,h.fisico,h.diferencia].map(n=>n==null?'':n/100),labels[h.estado],h.revisor,status37(h),h.recibe,h.fecha_recibe?dt(h.fecha_recibe):''])])
+ };
+ box.oninput=draw;draw()
+}
+function excel37(name,rows){
+ const enc=new TextEncoder(),files=[],dir=[];let offset=0;
+ function add(path,txt){
+ const data=enc.encode(txt),s=enc.encode(path),n=data.length;
+ let crc=-1;for(let x of data){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc=~crc;
+ const u=n=>[n&255,(n>>>8)&255],l=n=>[...u(n),...u(n>>>16)];
+ const meta=[...u(20),...u(0),...u(0),...u(0),...u(33),...l(crc),...l(n),...l(n),...u(s.length),0,0];
+ const h=new Uint8Array([80,75,3,4,...meta,...s]);
+ dir.push(new Uint8Array([80,75,1,2,...u(20),...meta,...Array(10).fill(0),...l(offset),...s]));
+ files.push(h,data);offset+=h.length+n
+ }
+ const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const link=(t,v)=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+t+'" Target="'+v+'"/></Relationships>';
+ add('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');
+ add('_rels/.rels',link('officeDocument','xl/workbook.xml'));add('xl/_rels/workbook.xml.rels',link('worksheet','worksheets/sheet1.xml'));
+ add('xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="SIP-UTI" sheetId="1" r:id="rId1"/></sheets></workbook>');
+ add('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ns+'"><cols><col min="1" max="20" width="25" customWidth="1"/></cols><sheetData>'+rows.map(row=>'<row>'+row.map(x=>typeof x==='number'&&Number.isFinite(x)?'<c><v>'+x+'</v></c>':'<c t="inlineStr"><is><t>'+esc(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>');
+ const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,5,true);v.setUint16(10,5,true);v.setUint32(12,dir.reduce((n,d)=>n+d.length,0),true);v.setUint32(16,offset,true);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...files,...dir,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='SIP-'+name+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function report37(d){
+ const h=d.hist.find(x=>x.id===d.id),a=d.arqueo;
+ excel37(h?.folio||d.sede+'-'+d.modo,[['Campus',sites[d.sede]],['Folio',h?.folio||labels[d.modo]],['Estado',labels[d.estado||d.modo]],['Desde',dt(d.desde||d.lineas[0]?.instante)],['Hasta',dt(d.hasta)],['Total MXN',d.total/100],['Efectivo en sistema',cash37(d)/100],['Otros medios',(d.total-cash37(d))/100],['Responsable',h?.autor],['Revisó',h?.revisor],['Nota',h?.nota],...(a?[['Contado',a.contado/100],['Diferencia',(a.contado-a.esperado)/100],['Justificación',a.motivo],['Entrega',status37(h)],['Recibió',a.recibe],['Fecha',a.fecha?dt(a.fecha):''],['Tipo','Valor','Piezas','Subtotal'],...den37.map((v,i)=>[i<6?'Billete':'Moneda',v/100,+a.piezas[i],v*a.piezas[i]/100])]:[]),[],['Recibo','Fecha','Matrícula','Estudiante','Programa','Carrera','Concepto','Forma de pago','Referencia','Caja','Capital','Interés','Importe'],...d.lineas.map(x=>[x.folio,dt(x.instante),x.matricula,x.estudiante,x.programa,x.carrera,x.concepto,labels[x.metodo],x.referencia,x.recibio,x.capital/100,x.interes/100,x.total/100])])
 }
 let cuenta17=null;
 const ventana17=$('clave17'),form17=$('form17'),mensaje17=$('mensaje17');
