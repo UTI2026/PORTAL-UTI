@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 39 · Panel administrativo</title>
+<title>SIP-UTI 39.3 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -170,6 +170,26 @@ body.on:not(.printing13){background:white}body.on:not(.printing13) #results{colo
 @media(max-width:920px){#dash39 .k39{grid-template-columns:repeat(2,minmax(0,1fr))}#dash39 .grid39{grid-template-columns:1fr}}
 @media(max-width:530px){#dash39 article,#dash39 .k39>div{padding:11px}#dash39 .k39{gap:6px}#dash39 .k39 strong{font-size:17px}#dash39 .bar39{font-size:13px}#filters39 button{width:100%}#dash39 .top39{padding:14px}}
 @media print{#dash39 .hidePrint,#dash39 #filters39{display:none!important}#dash39 *{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#dash39 .k39{grid-template-columns:repeat(4,1fr)}#dash39 .grid39{grid-template-columns:1fr 1fr}#dash39 article,#dash39 .k39>div{padding:9px;break-inside:avoid}#dash39 .scroll{max-height:none;overflow:visible}#dash39 .k39 strong{font-size:18px}#dash39 .bar39{margin-top:7px}}
+dialog.confirm393{width:min(464px,94vw);max-height:94vh;padding:0;border:0;border-radius:19px;color:#133854;box-shadow:0 18px 60px #031a3655;overflow:auto;background:white}
+.confirm393::backdrop{background:#041d34a3}
+.confirm393 .head393{padding:19px 23px;background:linear-gradient(120deg,#0a2c4c,#006d70);color:white}
+.confirm393 .head393 small{font-size:14px;color:#bcf4ea;font-weight:600}
+.confirm393 .head393 h2{font-size:22px;line-height:1.3;margin:4px 0 0;color:white}
+.body393{padding:20px 23px}
+#sum393{text-align:center;font-size:15px}
+#sum393 strong{display:block;font-size:clamp(24px,5vw,32px);color:#006d63;letter-spacing:-.6px;overflow-wrap:anywhere}
+#sum393 span{font-size:13px;color:#50657a}
+.confirm393 dl{display:grid;grid-template-columns:1fr auto;gap:7px 14px;margin:15px 0;padding-top:13px;border-top:1px solid #dbe6ea;font-size:15px}
+.confirm393 dd{text-align:right;margin:0;font-weight:bold}
+.delta393{color:#056250;background:#e0f7ee;border-radius:9px;font-weight:700;padding:9px 12px;text-align:center}
+.warning393{background:#fff1db;color:#953915}
+.warning393 p{margin:5px 0;font-weight:400;overflow-wrap:anywhere}
+.body393>p{font-size:14px;line-height:1.5;color:#405a71}
+.actions393{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+.actions393 button{font-size:14px;padding:12px 6px;min-height:46px}
+@media(max-width:440px){.actions393{grid-template-columns:1fr}.body393{padding:16px}.confirm393 .head393 h2{font-size:20px}}
+@media print{.confirm393{display:none!important}}
+.confirm393 .body393>p{margin:14px 0}
 </style>
 <style>
 body{background:#f1f5f9;color:#14324b;font-family:Inter,"Segoe UI",Arial,sans-serif}header{border:0}main{width:min(96%,1480px)}
@@ -818,11 +838,11 @@ function simple381(d,ok,review){
  const amounts='<div class="metrics381"><div>Efectivo registrado<b>'+money(cash)+'</b></div><div>Otros medios<b>'+money(d.total-cash)+'</b></div><div>Total de ingresos<b>'+money(d.total)+'</b></div></div>';
  if(d.revision){
  const reviewable=['director','superadmin'].includes(d.rol)&&pending&&!pending.propio;
- entry.innerHTML='<div class="wait381"><div><b>Corte en revisión · '+esc(pending?.folio||sites[d.sede])+'</b><p>'+(reviewable?'Revisa el corte anterior para aprobarlo o devolverlo.':'El corte anterior necesita la revisión de otra cuenta de Dirección o Superadministración.')+'</p></div>'+button('ver',reviewable?'Revisar corte':'Ver corte pendiente','ok',d.revision)+'</div><h3>Ingresos pendientes del siguiente cierre</h3>'+amounts+'<p>Estos ingresos siguen sin corte. Cuando se resuelva el anterior, pulsa <b>Actualizar</b>.</p>';return
+ entry.innerHTML='<div class="wait381"><div><b>Corte en revisión · '+esc(pending?.folio||sites[d.sede])+'</b><p>'+(reviewable?'Revisa el corte anterior para aprobarlo o devolverlo.':'El corte anterior necesita la revisión de otra cuenta de Dirección o Superadministración.')+'</p></div>'+button('ver',reviewable?'Revisar corte':'Ver corte pendiente','ok',d.revision)+'</div><h3>Ingresos pendientes del siguiente cierre</h3>'+amounts+'<p>Estos ingresos siguen sin corte. Cuando se resuelva el anterior, pulsa <b>Actualizar</b>.</p>'+(can?'<button type="button" disabled>Cerrar corte</button>':'');return
  }
  entry.innerHTML=heading+amounts;
  if(!ok||!d.cantidad||!can){entry.insertAdjacentHTML('beforeend','<p class="note">'+(!ok?'Revisa el detalle. Los totales no coinciden.':!d.cantidad?'No hay ingresos pendientes de cierre.':'Caja debe enviar el corte para revisión.')+'</p>');return}
- entry.insertAdjacentHTML('beforeend','<form id="fast381"><div class="capture381"><label>Efectivo contado (MXN)<input name="fisico" inputmode="decimal" autocomplete="off" placeholder="0.00" required></label><div class="diff381" role="status">Captura el efectivo</div><button class="ok" disabled>Enviar a Dirección</button></div><label id="reason381" hidden>Justifica la diferencia<input name="nota" maxlength="500" placeholder="Escribe el motivo"></label><div class="options381"><span>Excluye el fondo de cambio y los pagos electrónicos.</span>'+button('enviar','Contar billetes y monedas','light')+'</div></form>');
+ entry.insertAdjacentHTML('beforeend','<form id="fast381"><div class="capture381"><label>Efectivo contado (MXN)<input name="fisico" inputmode="decimal" autocomplete="off" placeholder="0.00" required></label><div class="diff381" role="status">Captura el efectivo</div><button class="ok" disabled>Cerrar corte</button></div><label id="reason381" hidden>Justifica la diferencia<input name="nota" maxlength="500" placeholder="Escribe el motivo"></label><div class="options381"><span>Excluye el fondo de cambio y los pagos electrónicos.</span>'+button('enviar','Contar billetes y monedas','light')+'</div></form>');
  const form=$('fast381'),input=form.elements.fisico,note=form.elements.nota,feedback=form.querySelector('.diff381'),send=form.querySelector('.ok');
  form.querySelector('[data-act]').type='button';
  function update(){
@@ -834,25 +854,54 @@ function simple381(d,ok,review){
  feedback.className='diff381 '+(mismatch||!good&&raw?'bad381':good?'fine381':'');
  $('reason381').hidden=!mismatch;note.required=mismatch;
  send.disabled=!good||mismatch&&note.value.trim().replace(/\s+/g,' ').length<5;
+ send.title=send.disabled?(mismatch?'Justifica la diferencia en al menos 5 caracteres':'Escribe el efectivo contado'):'Confirmar importe y fecha';
  if(mismatch)note.placeholder='Explica la diferencia en al menos 5 caracteres';
  return cents
  }
  form.oninput=update;
  form.onsubmit=e=>{
  e.preventDefault();const cents=update();if(send.disabled||busy||data!==d)return;
- const dlg=document.createElement('dialog');dlg.className='edit16 confirm381';
- dlg.innerHTML='<h2>¿Enviar el corte a Dirección?</h2><p>'+esc(sites[d.sede])+' · '+d.cantidad+' recibos · '+esc(dt(d.hasta))+'</p><p>Total de ingresos · '+money(d.total)+'</p><h3>Efectivo contado · '+money(cents)+'</h3><p>'+esc(delta37(cents-cash))+'</p>'+(cents!==cash?'<p>'+esc(note.value)+'</p>':'')+'<div class="row"><button class="light">Volver</button><button class="ok">Sí, enviar corte</button></div>';
- document.body.append(dlg);dlg.onclose=()=>dlg.remove();dlg.querySelector('button').onclick=()=>dlg.close();
- dlg.querySelector('.ok').onclick=()=>{
- if(busy||data!==d||$('site').value!==d.sede)return;
- dlg.close();send.disabled=true;
- task(async()=>{try{$('end').value=d.hasta;await query('enviar',null,null,null,{modo:'total',centavos:cents,piezas:[],confirmado:true,motivo:cents===cash?'':note.value.trim()});$('end').value='';window.scrollTo(0,0)}
- catch(err){feedback.textContent='Actualiza y verifica el corte antes de repetir.';form.inert=true;throw err}})
- };
- dlg.showModal()
+ confirmar393(d,cents,{modo:'total',centavos:cents,piezas:[],confirmado:true,motivo:cents===cash?'':note.value.trim()})
  }
 }
-
+function confirmar393(d,cents,arqueo){
+ if(busy||data!==d||d.revision||d.modo!=='previa'||!d.cantidad||$('site').value!==d.sede||document.querySelector('dialog.confirm393[open]'))return;
+ const dlg=document.createElement('dialog'),cash=cash37(d),diff=cents-cash;
+ dlg.className='confirm393';dlg.setAttribute('aria-labelledby','title393');dlg.setAttribute('aria-describedby','sum393');
+ const fecha=dt(d.hasta).replace(/^(\d{4})-(\d\d)-(\d\d)/,'$3/$2/$1');
+ dlg.innerHTML='<div class="head393"><small>'+esc(sites[d.sede])+' · '+d.cantidad+' recibo'+(d.cantidad===1?'':'s')+'</small><h2 id="title393">¿Deseas cerrar el corte?</h2></div><div class="body393"><div id="sum393">Monto por cerrar<strong>'+money(d.total)+' MXN</strong><span>Hasta el '+esc(fecha)+' · Centro de México</span></div><dl><dt>Efectivo registrado</dt><dd>'+money(cash)+'</dd><dt>Otros medios</dt><dd>'+money(d.total-cash)+'</dd><dt>Efectivo contado</dt><dd>'+money(cents)+'</dd></dl><div class="delta393 '+(diff?'warning393':'')+'">'+esc(delta37(diff))+(diff?'<p>'+esc(arqueo.motivo)+'</p>':'')+'</div><p role="status">Al confirmar, el corte se enviará a Dirección para revisión y se abrirá la impresión.</p><div class="actions393"><button type="button" class="light" autofocus>No, cambiar fecha</button><button type="button" class="ok">Sí, cerrar e imprimir</button></div></div>';
+ document.body.append(dlg);dlg.onclose=()=>dlg.remove();
+ const [no,yes]=dlg.querySelectorAll('button');let sending=false;
+ function change(){
+ if(sending)return;
+ dlg.close();resetView();$('history').hidden=true;$('mode').value='previa';$('startBox').style.display='none';
+ $('extra381').open=true;
+ const field=$('end');field.value=d.hasta;field.focus();field.scrollIntoView({block:'center'});
+ $('msg').textContent='El corte no se guardó. Elige la fecha y hora y pulsa Consultar para recalcular el importe.';
+ }
+ no.onclick=change;dlg.oncancel=e=>{e.preventDefault();change()};
+ yes.onclick=()=>{
+ if(sending||busy||d!==data||$('site').value!==d.sede)return;
+ sending=true;no.disabled=yes.disabled=true;dlg.querySelector('[role=status]').textContent='Guardando el corte… Espera un momento.';
+ task(async()=>{
+ let saved;
+ try{
+ $('end').value=d.hasta;
+ await query('enviar',null,null,null,arqueo);
+ saved=data;
+ if(!saved?.id||saved.modo!=='ver'||saved.estado!=='en_revision'||saved.sede!==d.sede||saved.total!==d.total||saved.arqueo?.contado!==cents||!saved.hist?.some(h=>h.id===saved.id&&h.folio))throw Error('No se pudo verificar el folio o el importe guardado.');
+ }catch(err){
+ dlg.close();resetView();$('end').value='';throw Error(err.message+' Revisa Cortes anteriores antes de volver a intentar el cierre.')
+ }
+ dlg.close();$('end').value='';$('extra381').open=false;window.scrollTo(0,0);
+ const folio=saved.hist.find(h=>h.id===saved.id).folio;
+ $('msg').textContent='Corte '+folio+' guardado y en revisión. Puedes volver a imprimirlo desde Imprimir / PDF.';
+ await new Promise(resolve=>setTimeout(resolve,80));
+ if(data===saved&&page11===7&&!document.hidden){try{window.print()}catch{ $('msg').textContent='Corte '+folio+' guardado. Usa Imprimir / PDF para imprimirlo.' }}
+ })
+ };
+ dlg.showModal()
+}
 function render(d){
  let review=d.hist.find(h=>h.id===d.id),can=['director','superadmin'].includes(d.rol),stored=d.modo==='ver';
  let total=d.lineas.reduce((s,x)=>s+x.capital+x.interes,0),ok=Number.isSafeInteger(total)&&total===d.total;
@@ -2666,7 +2715,7 @@ function iniciarCierre16(d){
  const modal=document.createElement('dialog'),expected=cash37(d);
  modal.className='count37';document.body.append(modal);
  const pieces=(lo,hi)=>den37.slice(lo,hi).map((v,k)=>'<label>'+money(v)+'<input type="number" min="0" max="999999" step="1" placeholder="0" inputmode="numeric" aria-label="Piezas de '+money(v)+'"><small>—</small></label>').join('');
- modal.innerHTML='<form><h2>Arqueo de caja · '+esc(sites[d.sede])+'</h2><p>'+esc(d.nombre)+' · '+dt(d.hasta)+' · '+d.cantidad+' recibos</p><div class="tot37"><div>Efectivo registrado<b>'+money(expected)+'</b></div><div>Contado<b></b></div><div>Diferencia<b aria-live="polite"></b></div></div><p>Cuenta solo el efectivo de este corte. Excluye el fondo de cambio y los pagos electrónicos.</p><div class="pieces37"><div><h3>Billetes · piezas</h3>'+pieces(0,6)+'</div><div><h3>Monedas · piezas</h3>'+pieces(6)+'</div></div><label>Observaciones o justificación<textarea maxlength="500" rows="2" placeholder="Obligatoria si existe una diferencia"></textarea></label><label class="yes37"><input type="checkbox" required>Confirmo el conteo físico y la diferencia indicada.</label><div class="row"><button type="button" class="light">Volver</button><button class="ok">Enviar a Dirección</button></div></form>';
+ modal.innerHTML='<form><h2>Arqueo de caja · '+esc(sites[d.sede])+'</h2><p>'+esc(d.nombre)+' · '+dt(d.hasta)+' · '+d.cantidad+' recibos</p><div class="tot37"><div>Efectivo registrado<b>'+money(expected)+'</b></div><div>Contado<b></b></div><div>Diferencia<b aria-live="polite"></b></div></div><p>Cuenta solo el efectivo de este corte. Excluye el fondo de cambio y los pagos electrónicos.</p><div class="pieces37"><div><h3>Billetes · piezas</h3>'+pieces(0,6)+'</div><div><h3>Monedas · piezas</h3>'+pieces(6)+'</div></div><label>Observaciones o justificación<textarea maxlength="500" rows="2" placeholder="Obligatoria si existe una diferencia"></textarea></label><label class="yes37"><input type="checkbox" required>Confirmo el conteo físico y la diferencia indicada.</label><div class="row"><button type="button" class="light">Volver</button><button class="ok">Cerrar corte</button></div></form>';
  const f=modal.firstChild,inputs=[...f.querySelectorAll('[type=number]')],note=f.querySelector('textarea'),check=f.querySelector('[type=checkbox]'),tot=f.querySelectorAll('b');
  function update(){
  const p=inputs.map((el,i)=>{const n=Number(el.value);el.nextElementSibling.textContent=n&&el.validity.valid?money(n*den37[i]):'—';return n});
@@ -2678,8 +2727,8 @@ function iniciarCierre16(d){
  f.oninput=e=>{if(e.target!==check)check.checked=false;update()};update();
  modal.onclose=()=>modal.remove();f.querySelector('button').onclick=()=>modal.close();
  f.onsubmit=e=>{e.preventDefault();if(busy)return;const piezas=update();if(!f.reportValidity())return;
- task(async()=>{if(d!==data||$('site').value!==d.sede)throw Error('Actualiza la vista previa.');
- $('end').value=d.hasta;modal.close();await query('enviar',null,null,null,{piezas,motivo:note.value,confirmado:true});$('end').value='';window.scrollTo(0,0)})};
+ const cents=piezas.reduce((sum,n,i)=>sum+n*den37[i],0);
+ modal.close();confirmar393(d,cents,{piezas,motivo:note.value,confirmado:true})};
  modal.showModal()
 }
 function proof37(d,h,can){
