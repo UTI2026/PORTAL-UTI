@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 35.2 · Panel administrativo</title>
+<title>SIP-UTI 35.4 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -1863,7 +1863,56 @@ function cuenta21(w,a){
  btns[0].click()
 }
 
+function directorio354(root,elegir,remote){
+ const source=local22||db11,propios=new Map(source.alumnos.map(a=>[a.id,a]));
+ root.innerHTML='<div class="filter20"><label>Nombre, apellidos o matrícula<input id="query14" maxlength="160" type="search" autocomplete="off" placeholder="Buscar en los tres campus"></label><label>Campus de origen<select>'+opt11('','Todos los campus')+Object.entries(sites).map(([k,v])=>opt11(k,v)).join('')+'</select></label><label>Programa<select>'+opt11('','Todos')+'</select></label><div class="row"><button type="button" class="ok">Buscar</button><button type="button" class="light">Limpiar</button></div></div><div class="bar20"><small role="status"></small><small>Caja receptora fija · '+esc(sites[receptor31()])+'</small></div><div class="scroll rows20"></div><div class="bar20"><button type="button" class="light">Anterior</button><span></span><button type="button" class="light">Siguiente</button></div>';
+ const q=root.querySelector('input'),[campus,program]=root.querySelectorAll('select'),[search,clear,prev,next]=root.querySelectorAll('button'),box=root.querySelector('.rows20'),count=root.querySelector('small'),status=root.querySelector('.bar20 span');
+ let timer,version=0,rows=[],index=0,page=0;
+ function mark(){box.querySelectorAll('tbody tr').forEach((r,i)=>r.dataset.active=String(i===index))}
+ function load(p=0,delay=0){
+ clearTimeout(timer);const turn=++version;
+ rows=[];index=0;page=p;prev.disabled=next.disabled=true;box.replaceChildren();count.textContent='Buscando estudiantes…';status.textContent='';
+ const filtro={p_texto:q.value.trim(),p_sede:campus.value,p_programa:program.value,p_pagina:p};
+ timer=setTimeout(async()=>{
+ if(!root.isConnected||turn!==version)return;
+ try{
+ const result=await api('/rest/v1/rpc/sip354_directorio',filtro);
+ if(!root.isConnected||turn!==version)return;
+ rows=result.filas;
+ program.innerHTML=opt11('','Todos')+result.programas.map(v=>opt11(v,v)).join('');
+ program.value=filtro.p_programa;
+ if(filtro.p_programa&&!program.value){program.value='';load();return}
+ if(p&&!rows.length){load();return}
+ count.textContent=result.personas+(result.personas===1?' estudiante':' estudiantes')+' · '+result.total+(result.total===1?' inscripción':' inscripciones');
+ status.textContent=rows.length?(p*15+1)+' – '+(p*15+rows.length)+' de '+result.total:'0 resultados';
+ prev.disabled=p===0;next.disabled=p*15+rows.length>=result.total;
+ box.innerHTML=rows.length?table(['Estudiante','Campus de origen','Programa y grupo','Estado de pago',''],rows.map(a=>[
+ '<b>'+esc(a.nombre)+'</b><small>'+esc(a.matricula)+'</small>',esc(sites[a.sede]),esc(a.programa)+'<small>'+esc(a.clave)+'</small>',
+ propios.has(a.id)?importe29(propios.get(a.id),source):'<small>Consultar al abrir la cuenta</small>',
+ '<button type="button" class="light">Seleccionar</button>'])):'<p class="note">Sin coincidencias. Revisa el nombre o cambia el campus de origen.</p>';
+ box.querySelectorAll('tbody tr').forEach((r,i)=>r.onclick=()=>{if(!busy&&turn===version)elegir(rows[i])});mark();box.scrollTop=0
+ }catch(err){
+ if(!root.isConnected||turn!==version)return;
+ count.textContent='No se pudo consultar el directorio. '+err.message;
+ box.innerHTML='<p class="note">Vuelve a pulsar Buscar o usa la consulta por matrícula completa.</p>';
+ if(remote&&!root.querySelector('.remote22'))remoteSearch22(root,remote)
+ }
+ },delay)
+ }
+ q.oninput=()=>load(0,260);campus.onchange=()=>{program.value='';load()};program.onchange=()=>load();
+ search.onclick=()=>load();clear.onclick=()=>{q.value=campus.value=program.value='';load();q.focus()};
+ prev.onclick=()=>load(page-1);next.onclick=()=>load(page+1);
+ q.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Enter'){e.preventDefault();if(!rows.length)load();else if(!busy)elegir(rows[index]);return}
+ if(!rows.length||!['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();index=Math.max(0,Math.min(rows.length-1,index+(e.key==='ArrowDown'?1:-1)));mark();box.querySelector('tr[data-active=true]')?.scrollIntoView({block:'nearest'})
+ };
+ load();q.focus()
+}
+
 function buscar20(root,elegir,remote=null){
+ if(!demo11&&profile11?.rol==='caja')return directorio354(root,elegir,remote);
  const source=local22||db11;
  const byGroup=new Map(source.grupos.map(g=>[g.id,g])),debt=new Map();
  source.cargos.filter(cobrable27).forEach(c=>debt.set(c.alumno,(debt.get(c.alumno)||0)+c.saldo));
