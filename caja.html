@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 42.1 · Panel administrativo</title>
+<title>SIP-UTI 43 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -3198,14 +3198,48 @@ const demo11=false;
 setInterval(()=>{if(token&&page11===11&&!busy&&!document.hidden&&!document.querySelector('dialog[open]'))task(refreshMonitor22)},60000);
 
 async function mantenimiento41(){
- const w=$('work'); w.innerHTML=panel11('Mantenimiento del sistema',`<p id="modo41" class="tag">Consultando estado…</p><p>Reinicio integral de datos de prueba de los tres campus. Conserva usuarios, catálogos, tarifas generales y auditorías existentes. No reinicia folios personalizados.</p><div id="datos41"></div><p id="ultimo41"></p><label>Motivo del reinicio<input id="motivo41" maxlength="500" placeholder="Ej. Preparar demostración"></label><label>Escribe REINICIAR para confirmar<input id="confirm41" autocomplete="off"></label><div class="row" style="margin-top:15px"><button id="reset41" class="warn" disabled>Reiniciar datos de prueba</button><button id="prod41" class="light" disabled>Activar modo producción</button></div><p id="estado41" role="status"></p>`);
- const call=(p_accion,p_motivo='',p_confirmacion='')=>api('/rest/v1/rpc/sip41_mantenimiento',{p_accion,p_motivo,p_confirmacion});
- const status=$('estado41'), reset=$('reset41'),prod=$('prod41');
- if(demo11){status.textContent='Disponible únicamente con sesión real.';return}
- try{const d=await call('estado');$('modo41').textContent=d.pruebas?'MODO PRUEBAS':'MODO PRODUCCIÓN';$('datos41').innerHTML='<div class="grid">'+Object.entries(d.registros).map(([k,v])=>'<div class="box"><small>'+esc(k)+'</small><b class="big" style="display:block">'+esc(v)+'</b></div>').join('')+'</div>';$('ultimo41').textContent=d.ultimo?'Último reinicio: '+new Date(d.ultimo.fecha).toLocaleString()+' · '+d.ultimo.usuario+' · '+d.ultimo.motivo:'Sin reinicios registrados desde la instalación de este módulo.';reset.disabled=prod.disabled=!d.pruebas;
- reset.onclick=async()=>{const m=$('motivo41').value.trim(),c=$('confirm41').value;if(m.length<5||c!=='REINICIAR'){status.textContent='Indica el motivo y escribe REINICIAR.';return}if(!confirm('¿Eliminar permanentemente todos los datos operativos de prueba de los tres campus?'))return;reset.disabled=prod.disabled=true;try{await call('reiniciar',m,c);if(child34)bridge34.changed();alert('Reinicio realizado. Vuelve a iniciar sesión para actualizar todos los módulos.');if(child34)parent.location.reload();else location.reload()}catch(e){status.textContent=e.message;reset.disabled=prod.disabled=false}};
- prod.onclick=async()=>{if(prompt('Esto bloquea el reinicio desde la plataforma. Escribe PRODUCCION para continuar.')!=='PRODUCCION')return;reset.disabled=prod.disabled=true;try{await call('produccion','','PRODUCCION');await mantenimiento41()}catch(e){status.textContent=e.message;reset.disabled=prod.disabled=false}};
- }catch(e){status.textContent=e.message}
+ if(profile11?.rol!=='superadmin'||demo11)return;
+ const root=$('work');
+ root.innerHTML='<section id="m43"><h2>Mantenimiento del sistema</h2><p role="status">Consultando registros…</p></section>';
+ const box=$('m43'),call=(p_accion,p_motivo='',p_confirmacion='',p_previa=null)=>api('/rest/v1/rpc/sip43_mantenimiento',{p_accion,p_motivo,p_confirmacion,p_previa});
+ const labels={grupos:'Grupos',estudiantes:'Estudiantes',pagos:'Pagos',recibos_08b:'Recibos',cortes:'Cortes de caja',arqueos37:'Arqueos',cargos:'Cargos',pendientes:'Cancelaciones pendientes',depurables:'Pendientes sin vínculos',inscripciones:'Inscripciones',intereses:'Recargos',condonaciones:'Condonaciones',llaves_interes:'Llaves de recargos emitidas',pago_detalle:'Detalles de pagos',precios12:'Tarifas individuales',calendario_pagos:'Calendarios de grupo',notas21:'Notas de seguimiento',operaciones14:'Operaciones de caja',partidas35:'Partidas de solicitudes',bajas35:'Pagos cancelados',prueba_cargo35:'Cargos de prueba',corte_pagos:'Pagos incluidos en cortes'};
+ const names={folios:'Reiniciar folios',pendientes:'Archivar pendientes sin vínculos',reiniciar:'Reinicio integral',produccion:'Activar producción'};
+ try{
+ const {vista:v,historial:h}=await call('estado');if(!box.isConnected)return;
+ const d=v.datos,empty=!d.pagos&&!d.recibos_08b&&!d.cortes;
+ const tiles=arr=>'<div class="tiles43">'+arr.map(k=>'<div>'+esc(labels[k])+'<b>'+Number(d[k]).toLocaleString('es-MX')+'</b></div>').join('')+'</div>';
+ box.innerHTML=`<style>#m43 .tiles43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px;margin:12px 0}#m43 .tiles43 div{background:#eef6f8;padding:10px 12px;border-radius:10px;font-size:13px;color:#365870}#m43 .tiles43 b{display:block;color:#006c66;font-size:21px}#m43 h3{margin-top:18px}#m43 button{font-size:14px}#m43 button:disabled{cursor:not-allowed}#m43 td{overflow-wrap:anywhere}#m43 #confirmar43{padding:16px;background:#fff4eb;border-left:4px solid #ab411b;margin:14px 0;border-radius:9px}#m43 label{margin-bottom:12px}#m43 input{width:100%;min-width:0}#m43 #mensaje43{color:#963713;margin-top:10px}</style>
+ <div class="head36"><h2>Mantenimiento del sistema</h2><button class="light" id="reload43">Actualizar</button></div>
+ <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 43</p>
+ ${tiles(Object.keys(labels).slice(0,9))}<details><summary>Ver más registros</summary>${tiles(Object.keys(labels).slice(9))}</details>
+ <h3>Próximos folios por campus</h3>${table11(['Campus','Recibo','N.º de corte'],(v.series||[]).map(s=>[esc(s.nombre),esc(s.prefijo)+'-'+String(s.recibo).padStart(6,'0'),String(s.corte).padStart(6,'0')]))}
+ <small>Los cortes siguen siendo individuales. Cada campus comparte la numeración.</small>
+ ${v.pruebas?`<h3>Acciones de prueba</h3><p>El reinicio de folios requiere que no existan pagos, recibos ni cortes. La limpieza parcial solo archiva solicitudes de cancelación pendientes sin vínculos.</p>
+ <div class="row">${Object.entries(names).map(([k,n])=>'<button type="button" class="'+(k==='reiniciar'?'warn':'light')+'" data-m43="'+k+'" '+((k==='folios'&&!empty)||(k==='pendientes'&&!d.depurables)?'disabled':'')+'>'+n+'</button>').join('')}</div><div id="confirmar43" hidden></div>`:''}
+ <p role="status" id="mensaje43"></p>
+ <h3>Últimos 30 movimientos de mantenimiento</h3>${h.length?table11(['Fecha · Centro de México','Responsable','Acción','Motivo','Archivadas'],h.map(r=>[new Date(r.fecha).toLocaleString('es-MX',{timeZone:'America/Mexico_City'}),esc(r.responsable),esc(names[r.accion]),esc(r.motivo),esc(r.archivadas??'—')])):'<small>Sin movimientos registrados.</small>'}`;
+ $('reload43').onclick=()=>mantenimiento41();
+ if(!v.pruebas)return;
+ const messages={folios:'Los siguientes recibos y cortes comenzarán en 000001. Se conservan grupos y estudiantes.',pendientes:'Se archivarán '+d.depurables+' solicitudes pendientes sin vínculos. Comprueba que todas sean de prueba. Las demás seguirán visibles.',produccion:'Se bloquearán los reinicios y la limpieza en los tres campus. No podrás revertirlo desde este panel. Los registros actuales se conservarán.',reiniciar:'Se borrarán permanentemente los datos operativos de TODOS los campus, incluidos '+d.grupos+' grupos, '+d.estudiantes+' estudiantes, '+d.pagos+' pagos, notas, autorizaciones de recargos, recibos, cortes y arqueos. Se archivarán las '+d.pendientes+' solicitudes de cancelación pendientes y se reiniciarán los folios. No distingue registros reales de pruebas. Conserva cuentas, permisos, tarifas generales y bitácoras.'};
+ const pane=$('confirmar43'),msg=$('mensaje43');
+ for(const b of box.querySelectorAll('[data-m43]'))b.onclick=()=>{
+ const k=b.dataset.m43,word=k.toUpperCase();msg.textContent='';pane.hidden=false;
+ pane.innerHTML='<h3>'+names[k]+'</h3><p>'+messages[k]+'</p><label>Motivo<input id="reason43" maxlength="500" autocomplete="off"></label><label>Escribe '+word+' para confirmar<input id="word43" autocomplete="off"></label><div class="row"><button type="button" class="light" id="cancel43">Cancelar</button><button type="button" class="warn" id="yes43" disabled>Confirmar · '+names[k]+'</button></div>';
+ const m=$('reason43'),c=$('word43'),yes=$('yes43');m.focus();
+ m.oninput=c.oninput=()=>yes.disabled=m.value.trim().length<5||c.value!==word;
+ $('cancel43').onclick=()=>{pane.hidden=true;pane.innerHTML='';b.focus()};
+ yes.onclick=async()=>{
+ if(yes.disabled||busy||!confirm(messages[k]+' ¿Continuar?'))return;
+ busy=true;box.querySelectorAll('button,input').forEach(el=>el.disabled=true);msg.textContent='Procesando…';
+ try{const r=await call(k,m.value.trim(),c.value,v);if(!r.ok)throw Error('Verifica el historial antes de repetir la operación.');
+ if(child34)bridge34.changed();
+ alert('Operación completada. Solicitudes archivadas: '+r.archivadas+'.');
+ if(k==='reiniciar'){(child34?parent:window).location.reload();return}
+ await mantenimiento41()
+ }catch(e){msg.textContent=e.message+' Actualiza y comprueba el historial antes de repetir la operación.';$('reload43').disabled=false}finally{busy=false}
+ }
+ }
+ }catch(e){box.textContent='No se pudo consultar Mantenimiento. '+e.message}
 }
 
 </script></html>
