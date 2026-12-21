@@ -820,7 +820,7 @@ function simple381(d,ok,review){
  const root=$('results'),old=root.firstElementChild;
  $('history').hidden=true;
  const tools=document.createElement('div');tools.className='tools381 hidePrint';
- for(const btn of old.querySelectorAll('[data-act="print"],[data-act="xlsx"],[data-act="csv"],[data-act="finalizar40"]'))tools.append(btn);
+ for(const btn of old.querySelectorAll('[data-act="print"],[data-act="pdf41"],[data-act="xlsx"],[data-act="csv"],[data-act="finalizar40"]'))tools.append(btn);
  const show=document.createElement('button');show.type='button';show.className='light';show.textContent='Ver detalle de ingresos';tools.prepend(show);
  show.onclick=()=>{const state=root.classList.toggle('more381');show.textContent=state?'Ocultar detalle':'Ver detalle de ingresos';show.setAttribute('aria-expanded',String(state))};
  root.className='compact381';root.insertBefore(tools,root.children[1]);
@@ -869,7 +869,7 @@ function confirmar393(d,cents,arqueo){
  const dlg=document.createElement('dialog'),cash=cash37(d),diff=cents-cash;
  dlg.className='confirm393';dlg.setAttribute('aria-labelledby','title393');dlg.setAttribute('aria-describedby','sum393');
  const fecha=dt(d.hasta).replace(/^(\d{4})-(\d\d)-(\d\d)/,'$3/$2/$1');
- dlg.innerHTML='<div class="head393"><small>'+esc(sites[d.sede])+' · '+d.cantidad+' recibo'+(d.cantidad===1?'':'s')+'</small><h2 id="title393">¿Deseas cerrar el corte?</h2></div><div class="body393"><div id="sum393">Monto por cerrar<strong>'+money(d.total)+' MXN</strong><span>Hasta el '+esc(fecha)+' · Centro de México</span></div><dl><dt>Efectivo registrado</dt><dd>'+money(cash)+'</dd><dt>Otros medios</dt><dd>'+money(d.total-cash)+'</dd><dt>Efectivo contado</dt><dd>'+money(cents)+'</dd></dl><div class="delta393 '+(diff?'warning393':'')+'">'+esc(delta37(diff))+(diff?'<p>'+esc(arqueo.motivo)+'</p>':'')+'</div><p role="status">Al confirmar, el corte quedará cerrado y se abrirá la impresión. La revisión será mediante firma física.</p><div class="actions393"><button type="button" class="light" autofocus>No, cambiar fecha</button><button type="button" class="ok">Sí, cerrar e imprimir</button></div></div>';
+ dlg.innerHTML='<div class="head393"><small>'+esc(sites[d.sede])+' · '+d.cantidad+' recibo'+(d.cantidad===1?'':'s')+'</small><h2 id="title393">¿Deseas cerrar el corte?</h2></div><div class="body393"><div id="sum393">Monto por cerrar<strong>'+money(d.total)+' MXN</strong><span>Hasta el '+esc(fecha)+' · Centro de México</span></div><dl><dt>Efectivo registrado</dt><dd>'+money(cash)+'</dd><dt>Otros medios</dt><dd>'+money(d.total-cash)+'</dd><dt>Efectivo contado</dt><dd>'+money(cents)+'</dd></dl><div class="delta393 '+(diff?'warning393':'')+'">'+esc(delta37(diff))+(diff?'<p>'+esc(arqueo.motivo)+'</p>':'')+'</div><p role="status">Al confirmar, el corte quedará cerrado y podrás descargar el PDF o imprimir el reporte. La revisión será mediante firma física.</p><div class="actions393"><button type="button" class="light" autofocus>No, cambiar fecha</button><button type="button" class="ok">Sí, cerrar corte</button></div></div>';
  document.body.append(dlg);dlg.onclose=()=>dlg.remove();
  const [no,yes]=dlg.querySelectorAll('button');let sending=false;
  function change(){
@@ -895,13 +895,30 @@ function confirmar393(d,cents,arqueo){
  }
  dlg.close();$('end').value='';$('extra381').open=false;window.scrollTo(0,0);
  const folio=saved.hist.find(h=>h.id===saved.id).folio;
- $('msg').textContent='Corte '+folio+' cerrado. Puedes volver a imprimirlo desde Imprimir / PDF.';
+ $('msg').textContent='Corte '+folio+' cerrado. Puedes descargar el PDF o imprimir el reporte.';
  await new Promise(resolve=>setTimeout(resolve,80));
- if(data===saved&&page11===7&&!document.hidden){try{window.print()}catch{ $('msg').textContent='Corte '+folio+' guardado. Usa Imprimir / PDF para imprimirlo.' }}
+ if(data===saved&&page11===7&&!document.hidden)opcionesCorte41(saved);
  })
  };
  dlg.showModal()
 }
+async function pdfCorte41(d){
+ const h=d.hist.find(x=>x.id===d.id), title=h?'CORTE_'+h.folio:'REPORTE_'+d.sede;
+ const pages=[], W=612,H=792, M=36; let c,g,y;
+ const logo=new Image();logo.src=$('logo344').src;await logo.decode();
+ function page(){c=document.createElement('canvas');c.width=W*2;c.height=H*2;g=c.getContext('2d');g.scale(2,2);g.fillStyle='white';g.fillRect(0,0,W,H);g.drawImage(logo,M,25,44,44);g.fillStyle='#10354e';g.font='bold 14px Arial';g.fillText('UNIVERSIDAD TECNOLÓGICA INTERNACIONAL',90,40);g.font='11px Arial';g.fillText('SIP-UTI · '+(h?'Corte de caja '+h.folio:'Reporte de ingresos')+' · '+sites[d.sede],90,57);g.fillText('Página '+(pages.length+1),M,770);pages.push(c);y=86;}
+ function line(t,b=false){g.font=(b?'bold ':'')+'11px Arial';const words=String(t??'').split(/\s+/);let row='';for(const word of words){for(const part of (word.match(/.{1,65}/gu)||[''])){if(row&&g.measureText(row+' '+part).width>W-2*M){draw(row,b);row='';}row+=(row?' ':'')+part;}}if(row)draw(row,b);}
+ function draw(t,b){if(y>735)page();g.font=(b?'bold ':'')+'11px Arial';g.fillStyle='#10354e';g.fillText(t,M,y);y+=15;}
+ function gap(){y+=9;}
+ page();line('Estado: '+(labels[d.estado||d.modo]||d.estado||d.modo));line('Periodo: '+dt(d.desde||d.lineas[0]?.instante)+' — '+dt(d.hasta));if(h){line('Responsable: '+h.autor);line('Fecha de cierre: '+dt(h.enviado));}gap();line('TOTAL: '+money(d.total)+' MXN',true);line('Efectivo registrado: '+money(cash37(d)));line('Otros medios: '+money(d.total-cash37(d)));line(d.cantidad+' recibos · '+d.lineas.length+' conceptos');if(d.arqueo){line('Efectivo contado: '+money(d.arqueo.contado));line('Diferencia: '+delta37(d.arqueo.contado-d.arqueo.esperado));line('Observaciones: '+(d.arqueo.motivo||'Sin observaciones'));if(d.arqueo.fecha)line('Recepción: '+d.arqueo.recibe+' · '+dt(d.arqueo.fecha));}else if(h){line('Corte histórico sin arqueo de versión 37.');if(h.efectivo!=null)line('Efectivo declarado: '+money(h.efectivo));}gap();
+ for(const [key,label] of sums){line(label,true);for(const x of d.grupos.filter(x=>x.tipo===key))line((labels[x.etiqueta]||x.etiqueta)+' — '+money(x.monto));gap();}
+ line('DETALLE POR CONCEPTO',true);for(const x of d.lineas){if(y>665)page();line(x.folio+' · '+dt(x.instante)+' · '+money(x.total),true);line(x.estudiante+' · '+x.matricula);line([x.servicio,x.programa,x.carrera,x.concepto,x.periodo].filter(Boolean).join(' · '));line('Forma: '+(labels[x.metodo]||x.metodo)+' · Referencia: '+(x.referencia||'—')+' · Recibió: '+(x.recibio||'—'));line('Capital: '+money(x.capital)+' · Interés: '+money(x.interes));gap();}
+ if(h){if(y>605)page();y+=38;g.strokeStyle='#10354e';g.beginPath();g.moveTo(M,y);g.lineTo(265,y);g.moveTo(330,y);g.lineTo(576,y);g.stroke();g.font='10px Arial';g.fillText('Responsable del cierre',M,y+14);g.fillText('Nombre y firma de quien revisa',330,y+14);g.fillText(String(h.autor||'').slice(0,42),M,y+28);g.strokeRect(390,y+35,4*72/2.54,72/2.54);g.fillText('SELLO UTI',420,y+51);}
+ const chunks=[], offsets=[0];let size=0;function put(x){const b=typeof x==='string'?new TextEncoder().encode(x):x;chunks.push(b);size+=b.length;}function obj(n,x){offsets[n]=size;put(n+' 0 obj\n'+x+'\nendobj\n');}
+ put('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');pages.forEach((p,i)=>{const n=3+i*3,jpg=Uint8Array.from(atob(p.toDataURL('image/jpeg',.94).split(',')[1]),v=>v.charCodeAt(0));obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Img '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');offsets[n+1]=size;put((n+1)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.width+' /Height '+p.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');put(jpg);put('\nendstream\nendobj\n');const cmd='q 612 0 0 792 0 0 cm /Img Do Q\n';obj(n+2,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'endstream');});const off=size;put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+off+'\n%%EOF\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'application/pdf'}));a.download=title+'_'+d.hasta.slice(0,10)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function opcionesCorte41(d){const h=d.hist.find(x=>x.id===d.id);const dlg=document.createElement('dialog');dlg.className='confirm393 hidePrint';dlg.innerHTML='<div class="head393"><h2>Corte cerrado</h2></div><div class="body393"><p>'+esc(h.folio)+' · '+esc(sites[d.sede])+'</p><h2>'+money(d.total)+'</h2><div class="row"><button class="ok">Descargar PDF</button><button class="light">Imprimir reporte</button><button class="light">Cerrar</button></div></div>';document.body.append(dlg);dlg.onclose=()=>dlg.remove();const [a,b,c]=dlg.querySelectorAll('button');a.onclick=async()=>{a.disabled=true;try{await pdfCorte41(d)}catch(e){alert('El corte está guardado. No se pudo descargar el PDF: '+e.message)}finally{a.disabled=false}};b.onclick=()=>{dlg.close();window.print()};c.onclick=()=>dlg.close();dlg.showModal();}
+
 function render(d){
  let review=d.hist.find(h=>h.id===d.id),can=['director','superadmin'].includes(d.rol),stored=d.modo==='ver';
  let total=d.lineas.reduce((s,x)=>s+x.capital+x.interes,0),ok=Number.isSafeInteger(total)&&total===d.total;
@@ -909,7 +926,7 @@ function render(d){
   let rows=d.grupos.filter(x=>x.tipo===key),sum=rows.reduce((s,x)=>s+x.monto,0);ok=ok&&sum===total;
   return '<div class="box"><h3>'+title+'</h3>'+table(['Concepto','Importe'],rows.map(x=>[esc(key==='metodo'?labels[x.etiqueta]:x.etiqueta),money(x.monto)]),'<tfoot><tr><td>Total</td><td>'+money(sum)+'</td></tr></tfoot>')+'</div>'
  }).join('');
- let actions=button('print',review?'Imprimir corte con firmas / PDF':'Imprimir / PDF','light')+button('xlsx','Excel','light')+button('csv','CSV','light');
+ let actions=button('pdf41','Descargar PDF','ok')+button('print','Imprimir reporte','light')+button('xlsx','Excel','light')+button('csv','CSV','light');
 
  if(review&&['caja','superadmin'].includes(d.rol)&&d.estado==='en_revision'&&ok)actions+=button('finalizar40','Finalizar corte pendiente e imprimir','ok');
  if(d.rol==='director'&&review&&!review.propio&&d.estado==='en_revision')actions+=(ok?button('aprobar','Aprobar corte','ok'):'')+button('devolver','Devolver','warn');
@@ -935,8 +952,9 @@ $('panel').onclick=e=>{let b=e.target.closest('[data-act]');if(!b||!data)return;
  let {act,key}=b.dataset;
  if(act==='finalizar40'){
  const d=data;if(!confirm('¿Finalizar el corte pendiente por '+money(d.total)+' e imprimir?'))return;
- return task(async()=>{await query('aprobar',d.id);if(data?.id!==d.id||data.estado!=='aprobado')throw Error('No se confirmó el cierre.');$('end').value='';window.print()})
+ return task(async()=>{await query('aprobar',d.id);if(data?.id!==d.id||data.estado!=='aprobado')throw Error('No se confirmó el cierre.');$('end').value='';opcionesCorte41(data)})
  }
+ if(act==='pdf41')return task(()=>pdfCorte41(data));
  if(act==='xlsx')return report37(data);
  if(act==='recibir'){
  const d=data, h=d.hist.find(v=>v.id===d.id);
