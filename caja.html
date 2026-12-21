@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 44 · Panel administrativo</title>
+<title>SIP-UTI 45 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -787,9 +787,8 @@ $('login').onsubmit=e=>{e.preventDefault();task(async()=>{
   if(!own?.activo||!limitado343(own.rol)){reset();throw Error('La cuenta no está activa en SIP. Consulta al administrador del sistema.')}
   profile11=own;await log38('inicio');if(!token)return;page11=0;db11=null;document.body.classList.add('on');
   $('login').hidden=true;$('panel').hidden=false;$('nav11').innerHTML='';
-  $('identity').textContent=own.nombre+' · '+cargos343[own.rol];
-  $('work').innerHTML=panel11('Mi perfil','<p><b>'+esc(own.nombre)+'</b></p><p>'+esc(cargos343[own.rol])+' · '+esc(sites[own.campus]||'Regional')+'</p><p>Cuenta activa.</p>');
- if(['dir_regional','dir_campus'].includes(own.rol)){$('nav11').innerHTML='<button type="button" id="limitedNav36">'+icon34(10)+'<span>Autorizaciones</span><strong class="count36" id="limitCount36">…</strong></button>';$('work').insertAdjacentHTML('beforeend','<section><h2>Autorizaciones</h2><div id="limited36" class="bandeja35"></div></section>');$('limitedNav36').onclick=()=>{$('limited36').scrollIntoView();lista35($('limited36'))};lista35($('limited36'))}
+  identidad45(own,accesoCorreo44?'':entrada44);
+  direccion45(own);
   return
  }
  let [f]=await api('/rest/v1/rpc/sip_mi_perfil',{});
@@ -802,7 +801,7 @@ $('login').onsubmit=e=>{e.preventDefault();task(async()=>{
  $('campus10').innerHTML=(['regional','superadmin'].includes(f.rol)?'<option value="TODOS">Todos los campus</option>':'')+$('site').innerHTML;
  if(f.receptor31)$('site').value=f.receptor31;
  findForm.reset();clear10();
- $('identity').textContent=(accesoCorreo44?'':entrada44.toUpperCase()+' · ')+f.nombre+' · '+f.rol;$('login').hidden=true;$('panel').hidden=false;
+ identidad45(f,accesoCorreo44?'':entrada44);$('login').hidden=true;$('panel').hidden=false;
  $('mode').value='previa';$('startBox').style.display='none';$('end').value='';await init11(f);await log38('inicio')
 })}
 $('exit').onclick=()=>task(async()=>{try{await log38('salida');await api('/auth/v1/logout?scope=local',{})}finally{reset()}})
@@ -1261,7 +1260,7 @@ function sections341(i){
 }
 const groups34=[['Gestión académica',[1,2,11]],['Configuración de cobros',[8,3,4]],['Atención y caja',[9,5,6]],['Control y seguimiento',[7,10,13,12,14]]];
 const hints34=['','Carreras y generaciones','Altas e inscripciones','Costos y ajustes','Asignación de adeudos','Saldos y movimientos','Folios y recibos','Revisión de ingresos','Cursos y trámites','Pagos y abonos','Solicitudes de autorización','Avance por estudiante','Historial de operaciones','Solicitudes de condonación','Usuarios y accesos'];
-function allowed34(){const ids=baseMenu39();if(['superadmin','director','regional'].includes(profile11?.rol)&&ids.includes(12))ids.splice(1,0,15);return ids}
+function allowed34(){const ids=baseMenu39();if(alcance45(profile11)&&ids.includes(12))ids.splice(1,0,15);return ids}
 function baseMenu39(){if(!profile11||limitado343(profile11.rol))return [];if(profile11.rol==="coord34")return [0,1,2];return profile11.rol==='superadmin'?[0,1,2,11,8,3,4,9,5,6,7,10,12,14,16]:profile11.rol==='caja'?[0,1,2,11,8,3,4,9,5,6,7,10]:[0,1,2,11,3,5,6,7,10,13,12]}
 function icon34(i){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+menu11[i][1]+'"/></svg>'}
 let badge36='',seq36=0;
@@ -1499,12 +1498,44 @@ addEventListener('keydown',e=>{
 addEventListener('resize',()=>wins34.forEach(fit34));
 function consult34(i){
  const gs=db11.grupos,rows=i===1?gs.map(g=>[g.clave,g.programa,g.generacion,g.modalidad,g.alumnos.length]):gs.flatMap(g=>g.alumnos.map(a=>[a.matricula,a.nombre,g.clave,g.programa]));
- $('work').innerHTML=panel11(menu11[i][0]+' · '+sites[profile11.campus],'<p>Coordinación administrativa · Solo consulta</p><input id="filter34" placeholder="Buscar en el campus"><div id="rows34"></div>');
+ $('work').innerHTML=panel11(menu11[i][0]+' · '+sites[profile11.campus],'<p>Solo consulta</p><input id="filter34" placeholder="Buscar en el campus"><div id="rows34"></div>');
  const run=()=>{$('rows34').innerHTML=table11(i===1?['Grupo','Programa','Generación','Modalidad','Inscripciones']:['Matrícula','Nombre','Grupo','Programa'],rows.filter(r=>r.join(' ').toLowerCase().includes($('filter34').value.toLowerCase())).map(r=>r.map(esc)))};
  $('filter34').oninput=run;run()
 }
 const fakeUsers34=[];
-const cargos343={coord34:'Coordinación · Solo consulta',caja:'Coordinación con Caja',dir_regional:'Dirección Regional',adm_regional:'Administradora Regional',dir_campus:'Director de Campus'};
+const cargos343={coord34:'Solo consulta',caja:'Ingresos',dir_regional:'Dirección Regional',adm_regional:'Dirección Administrativa y Financiera',dir_campus:'Dirección de Campus'};
+function alcance45(p){
+ if(!p||!['superadmin','regional','dir_regional','adm_regional'].includes(p.rol))return null;
+ return {global:true,allowed:Object.keys(sites),rpc:'sip39_tablero'}
+}
+function detalle45(r){
+ return ({dir_regional:'Todos los campus · Tablero financiero y autorizaciones existentes.',adm_regional:'Todos los campus · Consulta financiera, Excel e impresión. Sin permisos de cobro ni autorización.',dir_campus:'Campus asignado · Autorizaciones existentes. Sin tablero financiero.',caja:'Ingresos · Cobros y corte individual del campus asignado.',coord34:'Consulta de grupos y estudiantes del campus. Sin cobros.'})[r]||''
+}
+async function identidad45(p,usuario){
+ const cargo=cargos343[p.rol]||({director:'Dirección de Campus',regional:'Dirección Regional',superadmin:'Superadministración'})[p.rol]||p.rol;
+ const original=token;
+ const dibujar=a=>$('identity').textContent=[a?String(a).toUpperCase():'',p.nombre,cargo].filter(Boolean).join(' · ');
+ dibujar(usuario);
+ if(!usuario)try{const a=await api('/rest/v1/rpc/sip45_mi_usuario',{});if(token===original&&a)dibujar(a)}catch{}
+}
+function direccion45(own){
+ const nav=$('nav11'),work=$('work'),fin=!!alcance45(own),autoriza=['dir_regional','dir_campus'].includes(own.rol);
+ nav.innerHTML=(fin?'<button type="button" id="navFin45">'+icon34(15)+'<span>Tablero financiero</span></button>':'')+
+ (autoriza?'<button type="button" id="limitedNav36">'+icon34(10)+'<span>Autorizaciones</span><strong class="count36" id="limitCount36">…</strong></button>':'');
+ work.innerHTML='<div class="hidePrint" style="margin-bottom:14px"><b>'+esc(cargos343[own.rol])+'</b> · '+esc(own.campus?sites[own.campus]:'Todos los campus')+'</div>'+
+ (fin?'<div id="fin45"></div>':'')+(autoriza?'<section id="aut45" hidden><h2>Autorizaciones</h2><div id="limited36" class="bandeja35"></div></section>':'');
+ function mostrar(tablero){
+  if(fin){$('fin45').hidden=!tablero;$('navFin45').classList.toggle('current',tablero)}
+  if(autoriza){$('aut45').hidden=tablero;$('limitedNav36').classList.toggle('current',!tablero)}
+  if(tablero&&fin)tablero39($('fin45'));
+  if(!tablero&&autoriza)lista35($('limited36'));
+ }
+ if(fin)$('navFin45').onclick=()=>mostrar(true);
+ if(autoriza)$('limitedNav36').onclick=()=>mostrar(false);
+ mostrar(fin);
+ if(fin&&autoriza)lista35($('limited36'))
+}
+
 const limitado343=r=>['dir_regional','adm_regional','dir_campus'].includes(r);
 function users34(){
  if(profile11?.rol!=='superadmin')return;
@@ -1542,7 +1573,7 @@ function users34(){
   $('cancel343').hidden=!chosen;
   $('title343').textContent=chosen?({editar:'Editar registro',crear:'Activar registro pendiente',restablecer:'Restablecer contraseña'})[mode]+' · '+chosen.nombre:'Alta de personal · Solo superadministración';
   $('save343').textContent=edit?'Guardar cambios':mode==='restablecer'?'Restablecer contraseña':'Crear cuenta y activar';
-  $('detail34').textContent=edit?(chosen.pendiente?'Revise el correo antes de activar.':'Solo se modifica el nombre. El correo de acceso y el cargo se conservan.'):mode==='restablecer'?'Utilice una clave nueva y entréguela por un canal privado.':limitado343(f.rol.value)?'Acceso inicial a su perfil y cambio de contraseña. Los módulos operativos siguen pendientes de autorización.':f.rol.value==='caja'?'Este perfil permite cobrar desde el campus seleccionado.':'Consulta de grupos y estudiantes del campus. Sin acceso a Caja.';
+  $('detail34').textContent=edit?(chosen.pendiente?'Revise el correo antes de activar.':'Solo se modifica el nombre. El correo de acceso y el cargo se conservan.'):mode==='restablecer'?'Utilice una clave nueva y entréguela por un canal privado.':detalle45(f.rol.value);
  }
  function select(u=null,m='crear'){
   form.reset();chosen=u;mode=m;status.textContent='';
@@ -1553,8 +1584,8 @@ function users34(){
  function draw(){
   list.innerHTML=table11(['Nombre','Correo electrónico','Cargo','Adscripción','Estado','Acciones'],rows.map((u,i)=>{
    const btn=(m,t,style='light')=>'<button type="button" class="'+style+'" data-staff="'+i+'" data-op="'+m+'">'+t+'</button>';
-   const state=u.pendiente?'Pendiente de activación':u.activo?(limitado343(u.rol)?'Activa · Solo perfil':'Activa'):'Suspendida';
-   return [esc(u.nombre),esc(u.email),esc(cargos343[u.rol]||u.rol),esc(u.campus?sites[u.campus]||u.campus:'Regional'),'<strong style="color:'+(u.pendiente?'#925400':u.activo?'#00665e':'#983729')+'">'+state+'</strong>',(u.pendiente?btn('crear','Crear contraseña y activar','ok'):btn(u.activo?'suspender':'activar',u.activo?'Suspender':'Reactivar')+btn('restablecer','Restablecer contraseña'))+btn('editar','Editar')+(u.pendiente?'':btn('alias44','Usuario'))];
+   const state=u.pendiente?'Pendiente de activación':u.activo?('Activa'):'Suspendida';
+   return [esc(u.nombre),esc(u.email),esc(cargos343[u.rol]||u.rol),esc(u.campus?sites[u.campus]||u.campus:'Todos los campus'),'<strong style="color:'+(u.pendiente?'#925400':u.activo?'#00665e':'#983729')+'">'+state+'</strong>',(u.pendiente?btn('crear','Crear contraseña y activar','ok'):btn(u.activo?'suspender':'activar',u.activo?'Suspender':'Reactivar')+btn('restablecer','Restablecer contraseña'))+btn('editar','Editar')+(u.pendiente?'':btn('alias44','Usuario'))];
   }));
  }
  function run(op,d={}){
@@ -3038,13 +3069,14 @@ function monitorRows22(){
  }).filter(Boolean)
 }
 function aggregate22(rows){return rows.reduce((t,x)=>{t.expected+=x.expected;t.paid+=x.paid;t.registered+=x.registered;t.saldo+=x.saldo;t.projected+=x.projected;t.fee+=x.fee;if(x.status==='Sin tarifa')t.missing++;return t},{expected:0,paid:0,registered:0,saldo:0,projected:0,fee:0,missing:0})}
-function tablero39(){
- const global=['superadmin','regional'].includes(profile11.rol),allowed=global?Object.keys(sites):[profile11.campus];
- if(!global&&profile11.rol!=='director')return;
- const today=db11.hoy||new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Mexico_City'}).format(new Date());
+function tablero39(destino=$('work')){
+ const alcance=alcance45(profile11);
+ if(!alcance)return;
+ const {global,allowed,rpc}=alcance;
+ const today=db11?.hoy||new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Mexico_City'}).format(new Date());
  const shift=(date,n)=>new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
  const pretty=date=>date.split('-').reverse().join('/');
- $('work').innerHTML=`<div id="dash39"><div class="top39"><div><small>FINANZAS · SIP-UTI</small><h1>Tablero financiero</h1></div><div class="actions39 hidePrint"><button id="xlsx39">Excel</button><button id="pdf39">Imprimir / PDF</button></div></div>
+ destino.innerHTML=`<div id="dash39"><div class="top39"><div><small>FINANZAS · SIP-UTI</small><h1>Tablero financiero</h1></div><div class="actions39 hidePrint"><button id="xlsx39">Excel</button><button id="pdf39">Imprimir / PDF</button></div></div>
  <form id="filters39" class="hidePrint"><label>Periodo<select name="periodo"><option value="hoy">Hoy</option><option value="semana">Esta semana</option><option value="mes" selected>Este mes</option><option value="otro">Personalizado</option></select></label>
  <label hidden>Desde<input type="date" name="desde" required max="${today}"></label><label hidden>Hasta<input type="date" name="hasta" required max="${today}"></label>
  <label>Campus<select name="sede">${global?opt11('','Todos los campus'):''}${allowed.map(k=>opt11(k,sites[k])).join('')}</select></label>
@@ -3091,7 +3123,7 @@ function tablero39(){
  '<h2>Situación al '+pretty(d.hoy)+'</h2><div class="k39 current39">'+metric('Alumnos liquidados',d.liquidados,'Con cargos y saldo cero')+metric('Alumnos con adeudo',d.deudores,'Con saldo pendiente')+metric('Cortes en revisión',waiting,'Todos los grupos del campus')+metric('Efectivo por entregar',money(due),'Cortes aprobados con arqueo')+'</div>'+
  '<p class="note39">Los saldos consideran cargos registrados de cursos y titulación en inscripciones activas, según el campus de origen y la generación. Los cortes pendientes se muestran por campus receptor, sin filtro de generación ni fecha.</p>'+
  '<details '+(cuts.length?'open':'')+'><summary>Cortes pendientes ('+cuts.length+')</summary>'+table11(['Campus','Folio','Cierre','Estado','Contado'],cuts.map(x=>[...x.slice(0,4).map(esc),typeof x[4]==='number'?money(Math.round(x[4]*100)):x[4]]))+'</details><details><summary>Detalle diario</summary>'+daily+'</details>';
- $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 39',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
+ $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 45',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
  $('pdf39').onclick=()=>{const closed=[...view.querySelectorAll('details:not([open])')];closed.forEach(a=>a.open=true);try{window.print()}finally{closed.forEach(a=>a.open=false)}}
  }
  async function load(){
@@ -3101,8 +3133,9 @@ function tablero39(){
  state.textContent='Consultando ingresos y saldos…';
  const args={p_desde:e.desde.value,p_hasta:e.hasta.value,p_sede:e.sede.value||null,p_generacion:e.gen.value||null};
  try{
- const d=await api('/rest/v1/rpc/sip39_tablero',args);
+ const d=await api('/rest/v1/rpc/'+rpc,args);
  if(id!==seq||!view.isConnected)return;
+ if(!global&&d?.sede!==allowed[0])throw Error('El reporte no corresponde al campus asignado.');
  e.gen.innerHTML=opt11('','Todas')+[...new Set([...d.generaciones,d.generacion].filter(Boolean))].map(x=>opt11(x,x)).join('');e.gen.value=d.generacion||'';
  draw(d);state.textContent='';buttons.forEach(b=>b.disabled=false)
  }catch(err){if(seq===id)state.textContent=err.message}
@@ -3235,7 +3268,7 @@ async function mantenimiento41(){
  const tiles=arr=>'<div class="tiles43">'+arr.map(k=>'<div>'+esc(labels[k])+'<b>'+Number(d[k]).toLocaleString('es-MX')+'</b></div>').join('')+'</div>';
  box.innerHTML=`<style>#m43 .tiles43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px;margin:12px 0}#m43 .tiles43 div{background:#eef6f8;padding:10px 12px;border-radius:10px;font-size:13px;color:#365870}#m43 .tiles43 b{display:block;color:#006c66;font-size:21px}#m43 h3{margin-top:18px}#m43 button{font-size:14px}#m43 button:disabled{cursor:not-allowed}#m43 td{overflow-wrap:anywhere}#m43 #confirmar43{padding:16px;background:#fff4eb;border-left:4px solid #ab411b;margin:14px 0;border-radius:9px}#m43 label{margin-bottom:12px}#m43 input{width:100%;min-width:0}#m43 #mensaje43{color:#963713;margin-top:10px}</style>
  <div class="head36"><h2>Mantenimiento del sistema</h2><button class="light" id="reload43">Actualizar</button></div>
- <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 43</p>
+ <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 45</p>
  ${tiles(Object.keys(labels).slice(0,9))}<details><summary>Ver más registros</summary>${tiles(Object.keys(labels).slice(9))}</details>
  <h3>Próximos folios por campus</h3>${table11(['Campus','Recibo','N.º de corte'],(v.series||[]).map(s=>[esc(s.nombre),esc(s.prefijo)+'-'+String(s.recibo).padStart(6,'0'),String(s.corte).padStart(6,'0')]))}
  <small>Los cortes siguen siendo individuales. Cada campus comparte la numeración.</small>
