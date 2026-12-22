@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 46B · Panel administrativo</title>
+<title>SIP-UTI 47.1.1 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -730,18 +730,18 @@ async function api(path,body){
  try{
   r=await fetch(URL_SIP+path,{method:'POST',headers:{apikey:CLAVE_PUBLICA,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},redirect:'error',body:JSON.stringify(body)});
  }catch{
-  throw Error('Se perdió la conexión con Supabase. Verifica tu red. Si estabas guardando un movimiento, comprueba su estado antes de repetirlo.');
+  throw Object.assign(Error('Se perdió la conexión con Supabase. Verifica tu red. Si estabas guardando un movimiento, comprueba su estado antes de repetirlo.'),{duda47:true});
  }
  if(r.status===401&&token){reset();throw Error('La sesión dejó de ser válida. Vuelve a ingresar.')}
  if(r.ok&&child34&&(path.endsWith('sip35_control')&&body.p_accion!=='listar'||/sip(13_cobrar|14_cobrar|32_grupos|33_archivar)$/.test(path)||path.endsWith('sip31_sede')&&body.p_sede||/sip(12_panel|46_permisos|21_seguimiento|37_caja)$/.test(path)&&!['leer','buscar22','pendientes','previa','reporte','ver'].includes(body.p_accion)))bridge34.changed();
  if(r.status===204)return;
  let j;
- try{j=await r.json()}catch{throw Error('Respuesta inesperada de Supabase (HTTP '+r.status+'). Verifica el resultado antes de repetir una operación.')}
+ try{j=await r.json()}catch{throw Object.assign(Error('Respuesta inesperada de Supabase (HTTP '+r.status+'). Verifica el resultado antes de repetir una operación.'),{duda47:true})}
  if(!r.ok){
   if(j?.error_code==='invalid_credentials')throw Error('No se pudo iniciar sesión. Verifica el correo registrado y la contraseña de SIP-UTI. Si el problema continúa, solicita al administrador del sistema que revise tu acceso.');
   if(j?.error_code==='email_not_confirmed')throw Error('Tu correo está pendiente de confirmación. Consulta al administrador del sistema.');
   if(j?.code==='PGRST202')throw Error('Supabase no encontró la función solicitada. Verifica el proyecto de pagos y la versión de la función antes de reinstalar.');
-  throw Error(j?.message||j?.msg||j?.error_description||'No se pudo completar la operación.');
+  throw Object.assign(Error(j?.message||j?.msg||j?.error_description||'No se pudo completar la operación.'),{duda47:r.status>=500||r.status===408});
  }
  if(path==='/rest/v1/rpc/sip12_panel'&&['leer','buscar22'].includes(body?.p_accion)){
   if(!j?.version22)throw Error('El proyecto conectado no confirmó SIP-UTI 22. Verifica la conexión y la versión del panel.');
@@ -1470,7 +1470,14 @@ function open34(i,search=false){
  frame.onload=()=>{
  if(!frame.contentWindow.start34||wins34.get(i)!==w)return;
  frame.contentWindow.start34(i,profile11,token,cuenta17,{
- focus:()=>{if(selected34!==i)focus34(w)},dirty:()=>w.dirty=true,home:()=>open34(0),search:()=>open34(9,true),
+ focus:()=>{if(selected34!==i)focus34(w)},dirty:()=>w.dirty=true,home:()=>open34(0),buscar47:()=>{
+ const previo=wins34.get(6);
+ if(previo?.frame.inert){
+  if(previo.frame.contentWindow.working34?.()||previo.dirty){focus34(previo);alert('Actualiza Buscar pagos antes de verificar el recibo.');return}
+  wins34.delete(6);previo.box.remove()
+ }
+ open34(6)
+ },search:()=>open34(9,true),
  expired:()=>{reset();$('msg').textContent='Sesión vencida. Vuelva a ingresar.'},
  title:n=>{w.title=bar.firstChild.textContent=n;dock34()},
  counter:n=>{if(wins34.get(i)===w){seq36++;badge36=n;paint36()}},changed:()=>{count36(true);for(let v of wins34.values())if(v!==w){v.box.children[1].hidden=false;v.frame.inert=true}}
@@ -2597,8 +2604,42 @@ function show14(key){
  E.enroll.value=c.alumno;fill();const k=options.findIndex(o=>o.old===c);if(k<0)return;
  toggle347(false);seleccionar27(k);E.amount?.focus();E.amount?.select();$('add14').scrollIntoView({block:'nearest',behavior:'smooth'})
  });
+ // 47.1 • Prevención de reenvío en la ficha de Ingresos. Sin almacenamiento persistente.
+ let pendiente47=null;
+ const estado47=document.createElement('div');
+ estado47.id='estado47';estado47.setAttribute('role','status');
+ estado47.style.cssText='background:#fff3d6;color:#673d00;padding:12px;border-radius:10px;margin:8px 0';
+ pay.prepend(estado47);
+ function red47(){
+  estado47.hidden=demo11||navigator.onLine!==false;
+  estado47.textContent=estado47.hidden?'':'Sin conexión de red. El envío de nuevos cobros está suspendido. Si ya confirmaste un pago, revisa Buscar pagos antes de repetirlo.';
+ }
+ red47();
+ if(window.sipRed47)window.sipRed47.abort();
+ window.sipRed47=new AbortController();
+ for(const ev of ['online','offline'])window.addEventListener(ev,red47,{signal:window.sipRed47.signal});
+ function comprobarRed47(){
+  red47();
+  if(!estado47.hidden)throw Error('Sin conexión. No se envió esta solicitud de cobro.');
+ }
+ function mismaOperacion47(datos){
+  return !!pendiente47&&pendiente47.firma===JSON.stringify(datos)&&!!pendiente47.clave;
+ }
+ function advertir47(){
+  const box=$('revisar350');
+  box.replaceChildren();box.hidden=false;box.setAttribute('role','alert');
+  const p=document.createElement('p');
+  p.textContent='Pago sin confirmar en pantalla. Matrícula '+pendiente47.mat+' · '+money(pendiente47.total)+' MXN · '+pendiente47.hora+'. Verifica Buscar pagos antes de volver a cobrar. Si existe el recibo, recupéralo. Si tienes dudas, avisa a Dirección.';
+  box.append(p);
+  if(child34&&bridge34?.buscar47){
+   const btn=document.createElement('button');btn.type='button';btn.className='light';btn.textContent='Abrir Buscar pagos';
+   btn.onclick=()=>bridge34.buscar47();box.append(btn);
+  }
+  box.focus();
+ }
  pay.onsubmit=e=>{e.preventDefault();task(async()=>{
- $('revisar350').hidden=true;
+ comprobarRed47();
+ if(!pendiente47)$('revisar350').hidden=true;
  if(!cart.length||!sum())return;
  if(!add.hidden&&E.amount?.value&&Number(E.amount.value)>0&&!confirm('Hay un abono sin cargar. ¿Cobrar únicamente los conceptos que ya están en el recibo?'))return;
  if(!demo11&&fecha30()!==db11.hoy){
@@ -2616,6 +2657,11 @@ function show14(key){
  const site=receptor31(),method=F.method.value,reference=F.ref?.value.trim()||null;
  if(F.ref?.required&&!reference)throw Error('Indica la referencia bancaria.');
  const body={estudiante:a.estudiante,sede:site,metodo:method,referencia:reference,total:sum(),lineas:cart.map(({inscripcion,cargo,catalogo,capital,interes,costo,vence})=>({inscripcion,cargo,catalogo,capital,interes,costo,vence}))};
+ if(pendiente47){
+  advertir47();
+  if(!mismaOperacion47(body))throw Error('Cambió el cobro pendiente. No se envió otra solicitud. Verifica el recibo en Buscar pagos antes de cambiar la captura.');
+  if(!confirm('¿Verificaste en Buscar pagos que el cobro anterior de '+money(pendiente47.total)+' MXN no se registró? Si el pago existe o hay dudas, pulsa Cancelar.'))return;
+ }
  const aceptar350=await new Promise((resolve,reject)=>{
  const dlg=document.createElement('dialog');
  dlg.id='pregunta350';dlg.setAttribute('aria-labelledby','titulo350');dlg.setAttribute('aria-describedby','cantidad350 persona350');
@@ -2632,10 +2678,12 @@ function show14(key){
  try{dlg.showModal()}catch(err){dlg.remove();reject(err)}
  });
  if(!aceptar350){
+ if(pendiente47){advertir47();return}
  const aviso=$('revisar350');
  aviso.textContent='Revisa los datos capturados. No se realizó el cobro.';
  aviso.hidden=false;aviso.focus();return
  }
+ comprobarRed47();
  const cobrar349=pay.querySelector('#submit14');
  const texto349=cobrar349.textContent;
  try{
@@ -2651,8 +2699,24 @@ function show14(key){
  doc={folio:demoFolio24(site),fecha:pretty12(db11.hoy),hora:'12:00',nombre:a.nombre,matricula:a.matricula,conceptos,campus_receptor:sites[site],metodo:method,referencia:reference,recibio:profile11.nombre,iniciales:initials22(profile11.nombre),total_centavos:body.total};historial20.unshift({doc,fecha:db11.hoy+'T12:00:00',matricula:a.matricula,folio:doc.folio,total:body.total,metodo:method});logDemo22('pagos','INSERT',a,site,null,{total_centavos:body.total});
  }else{
  let fingerprint=JSON.stringify(body);
- if(last13!==fingerprint){uuid13=crypto.randomUUID();last13=fingerprint}
- try{doc=await api('/rest/v1/rpc/sip14_cobrar',{p_clave:uuid13,p_datos:body})}catch(err){throw Error(err.message+' · Si hubo un problema de conexión, revisa Buscar pagos antes de volver a cobrar.')}
+ if(pendiente47){
+  if(!mismaOperacion47(body))throw Error('No se puede reenviar una operación modificada.');
+  uuid13=pendiente47.clave;last13=pendiente47.firma
+ }else if(last13!==fingerprint){uuid13=crypto.randomUUID();last13=fingerprint}
+ const hora47=new Date().toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City'});
+ try{
+  doc=await api('/rest/v1/rpc/sip14_cobrar',{p_clave:uuid13,p_datos:body});
+  if(!doc?.folio||Number(doc.total_centavos)!==body.total||String(doc.matricula)!==String(a.matricula))throw Object.assign(Error('El recibo no coincide con la operación.'),{duda47:true});
+  pendiente47=null;
+  $('revisar350').hidden=true;
+ }catch(err){
+  if(err.duda47){
+   pendiente47??={mat:a.matricula,total:body.total,hora:hora47,firma:fingerprint,clave:uuid13};
+   advertir47();
+   throw Error(err.message+' · Revisa Buscar pagos antes de volver a cobrar.');
+  }
+  throw err
+ }
  try{const fresh=await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});if(local22){local22=fresh;db11=await api('/rest/v1/rpc/sip12_panel',{p_accion:'buscar22',p_datos:{matricula:a.matricula}})}else db11=fresh}catch{local22=null;db11=null;if(token){show11(0);receipt13(doc)}throw Error('Pago registrado '+doc.folio+'. Inicia sesión nuevamente para ver los saldos.')}
  }
  payment14=doc;last13='';uuid13='';show11(9,a.id);$('notice').textContent=(demo11?'Simulación · ':'Pago registrado · ')+doc.folio+' · '+money(body.total);receipt13(doc)
@@ -3180,7 +3244,7 @@ function tablero39(destino=$('work')){
  '<h2>Situación al '+pretty(d.hoy)+'</h2><div class="k39 current39">'+metric('Alumnos liquidados',d.liquidados,'Con cargos y saldo cero')+metric('Alumnos con adeudo',d.deudores,'Con saldo pendiente')+metric('Cortes en revisión',waiting,'Todos los grupos del campus')+metric('Efectivo por entregar',money(due),'Cortes aprobados con arqueo')+'</div>'+
  '<p class="note39">Los saldos consideran cargos registrados de cursos y titulación en inscripciones activas, según el campus de origen y la generación. Los cortes pendientes se muestran por campus receptor, sin filtro de generación ni fecha.</p>'+
  '<details '+(cuts.length?'open':'')+'><summary>Cortes pendientes ('+cuts.length+')</summary>'+table11(['Campus','Folio','Cierre','Estado','Contado'],cuts.map(x=>[...x.slice(0,4).map(esc),typeof x[4]==='number'?money(Math.round(x[4]*100)):x[4]]))+'</details><details><summary>Detalle diario</summary>'+daily+'</details>';
- $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 46B',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
+ $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 47.1.1',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
  $('pdf39').onclick=()=>{const closed=[...view.querySelectorAll('details:not([open])')];closed.forEach(a=>a.open=true);try{window.print()}finally{closed.forEach(a=>a.open=false)}}
  }
  async function load(){
@@ -3325,7 +3389,7 @@ async function mantenimiento41(){
  const tiles=arr=>'<div class="tiles43">'+arr.map(k=>'<div>'+esc(labels[k])+'<b>'+Number(d[k]).toLocaleString('es-MX')+'</b></div>').join('')+'</div>';
  box.innerHTML=`<style>#m43 .tiles43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px;margin:12px 0}#m43 .tiles43 div{background:#eef6f8;padding:10px 12px;border-radius:10px;font-size:13px;color:#365870}#m43 .tiles43 b{display:block;color:#006c66;font-size:21px}#m43 h3{margin-top:18px}#m43 button{font-size:14px}#m43 button:disabled{cursor:not-allowed}#m43 td{overflow-wrap:anywhere}#m43 #confirmar43{padding:16px;background:#fff4eb;border-left:4px solid #ab411b;margin:14px 0;border-radius:9px}#m43 label{margin-bottom:12px}#m43 input{width:100%;min-width:0}#m43 #mensaje43{color:#963713;margin-top:10px}</style>
  <div class="head36"><h2>Mantenimiento del sistema</h2><button class="light" id="reload43">Actualizar</button></div>
- <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 46B</p>
+ <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 47.1.1</p>
  ${tiles(Object.keys(labels).slice(0,9))}<details><summary>Ver más registros</summary>${tiles(Object.keys(labels).slice(9))}</details>
  <h3>Próximos folios por campus</h3>${table11(['Campus','Recibo','N.º de corte'],(v.series||[]).map(s=>[esc(s.nombre),esc(s.prefijo)+'-'+String(s.recibo).padStart(6,'0'),String(s.corte).padStart(6,'0')]))}
  <small>Los cortes siguen siendo individuales. Cada campus comparte la numeración.</small>
