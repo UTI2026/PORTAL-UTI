@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>SIP-UTI 47.1.1 · Panel administrativo</title>
+<title>SIP-UTI 47.6 · Panel administrativo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#102e4c;font:15px/1.45 system-ui}header{background:linear-gradient(115deg,#09284f,#006f73);color:white;border-bottom:4px solid #22cab8}main,header div{width:min(1220px,94%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section,.box{background:white;padding:18px;border-radius:14px;border:1px solid #d7e4ec;margin-bottom:14px}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,button{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #b8cbda;border-radius:8px;background:white;color:inherit}button{background:#0b3766;color:white;border:none;font-weight:650;cursor:pointer}button:hover{background:#085a6b}.ok{background:#007567}.light{color:#11395c;background:#def0f5}.light:hover{background:#bedde6}.warn{background:#98431c}#login{max-width:460px;margin:5vh auto}#login label{margin-bottom:16px}#msg{color:#8b3516;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.big{font-size:26px;font-weight:750;color:#006e66}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e2eaf0}th,tfoot{background:#edf5f9;font-weight:700}td:last-child,th:last-child{text-align:right;white-space:nowrap}small{color:#486780}.tag{display:inline-block;color:#005e57;background:#d8f5ed;padding:4px 9px;border-radius:7px;font-weight:700}#identity{margin-right:auto}button:disabled{opacity:.55;cursor:wait}body.busy main{pointer-events:none}
 @media print{@page{size:landscape;margin:10mm}body,header{background:white;color:black}main,header div{width:100%;padding:5px}button,#filters,#history,#msg,.hidePrint{display:none!important}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}tr,.box{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}section,.box{padding:7px}}
@@ -723,7 +723,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n/100);
 const dt=x=>x?x.slice(0,19).replace('T',' '):'Primer ingreso';
 let token='',data,busy=false;
-function reset(){if(child34){bridge34?.expired();return}clear34();badge36='';seq36++;page11=0;local22=null;$('notice').textContent='';$('nav11').innerHTML='';cuenta17=null;payment14=null;last13='';uuid13='';document.body.classList.remove('on');db11=null;$('work').innerHTML=$('selector').innerHTML='';$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;findForm.reset();clear10();$('campus10').innerHTML='';token='';data=null;$('panel').hidden=true;$('login').hidden=false;$('results').innerHTML=$('history').innerHTML=$('identity').textContent='';$('pwd').value=''}
+function reset(){document.getElementById('dlg475')?.remove();if(child34){bridge34?.expired();return}clear34();badge36='';seq36++;page11=0;local22=null;$('notice').textContent='';$('nav11').innerHTML='';cuenta17=null;payment14=null;last13='';uuid13='';document.body.classList.remove('on');db11=null;$('work').innerHTML=$('selector').innerHTML='';$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;findForm.reset();clear10();$('campus10').innerHTML='';token='';data=null;$('panel').hidden=true;$('login').hidden=false;$('results').innerHTML=$('history').innerHTML=$('identity').textContent='';$('pwd').value=''}
 async function api(path,body){
  
  let r;
@@ -1179,7 +1179,7 @@ function finder12(){
 }
 function account12(a){
  const work=$('work'),g=groupOf(a),all=studentsOf(a),admin=profile11.rol==='superadmin',canAdd=admin||profile11.rol==='caja';
- const options=db11.grupos.filter(x=>niveles27.includes(nivel27(x))&&!all.some(i=>i.grupo===x.id));
+ const options=db11.grupos.filter(x=>!dormido472(x)&&niveles27.includes(nivel27(x))&&!all.some(i=>i.grupo===x.id));
  const lineas=db11.cargos.filter(c=>all.some(i=>i.id===c.alumno));
  const sum=(rows,k)=>rows.reduce((n,c)=>n+(c[k]||0),0);
  const balance=sum(lineas,'saldo'),current=lineas.filter(c=>c.alumno===a.id);
@@ -1191,7 +1191,7 @@ function account12(a){
  if($('link12'))$('link12').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.filas=[{matricula:a.matricula,nombre:a.nombre,carrera:d.carrera}];const dest=db11.grupos.find(x=>x.id===d.grupo);if(escolar26(dest)){try{d.filas=filas23({tipo:'uno',matricula:a.matricula,nombre:a.nombre},dest)}catch(err){alert(err.message);return}}else if(carrera23(dest)){if(normal23(a.carrera)!==normal23(carrera23(dest))){alert('La carrera de origen no coincide con el grupo. Verifica los datos en Estudiantes.');return}try{d.filas=filas23({tipo:'uno',matricula:a.matricula,nombre:a.nombre},dest)}catch(err){alert(err.message);return}}if(confirm('¿Vincular a '+a.nombre+' con '+db11.grupos.find(t=>t.id===d.grupo).programa+'?'))task(async()=>{
  db11=demo11?simulate11('alumnos',d):await api('/rest/v1/rpc/sip12_panel',{p_accion:'alumnos',p_datos:d});show11(5,db11.alumnos.find(x=>x.grupo===d.grupo&&x.matricula===a.matricula).id);$('notice').textContent='Inscripción registrada. Ya puedes configurar los costos.'})};
  const integr=document.createElement('div');work.insertBefore(integr,work.children[1]);integral22(integr,a,null);
- cuenta21(work,a);view16(g,a);
+ cuenta21(work,a);if(!dormido472(g))view16(g,a);
 
  const pro=esc(g.programa)+' · '+label11(g.servicio)+' · '+sites[g.sede]+' · '+esc(g.clave);
 
@@ -1411,11 +1411,11 @@ function home34(){
  selected34=0;nav11();
  const ids=main341().filter(Boolean).sort((a,b)=>Number(b===9)-Number(a===9));
  $('work').innerHTML=`<div id="desk344"><div class="tools344"><div class="word344"><b>SIP-UTI</b> <span>Sistema Integral de Pagos</span></div>
- <input id="q34" type="search" placeholder="Buscar módulo…" aria-label="Buscar módulo"><button type="button" id="switch344" aria-pressed="false">Ver lista</button></div>
+ ${puedeExcel476(profile11)?'<button class="ok" id="gen475" type="button">Excel por generación</button>':''} <input id="q34"  type="search" placeholder="Buscar módulo…" aria-label="Buscar módulo"><button type="button" id="switch344" aria-pressed="false">Ver lista</button></div>
  <div id="map344">${orbit344(ids,$('logo344').src)}</div>
  <div id="list344"><div class="seal344"><img src="${$('logo344').src}" alt="Universidad Tecnológica Internacional"><b>Hacia un saber sin fronteras</b></div>
  <div class="items344">${ids.map(i=>'<button type="button" data-app="'+i+'">'+icon34(i)+'<span>'+esc(label341(i))+'<small>'+esc(hint341(i))+'</small></span><i>'+(i===9?'F2':'›')+'</i></button>').join('')}</div><p id="none34" hidden>No hay módulos que coincidan con la búsqueda.</p></div></div>`;
- paint36();const desk=$('desk344'),q=$('q34'),sw=$('switch344'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if($('gen475'))$('gen475').onclick=reporte475;paint36();const desk=$('desk344'),q=$('q34'),sw=$('switch344'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  let list=false;
  function update(){
   const term=norm(q.value.trim());desk.classList.toggle('listing',list||!!term);
@@ -1564,6 +1564,9 @@ function direccion45(own){
  (autoriza?'<button type="button" id="limitedNav36">'+icon34(10)+'<span>Autorizaciones</span><strong class="count36" id="limitCount36">…</strong></button><button type="button" id="nav46">'+icon34(3)+'<span>Tarifas y recargos</span></button>':'');
  work.innerHTML='<div class="hidePrint" style="margin-bottom:14px"><b>'+esc(cargos343[own.rol])+'</b> · '+esc(own.campus?sites[own.campus]:'Todos los campus')+'</div>'+
  (fin?'<div id="fin45"></div>':'')+(autoriza?'<section id="aut45" hidden><h2>Autorizaciones</h2><div id="limited36" class="bandeja35"></div></section><section id="local46" hidden></section>':'');
+ if(puedeExcel476(own)){
+ const btn=document.createElement('button');btn.type='button';btn.textContent='Excel por generación';btn.className='ok';btn.onclick=reporte475;work.firstElementChild.append('　',btn)
+ }
  $('nav46').onclick=()=>{
  if(fin){$('fin45').hidden=true;$('navFin45').classList.toggle('current',false)}
  $('aut45').hidden=true;$('limitedNav36').classList.toggle('current',false);
@@ -1850,7 +1853,7 @@ function lote33(){
 }
 function listado23(){
  return (profile11.rol==='superadmin'&&lote33().length===2?'<details class="note"><summary><b>Depurar los dos grupos de prueba de Apaxco</b></summary><p>APA-PED-001 y TLA-DER-001 · 34 inscripciones históricas · 5 cargos · $3,700.00 de prueba.</p><p>Primero, otra persona autorizada de Dirección debe devolver los cortes APAX-000001 y TLAX-000001. Conserva los cuatro grupos oficiales de Tlaxcoapan.</p><button class="light" id="depurar33">Revisar y archivar pruebas</button></details>':'')+'<div class="fields">'+input11('buscar23','Buscar grupo','search','id="buscar23" placeholder="Carrera, generación o clave"',false)+
- '<label>Campus<select id="sede23">'+campus24(db11.grupos.filter(x=>profile11.rol==='superadmin'||x.servicio!=='diplomado'))+'</select></label><label>Nivel o curso<select id="serv23">'+opt11('','Todos los niveles y cursos')+options11(profile11.rol==='superadmin'?[...niveles27,'diplomado']:niveles27)+'</select></label>'+(profile11.rol==='superadmin'?'<label>Formato de clave<select id="revision321"><option value="">Todos los grupos</option><option value="revisar">Claves anteriores o por revisar</option><option value="oficial">Formato actual</option></select></label>':'')+'</div><div id="tabla23"></div>'
+ '<label>Campus<select id="sede23">'+campus24(db11.grupos.filter(x=>profile11.rol==='superadmin'||x.servicio!=='diplomado'))+'</select></label><label>Nivel o curso<select id="serv23">'+opt11('','Todos los niveles y cursos')+options11(profile11.rol==='superadmin'?[...niveles27,'diplomado']:niveles27)+'</select></label>'+(profile11.rol==='superadmin'?'<label>Formato de clave<select id="revision321"><option value="">Todos los grupos</option><option value="revisar">Claves anteriores o por revisar</option><option value="oficial">Formato actual</option></select></label>':'')+'</div><div id="gest472"></div><div id="tabla23"></div>'
 }
 let reservas32=[],archivoDemo32=[];
 function tiene32(g,src=db11){
@@ -1928,17 +1931,69 @@ function modal32(op,rows){
  }else paso();
  dlg.showModal()
 }
+function dormido472(g,src=db11){return !!src?.hibernados472?.includes(g?.id)}
+function gestionar472(lista,modo,cambiar){
+ const root=$('gest472'),box=$('tabla23'),page=db11;
+ if(!page.version472){root.textContent='Hibernación pendiente de instalación en la base de datos.';return}
+ const h=lista.filter(g=>dormido472(g)),act=lista.filter(g=>!dormido472(g));
+ box.hidden=modo!==0;box.style.display=modo?'none':'';
+ root.innerHTML='<div class="row">'+['Activos ('+act.length+')','Hibernar grupos','Hibernados ('+h.length+')'].map((t,i)=>'<button type="button" class="'+(modo===i?'ok':'light')+'" aria-pressed="'+(modo===i)+'" data-modo="'+i+'">'+t+'</button>').join('')+'</div><p class="note">Hibernar retira el grupo de Ingresos. Sus alumnos y pagos siguen en el reporte de generación. Puedes restablecerlo desde Hibernados.</p><div id="lista472" aria-live="polite"></div>';
+ root.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>cambiar(+b.dataset.modo));
+ if(!modo)return;
+ const area=$('lista472'),gs=modo===2?h:act,verb=modo===2?'Restablecer':'Hibernar';
+ if(!gs.length){area.textContent='No hay grupos con estos filtros.';return}
+ const rpc=(p_accion,p_ids,p_motivo=null)=>api('/rest/v1/rpc/sip472_grupos',{p_accion,p_ids,p_motivo,p_confirmado:p_accion!=='estado'});
+ const render=async()=>{
+ const estados={};area.textContent='Verificando trámites de titulación…';
+ if(modo===1)for(let i=0;i<gs.length;i+=100){
+ if(!area.isConnected)return;
+ Object.assign(estados,await rpc('estado',gs.slice(i,i+100).map(g=>g.id)))
+ }
+ if(!area.isConnected||db11!==page)return;
+ area.innerHTML=table11(['Grupo','Campus','Generación','Inscritos','Situación','Acción'],gs.map((g,i)=>{
+ const ok=modo===2||estados[g.id]==='Liquidado';
+ return ['<b>'+esc(g.clave)+'</b><br>'+esc(g.programa),esc(sites[g.sede]||g.sede),esc(g.generacion),members11(g).length,esc(modo===2?'Hibernado':ok?'Titulación liquidada':estados[g.id]||'Sin verificar'),'<button type="button" class="'+(ok?'ok':'light')+'" data-grupo472="'+i+'" '+(ok?'':'disabled')+'>'+verb+'</button>']
+ }));
+ area.querySelectorAll('[data-grupo472]').forEach(b=>b.onclick=()=>{
+ const g=gs[+b.dataset.grupo472];
+ if(!g||page!==db11||!area.isConnected||b.disabled)return;
+ const d=document.createElement('dialog');
+ d.style.cssText='width:min(430px,85vw);border:none;border-radius:18px;padding:24px;color:#09364c;box-shadow:0 12px 64px #052d4550';
+ d.innerHTML='<form><h2 style="margin-top:0">'+verb+' grupo</h2><p><b>'+esc(g.clave)+'</b><br>'+esc(g.programa)+' · '+esc(sites[g.sede]||g.sede)+' · '+esc(g.generacion)+'</p><p>'+(modo===1?'Se suspenderán las operaciones de este grupo. Confirma que no faltan cargos por registrar.':'El grupo volverá a estar disponible para operar.')+'</p><label>Motivo<textarea required maxlength="500" rows="2" style="display:block;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:10px;font:inherit" placeholder="Mínimo 5 caracteres"></textarea></label><div class="row"><button type="button" class="light">Cancelar</button><button type="submit" class="ok" disabled>Confirmar y '+verb.toLowerCase()+'</button></div></form>';
+ const field=d.querySelector('textarea'),submit=d.querySelector('[type=submit]');
+ field.oninput=()=>submit.disabled=field.value.trim().length<5;
+ d.querySelector('[type=button]').onclick=()=>d.close();
+ d.onclose=()=>d.remove();
+ d.querySelector('form').onsubmit=e=>{
+ e.preventDefault();const motivo=field.value.trim();if(submit.disabled||motivo.length<5)return;
+ d.close();if(!area.isConnected||page!==db11)return;
+ task(async()=>{
+ await rpc(modo===1?'hibernar':'reactivar',[g.id],motivo);
+ if(child34)bridge34.changed();
+ try{const fresh=await api('/rest/v1/rpc/sip12_panel',{p_accion:'leer',p_datos:{}});
+ if(!area.isConnected||page!==db11)return;
+ db11=fresh;active11='';show11(1);$('notice').textContent='Grupo '+g.clave+(modo===1?' hibernado.':' restablecido.')+' Actualiza los reportes abiertos.'}
+ catch{throw Error('Movimiento guardado. Vuelve a abrir el módulo para consultar el resultado.')}
+ })
+ };
+ document.body.append(d);d.showModal();field.focus()
+ })
+ };
+ render().catch(e=>{area.textContent=e.message})
+}
 function filtrar23(){
+ let modo472=0;
  if($('depurar33'))$('depurar33').onclick=()=>{const gs=lote33();if(gs.length===2)modal32('prueba',gs)};
  const admin=profile11.rol==='superadmin',box=$('tabla23'),page=db11;
  const draw=()=>{
- const q=normal23($('buscar23').value),rows=db11.grupos.filter(g=>(admin||g.servicio!=='diplomado')&&(!$('sede23').value||sites[g.sede]===$('sede23').value)&&(!$('serv23').value||nivel27(g)===$('serv23').value)&&(!admin||!$('revision321').value||oficial321(g)===($('revision321').value==='oficial'))&&busca321(g,q));
+ const q=normal23($('buscar23').value),todos472=db11.grupos.filter(g=>(admin||g.servicio!=='diplomado')&&(!$('sede23').value||sites[g.sede]===$('sede23').value)&&(!$('serv23').value||nivel27(g)===$('serv23').value)&&(!admin||!$('revision321').value||oficial321(g)===($('revision321').value==='oficial'))&&busca321(g,q)),rows=todos472.filter(g=>!dormido472(g));
  const archived=reservas32.filter(x=>x.id);
  box.innerHTML=(admin?'<p class="note"><b>'+rows.length+' grupos visibles</b> · '+rows.filter(g=>!oficial321(g)).length+' con clave por revisar. Comprueba los inscritos antes de eliminar. El formato no acredita que el grupo sea de prueba.</p><div class="row bar32"><button id="del32" class="red32" disabled>Eliminar seleccionados (0)</button><button id="old32" class="light">Grupos eliminados ('+archived.length+')</button><small>Los grupos con cargos están protegidos.</small></div><div id="arch32" hidden></div>':'')+
  table11([...(admin?['Elegir']:[]),'Carrera o programa','Campus','Generación','Personas',''],rows.map((g,j)=>{
  const bloqueado=admin&&tiene32(g);
  return [...(admin?[bloqueado?'<small>Con cargos</small>':'<input type="checkbox" class="pick32" value="'+j+'" aria-label="Seleccionar '+esc(g.clave)+'">']:[]),'<b>'+esc(carrera23(g)||g.programa)+'</b><br><small>'+esc(nivelTxt27(g))+' · '+esc(label11(g.modalidad))+'</small>',sites[g.sede],esc(g.generacion)+'<br><small>Ciclo '+esc(g.ciclo)+' · '+esc(g.clave)+'</small>'+(admin?'<br><small style="color:'+(oficial321(g)?'#006754">Formato actual':'#934008">Revisar clave')+'</small>':''),members11(g).length,(g.servicio==='diplomado'?'<small>Histórico</small>':btn11('Abrir grupo',2,g.id)+' '+btn11('Tarifas',3,g.id,'ok'))+(admin?' <button class="light" data-edit32="'+j+'">Corregir</button>':'')]
  }));
+ if(!demo11&&(admin||profile11.rol==='caja'))gestionar472(admin?todos472:todos472.filter(g=>g.sede===profile11.campus),modo472,m=>{modo472=m;draw()});
  if(!admin)return;
  $('revision321').onchange=draw;
  const selected=()=>Array.from(box.querySelectorAll('.pick32:checked'),x=>rows[+x.value]);
@@ -2064,7 +2119,7 @@ function show11(i,key=''){
  if(demo11){$('finder').hidden=$('cut11').hidden=$('cash11').hidden=true;$('work').innerHTML=panel11(menu11[i][0],'<p>Los pagos y cortes reales están disponibles al iniciar sesión en Caja. Los pagos simulados se borran al recargar.</p>'+btn11('Volver al inicio',0));return}
  if(i===6){$('work').innerHTML=barra35();lista35($('work').querySelector('.bandeja35'))}
  if(i===7){$('mode').value='previa';$('startBox').style.display='none';resetView();$('end').value='';task(()=>query())}return}
- const grupos=db11.grupos.filter(x=>x.servicio!=='diplomado'),gid27=new Set(grupos.map(g=>g.id)),alumnos=db11.alumnos.filter(a=>gid27.has(a.grupo)),aid27=new Set(alumnos.map(a=>a.id)),cargos=db11.cargos.filter(c=>cobrable27(c)&&aid27.has(c.alumno)),{tarifas,hoy}=db11,admin=profile11.rol==='superadmin',canAdd=admin||profile11.rol==='caja',canCharge=admin||profile11.rol==='caja';
+ const grupos=db11.grupos.filter(x=>!dormido472(x)&&x.servicio!=='diplomado'),gid27=new Set(grupos.map(g=>g.id)),alumnos=db11.alumnos.filter(a=>gid27.has(a.grupo)),aid27=new Set(alumnos.map(a=>a.id)),cargos=db11.cargos.filter(c=>cobrable27(c)&&aid27.has(c.alumno)),{tarifas,hoy}=db11,admin=profile11.rol==='superadmin',canAdd=admin||profile11.rol==='caja',canCharge=admin||profile11.rol==='caja';
  if(key&&i!==5)active11=key;
  if(i===5){
  const acc=db11.alumnos.find(a=>a.id===key);
@@ -2405,7 +2460,7 @@ function buscar20(root,elegir,remote=null){
  const byGroup=new Map(source.grupos.map(g=>[g.id,g])),debt=new Map();
  source.cargos.filter(cobrable27).forEach(c=>debt.set(c.alumno,(debt.get(c.alumno)||0)+c.saldo));
  const conSaldo27=new Set(source.cargos.filter(c=>cobrable27(c)&&c.saldo>0).map(c=>c.alumno));
- const people=source.alumnos.filter(a=>byGroup.get(a.grupo)?.servicio!=='diplomado'||conSaldo27.has(a.id)).map(a=>({a,g:byGroup.get(a.grupo),saldo:debt.get(a.id)||0,words:norm12(a.nombre).split(/\s+/)})).filter(x=>x.g);
+ const people=source.alumnos.filter(a=>!dormido472(byGroup.get(a.grupo),source)).filter(a=>byGroup.get(a.grupo)?.servicio!=='diplomado'||conSaldo27.has(a.id)).map(a=>({a,g:byGroup.get(a.grupo),saldo:debt.get(a.id)||0,words:norm12(a.nombre).split(/\s+/)})).filter(x=>x.g);
  const options=vals=>[...new Set(vals)].sort((x,y)=>x.localeCompare(y,'es')).map(v=>opt11(v,v)).join('');
  root.innerHTML='<div class="filter20"><label>Nombre, apellidos o matrícula<input autofocus type="text" autocomplete="off" placeholder="Ej. Ana Pérez o 260014" id="query14"></label><label>Campus<select>'+campus24(people,true)+'</select></label><label>Programa<select><option value="">Todos</option>'+options(people.map(x=>x.g.programa))+'</select></label><button class="light">Limpiar</button></div><div class="bar20"><small role="status"></small><small>↑ ↓ Seleccionar &nbsp; · &nbsp; Enter Abrir</small></div><div class="scroll rows20"></div><div class="bar20"><button class="light">Anterior</button><span></span><button class="light">Siguiente</button></div>';
  const q=root.querySelector('input'),[campus,program]=root.querySelectorAll('select'),[clear,prev,next]=root.querySelectorAll('button'),box=root.querySelector('.rows20'),count=root.querySelector('small'),status=root.querySelector('span');
@@ -2472,7 +2527,7 @@ function show14(key){
  }
  let a=db11.alumnos.find(x=>x.id===key);
  if(!a){find();if(payment14)body.innerHTML=panel11('Último recibo de esta sesión',esc(payment14.folio)+' · '+money(payment14.total_centavos),'<button id="last14" class="light">Abrir recibo</button>');if($('last14'))$('last14').onclick=()=>receipt13(payment14);return}
- const enroll=studentsOf(a).filter(i=>groupOf(i).servicio!=='diplomado'||db11.cargos.some(c=>c.alumno===i.id&&cobrable27(c)&&c.saldo>0));if(!enroll.length){client.innerHTML='';body.innerHTML=panel11('Historial','<p>Sin grupo disponible para cursos o titulación.</p>'+btn11('Estado de cuenta',5,a.id));return}if(!enroll.some(i=>i.id===a.id))a=enroll[0];const admin=profile11.rol==='superadmin';
+ const enroll=studentsOf(a).filter(i=>!dormido472(groupOf(i))).filter(i=>groupOf(i).servicio!=='diplomado'||db11.cargos.some(c=>c.alumno===i.id&&cobrable27(c)&&c.saldo>0));if(!enroll.length){client.innerHTML='';body.innerHTML=panel11('Historial','<p>Sin grupo disponible para cursos o titulación.</p>'+btn11('Estado de cuenta',5,a.id));return}if(!enroll.some(i=>i.id===a.id))a=enroll[0];const admin=profile11.rol==='superadmin';
  const cart=[],sum=()=>cart.reduce((s,x)=>s+x.capital+x.interes,0);
  
  client.innerHTML='<section class="client14"><div><small>1. Estudiante seleccionado</small><h2>'+esc(a.nombre)+'</h2>'+esc(a.matricula)+' · '+esc(a.carrera)+'</div><div id="tar347" aria-live="polite"></div><div id="monto29" style="background:white;border-radius:12px;padding:10px 16px" aria-live="polite"></div><button type="button" id="change14" class="light">Cambiar estudiante</button></section>';
@@ -2967,6 +3022,118 @@ function history37(d){
  };
  box.oninput=draw;draw()
 }
+function puedeExcel476(p){return !!alcance45(p)||(['caja','director','dir_campus'].includes(p?.rol)&&['TLA','APA','ATO'].includes(p.campus))}
+async function reporte475(){
+ if(!puedeExcel476(profile11)||document.getElementById('dlg475'))return;
+ const session=token,global=!!alcance45(profile11),campus=global?'':profile11.campus,d=document.createElement('dialog');d.id='dlg475';
+ d.style.cssText='width:min(640px,90vw);max-height:88vh;overflow:auto;border:0;border-top:7px solid #008980;border-radius:18px;color:#0c3149;padding:24px;box-shadow:0 16px 70px #082c4966';
+ d.innerHTML='<form><small>SIP-UTI　 /　 INFORMES</small><h2>Pagos por generación</h2><label>Generación<select required style="display:block;width:100%;margin:6px 0 16px" name="gen"><option value="">Consultando…</option></select></label><label>Campus de inscripción<select name="sede" style="display:block;width:100%;margin:6px 0">'+(global?opt11('','Todos los campus')+['APA','ATO','TLA'].map(k=>opt11(k,sites[k])).join(''):opt11(campus,sites[campus]))+'</select></label><p>Incluye pagos recibidos en otras sedes. El Excel conserva los grupos hibernados y los alumnos sin pagos.</p><div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="light">Cerrar</button><button type="submit" class="ok" disabled>Descargar Excel</button><button type="submit" value="ver" class="light" disabled>Ver recibos</button></div><p role="status" style="color:#075e5b"></p></form><section></section>';
+ document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+ const f=d.querySelector('form'),gen=f.elements.gen,site=f.elements.sede,status=f.querySelector('[role=status]'),out=d.querySelector('section');
+ const lock=b=>{site.disabled=!global||b;gen.disabled=b;f.querySelectorAll('[type=submit]').forEach(el=>el.disabled=b||!gen.value)};
+ lock(true);f.querySelector('[type=button]').onclick=()=>d.close();
+ const rpc=(p_generacion=null)=>api('/rest/v1/rpc/sip475_excel',{p_generacion,p_sede:campus||site.value||null});
+ try{
+ const list=await rpc();if(!d.open||session!==token)return;
+ gen.innerHTML=opt11('',list.length?'Elige una generación':'Sin generaciones disponibles')+list.map(v=>opt11(v,v)).join('');
+ gen.onchange=site.onchange=()=>{lock(false);status.textContent='';out.replaceChildren()};lock(false);
+ f.onsubmit=async e=>{
+ e.preventDefault();if(gen.disabled||!gen.value||session!==token)return;
+ const ver=e.submitter?.value==='ver',sede=campus||site.value;
+ lock(true);out.replaceChildren();status.textContent='Consultando pagos…';
+ try{
+ const data=await rpc(gen.value);
+ if(!d.open||session!==token)return;
+ if(sede&&data.filas.some(a=>a.sede!==sede))throw Error('Los datos no corresponden a la sede seleccionada.');
+ if(!data.filas.length){status.textContent='No hay alumnos para esa selección.';return}
+ if(!ver){excel475(data,gen.value,sede);status.textContent='Archivo generado con '+new Set(data.filas.map(x=>x.id)).size+' alumnos. Revisa tus descargas.';return}
+ const rows=data.filas.flatMap(a=>a.pagos.map(p=>({a,p})));
+ if(!rows.length){status.textContent='No hay recibos vigentes.';return}
+ out.innerHTML='<label>Buscar por matrícula, nombre o folio<input type="search" style="box-sizing:border-box;width:100%;padding:10px;margin:8px 0"></label><div></div><button type="button" class="light">Mostrar más</button>';
+ const search=out.querySelector('input'),body=out.querySelector('div'),more=out.querySelector('button');
+ const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ let limite=20;
+ function render(){
+ const q=norm(search.value.trim()),match=rows.filter(({a,p})=>norm(a.matricula+' '+a.nombre+' '+p.folio).includes(q));
+ status.textContent=match.length+' recibos vigentes · Importes de la selección en MXN';
+ body.innerHTML=match.slice(0,limite).map(({a,p})=>'<article style="padding:14px 0;border-top:1px solid #b9dcd9;line-height:1.55"><b>'+esc(p.folio)+' · '+esc((p.importe/100).toLocaleString('es-MX',{style:'currency',currency:'MXN'}))+'</b><br>'+esc(a.nombre)+' · '+esc(a.matricula)+'<br>'+esc(p.fecha)+' · '+esc(p.concepto)+' · '+esc(p.metodo)+'<br>Inscripción en '+esc(sites[a.sede])+' · <strong style="color:#006a63">Cobrado en '+esc(sites[p.receptor]||p.receptor)+'</strong></article>').join('');
+ more.hidden=limite>=match.length
+ }
+ search.oninput=()=>{limite=20;render()};more.onclick=()=>{limite+=20;render()};render()
+ }catch(err){status.textContent=err.message}
+ finally{lock(false)}
+ }
+ }catch(err){status.textContent=err.message}
+}
+function excel475(data,gen,sede){
+ const xml=x=>esc(String(x??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')).replace(/_x([\da-f]{4})_/gi,'_x005F_x$1_');
+ const col=n=>n>26?col(Math.floor((n-1)/26))+col((n-1)%26+1):String.fromCharCode(64+n);
+ const grupos=new Map(),sheets=[],detalle=[],resumen=[];
+ for(const a of data.filas){
+ if(!grupos.has(a.sede))grupos.set(a.sede,[]);
+ grupos.get(a.sede).push(a)
+ }
+ const importe=a=>a.pagos.reduce((v,p)=>v+p.importe,0);
+ for(const [k,alumnos] of grupos){
+ const campus=sites[k]||k,n=alumnos.reduce((v,a)=>Math.max(v,a.pagos.length),1);
+ if(n>16377)throw Error('Se supera el límite de columnas de Excel.');
+ const rows=alumnos.map((a,i)=>{
+ const pagos=a.pagos.map((p,j)=>{
+ detalle.push([campus,a.matricula,a.nombre,j+1,p.fecha,p.folio,sites[p.receptor]||p.receptor,p.concepto,p.metodo,p.importe/100]);
+ return p.importe/100
+ });
+ return [a.matricula,a.nombre,a.programas,a.grupos,a.inscripcion,pagos.length,{f:'ROUND(SUM(H'+(6+i)+':'+col(7+n)+(6+i)+'),2)',v:importe(a)/100},...pagos]
+ });
+ const total=alumnos.reduce((v,a)=>v+importe(a),0)/100;
+ resumen.push([campus,alumnos.length,alumnos.filter(a=>a.pagos.length).length,alumnos.filter(a=>!a.pagos.length).length,alumnos.reduce((v,a)=>v+a.pagos.length,0),total]);
+ sheets.push({title:campus,headers:['Matrícula','Alumno','Programa / carrera','Grupo','Inscripción','N.º pagos','Total pagado',...Array.from({length:n},(_,i)=>'Abono '+(i+1))],width:[17,34,27,29,17,12,19,...Array(n).fill(16)],rows,money:6,freeze:2,totals:[5,6,...Array.from({length:n},(_,i)=>7+i)],note:'Un alumno por fila. Abonos en orden cronológico. Consulta fechas y folios en Recibos.'})
+ }
+ const unique=new Set(data.filas.map(a=>a.id)).size;
+ sheets.unshift({title:'Resumen',headers:['Campus','Alumnos','Con pagos','Sin pagos','Recibos por sede','Total pagado'],width:[26,16,17,17,22,23],rows:resumen,money:5,freeze:1,totals:[1,2,3,4,5],note:unique+' alumnos únicos. Los conteos por campus pueden incluir a la misma persona en dos sedes.'});
+ sheets.push({title:'Recibos',headers:['Campus de origen','Matrícula','Alumno','Abono','Fecha y hora','Folio','Campus receptor','Concepto','Método','Importe'],width:[22,16,32,11,22,20,22,24,17,17],rows:detalle,money:9,freeze:3,totals:[9],note:'Solo importes aplicados a esta generación y campus de origen. Los recibos cancelados se excluyen.'});
+  const enc=new TextEncoder(),files=[],dir=[];let offset=0;
+ function add(path,txt){
+ const data=enc.encode(txt),s=enc.encode(path),n=data.length;
+ let crc=-1;for(let x of data){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc=~crc;
+ const u=n=>[n&255,(n>>>8)&255],l=n=>[...u(n),...u(n>>>16)];
+ const meta=[...u(20),...u(0),...u(0),...u(0),...u(33),...l(crc),...l(n),...l(n),...u(s.length),0,0];
+ const h=new Uint8Array([80,75,3,4,...meta,...s]);
+ dir.push(new Uint8Array([80,75,1,2,...u(20),...meta,...Array(10).fill(0),...l(offset),...s]));
+ files.push(h,data);offset+=h.length+n
+ }
+ const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+
+ const pkg='http://schemas.openxmlformats.org/package/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const relations=arr=>'<Relationships xmlns="'+pkg+'">'+arr.map(([t,path],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+t+'" Target="'+path+'"/>').join('')+'</Relationships>';
+ add('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[['workbook','sheet.main'],['styles','styles'],...sheets.map((s,i)=>['worksheets/sheet'+(i+1),'worksheet'])].map(([p,t])=>'<Override PartName="/xl/'+p+'.xml" ContentType="'+mime+t+'+xml"/>').join('')+'</Types>');
+ add('_rels/.rels',relations([['officeDocument','xl/workbook.xml']]));
+ add('xl/_rels/workbook.xml.rels',relations([...sheets.map((s,i)=>['worksheet','worksheets/sheet'+(i+1)+'.xml']),['styles','styles.xml']]));
+ add('xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.title)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+sheets.map((s,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+xml(s.title)+'\'!$1:$5</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
+ const formats=[[0,0],[1,2],[2,3],[3,4],[0,0],[0,5],[0,0,1],[0,5,1],[4,4,1],[2,2],[2,2,1]];
+ add('xl/styles.xml','<styleSheet xmlns="'+ns+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/></numFmts><fonts count="5">'+[['17364D',10],['FFFFFF',16,1],['FFFFFF',10,1],['115852',10],['005950',10,1]].map(([c,n,b])=>'<font>'+(b?'<b/>':'')+'<sz val="'+n+'"/><color rgb="FF'+c+'"/><name val="Calibri"/></font>').join('')+'</fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+['0B304B','006E68','DDF4EF','F1F6F9'].map(c=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+c+'"/><bgColor indexed="64"/></patternFill></fill>').join('')+'</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+formats.length+'">'+formats.map(([f,b,m],i)=>'<xf fontId="'+f+'" fillId="'+b+'" numFmtId="'+(m?164:0)+'" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" '+(i===4||i===5?'wrapText="1"':'')+'/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+ sheets.forEach((s,idx)=>{
+ const last=col(s.headers.length),end=5+s.rows.length;
+ if(end>=1048576)throw Error('Elige un solo campus para reducir el tamaño del reporte.');
+ const row=(r,values,h,style)=>'<row r="'+r+'" ht="'+h+'" customHeight="1">'+values.map((x,i)=>{
+ const start='<c r="'+col(i+1)+r+'" s="'+style(i)+'"';
+ return x===null?start+'/>':typeof x==='object'?start+'><f>'+x.f+'</f><v>'+x.v+'</v></c>':typeof x==='number'?start+'><v>'+x+'</v></c>':start+' t="inlineStr"><is><t>'+xml(x)+'</t></is></c>'
+ }).join('')+'</row>';
+ const footer=s.headers.map((_,i)=>{
+ if(!i)return idx===0?'Total por campus':'Total';
+ if(!s.totals.includes(i)||!s.rows.length)return i===s.money?0:null;
+ const v=s.rows.reduce((v,a)=>v+Math.round((a[i]?.v??a[i]??0)*100),0)/100;
+ return {f:'SUBTOTAL(109,'+col(i+1)+'6:'+col(i+1)+end+')',v}
+ });
+ add('xl/worksheets/sheet'+(idx+1)+'.xml','<worksheet xmlns="'+ns+'"><sheetPr><tabColor rgb="'+(idx?'FF00847D':'FF0B304B')+'"/><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane xSplit="'+s.freeze+'" ySplit="5" topLeftCell="'+col(s.freeze+1)+'6" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>'+s.width.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+
+ row(1,['SIP-UTI   /   Pagos por generación    ·    '+s.title],34,()=>1)+row(2,['Generación '+gen+'     /     '+(sites[sede]||'Todos los campus')+'     /     MXN     /     '+data.fecha+' CDMX'],22,()=>2)+row(3,[s.note],24,()=>3)+row(5,s.headers,26,()=>2)+
+ s.rows.map((a,j)=>row(6+j,a,Math.max(24,Math.min(390,16*Math.max(...a.map((v,i)=>typeof v==='string'?Math.ceil(v.length/(s.width[i]*0.84)):1)))),i=>i===s.money?8:i>s.money?6+j%2:4+j%2)).join('')+
+ row(end+1,footer,26,i=>i>=s.money?10:9)+'</sheetData>'+(s.rows.length?'<autoFilter ref="A5:'+last+end+'"/>':'')+'<mergeCells count="3">'+[1,2,3].map(n=>'<mergeCell ref="A'+n+':'+last+n+'"/>').join('')+'</mergeCells><pageMargins left="0.25" right="0.25" top="0.45" bottom="0.5" header="0.2" footer="0.2"/><pageSetup orientation="landscape" paperSize="1" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;LUTI · Uso interno&amp;RPágina &amp;P de &amp;N</oddFooter></headerFooter></worksheet>')
+ });
+ const name='Pagos-'+gen.replace(/[^A-Za-z0-9_-]/g,'_')+'-'+(sede||'Todos');
+  const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,dir.length,true);v.setUint16(10,dir.length,true);v.setUint32(12,dir.reduce((n,d)=>n+d.length,0),true);v.setUint32(16,offset,true);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...files,...dir,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='SIP-'+name+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
 function excel37(name,rows){
  const enc=new TextEncoder(),files=[],dir=[];let offset=0;
  function add(path,txt){
@@ -3111,7 +3278,7 @@ async function open22(mat,done,grupoElegido){
  const m=String(mat||'').trim().toUpperCase();if(!m)throw Error('Escribe la matrícula completa.');
  const result=demo11?demoSlice22(m):await api('/rest/v1/rpc/sip12_panel',{p_accion:'buscar22',p_datos:{matricula:m}});
  if(!result.alumnos.length)throw Error('No hay inscripciones activas para esta matrícula.');
- const destino=grupoElegido?result.alumnos.find(x=>x.id===grupoElegido):result.alumnos[0];
+ const disponibles472=result.alumnos.filter(x=>!dormido472({id:x.grupo},result));const destino=grupoElegido?disponibles472.find(x=>x.id===grupoElegido):disponibles472[0];
  if(!destino)throw Error('La inscripción seleccionada ya no está disponible. Actualiza la búsqueda.');
  if(!local22)local22=db11;db11=result;if(done)done();show11(9,destino.id)
 }
@@ -3197,13 +3364,13 @@ function tablero39(destino=$('work')){
  const today=db11?.hoy||new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Mexico_City'}).format(new Date());
  const shift=(date,n)=>new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
  const pretty=date=>date.split('-').reverse().join('/');
- destino.innerHTML=`<div id="dash39"><div class="top39"><div><small>FINANZAS · SIP-UTI</small><h1>Tablero financiero</h1></div><div class="actions39 hidePrint"><button id="xlsx39">Excel</button><button id="pdf39">Imprimir / PDF</button></div></div>
+ destino.innerHTML=`<div id="dash39"><div class="top39"><div><small>FINANZAS · SIP-UTI</small><h1>Tablero financiero</h1></div><div class="actions39 hidePrint"><button type="button" id="tab475">Excel por generación</button><button id="xlsx39">Excel</button><button id="pdf39">Imprimir / PDF</button></div></div>
  <form id="filters39" class="hidePrint"><label>Periodo<select name="periodo"><option value="hoy">Hoy</option><option value="semana">Esta semana</option><option value="mes" selected>Este mes</option><option value="otro">Personalizado</option></select></label>
  <label hidden>Desde<input type="date" name="desde" required max="${today}"></label><label hidden>Hasta<input type="date" name="hasta" required max="${today}"></label>
  <label>Campus<select name="sede">${global?opt11('','Todos los campus'):''}${allowed.map(k=>opt11(k,sites[k])).join('')}</select></label>
  <label>Generación<select name="gen"><option value="">Todas</option></select></label><button class="ok">Actualizar</button></form>
  <div id="state39" role="status"></div><div id="view39"></div></div>`;
- const f=$('filters39'),e=f.elements,view=$('view39'),state=$('state39');
+ $('tab475').onclick=reporte475;const f=$('filters39'),e=f.elements,view=$('view39'),state=$('state39');
  let seq=0;
  function period(){
  const v=e.periodo.value;
@@ -3244,7 +3411,7 @@ function tablero39(destino=$('work')){
  '<h2>Situación al '+pretty(d.hoy)+'</h2><div class="k39 current39">'+metric('Alumnos liquidados',d.liquidados,'Con cargos y saldo cero')+metric('Alumnos con adeudo',d.deudores,'Con saldo pendiente')+metric('Cortes en revisión',waiting,'Todos los grupos del campus')+metric('Efectivo por entregar',money(due),'Cortes aprobados con arqueo')+'</div>'+
  '<p class="note39">Los saldos consideran cargos registrados de cursos y titulación en inscripciones activas, según el campus de origen y la generación. Los cortes pendientes se muestran por campus receptor, sin filtro de generación ni fecha.</p>'+
  '<details '+(cuts.length?'open':'')+'><summary>Cortes pendientes ('+cuts.length+')</summary>'+table11(['Campus','Folio','Cierre','Estado','Contado'],cuts.map(x=>[...x.slice(0,4).map(esc),typeof x[4]==='number'?money(Math.round(x[4]*100)):x[4]]))+'</details><details><summary>Detalle diario</summary>'+daily+'</details>';
- $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 47.1.1',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
+ $('xlsx39').onclick=()=>excel37('Tablero-'+d.desde+'-'+d.hasta,[['SIP-UTI 47.6',scope],['Periodo',periodTitle],['Ingresos MXN',d.total/100],['Recibos vigentes',d.recibos],['Cancelaciones autorizadas',d.cancelados],['Cartera al',d.hoy],['Saldo actual MXN',d.saldo/100],['Alumnos liquidados',d.liquidados],['Con adeudo',d.deudores],['Cortes en revisión',waiting],['Por entregar MXN',due/100],['Nota',view.querySelector('.note39').textContent],...[[bySite,'Campus receptor'],[d.carreras,'Carrera'],[methods,'Forma de pago'],[days,'Día']].flatMap(([a,n])=>[[],[n,'MXN'],...a.map(x=>[x.nombre,x.monto/100])]),[],['Campus','Folio','Cierre','Estado','Efectivo contado MXN'],...cuts]);
  $('pdf39').onclick=()=>{const closed=[...view.querySelectorAll('details:not([open])')];closed.forEach(a=>a.open=true);try{window.print()}finally{closed.forEach(a=>a.open=false)}}
  }
  async function load(){
@@ -3275,10 +3442,10 @@ function monitor22(filters={}){
  const filtered=rows.filter(x=>(!$('mCampus22').value||sites[x.g.sede]===$('mCampus22').value)&&(!$('mCareer22').value||x.a.carrera===$('mCareer22').value)&&(!$('mGen22').value||x.g.generacion===$('mGen22').value)&&(!$('mMod22').value||label11(x.g.modalidad)===$('mMod22').value)&&(!$('mStatus22').value||x.status===$('mStatus22').value)&&norm12(x.a.nombre+' '+x.a.matricula).includes(norm12($('mSearch22').value.trim())));
  const t=aggregate22(filtered),unique=new Set(filtered.map(x=>x.a.estudiante||x.a.matricula)).size;
  const groups=new Map();filtered.forEach(x=>{let k=x.g.sede+'|'+x.a.carrera;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)});
- $('mon22').innerHTML=cards22([['Alumnos',String(unique),'',filtered.length+' inscripciones'],['Capital total previsto',money(t.expected),'','Incluye tarifas asignadas sin cargo'],['Capital recuperado',money(t.paid),'green22'],['Saldo proyectado',money(t.projected),'red22','Incluye recargos y previsión sin cargo']])+
+ $('mon22').innerHTML='<p class="note">Los totales incluyen también las inscripciones de grupos hibernados que coinciden con los filtros ('+filtered.filter(x=>dormido472(x.g)).length+').</p>'+cards22([['Alumnos',String(unique),'',filtered.length+' inscripciones'],['Capital total previsto',money(t.expected),'','Incluye tarifas asignadas sin cargo'],['Capital recuperado',money(t.paid),'green22'],['Saldo proyectado',money(t.projected),'red22','Incluye recargos y previsión sin cargo']])+
  '<section class="monitorSummary22"><div class="ring22" style="--pct:'+percent22(t.paid,t.expected)+'%"><b>'+percent22(t.paid,t.expected)+'%</b><small>Recuperado</small></div><div>'+progress22(t.paid,t.expected)+'<div class="service22"><div><small>Capital registrado</small><b>'+money(t.registered)+'</b></div><div><small>Saldo real registrado</small><b>'+money(t.saldo)+'</b></div><div><small>Importe por generar</small><b>'+money(Math.max(0,t.expected-t.registered))+'</b></div><div><small>Sin tarifa</small><b>'+t.missing+'</b></div></div></div></section>'+
  panel11('Por carrera y campus',groups.size?[...groups].map(([key,v])=>{let z=aggregate22(v);return '<div class="career22"><div><b>'+esc(v[0].a.carrera)+'</b><small>'+esc(sites[v[0].g.sede])+' · '+v.length+' inscripciones</small>'+progress22(z.paid,z.expected)+'</div><div><small>Previsto</small><b>'+money(z.expected)+'</b></div><div><small>Recuperado</small><b>'+money(z.paid)+'</b></div><div><small>Pendiente proyectado</small><b>'+money(z.projected)+'</b></div></div>'}).join(''):'<p class="note">No hay coincidencias. Revisa los filtros y la tarifa de titulación del grupo en Tarifas.</p>')+
- panel11('Seguimiento individual',table11(['Alumno','Campus / carrera','Generación','Capital previsto','Capital pagado','Saldo real','Saldo proyectado','Estado',''],filtered.map(x=>['<b>'+esc(x.a.nombre)+'</b><br><small>'+esc(x.a.matricula)+'</small>',esc(sites[x.g.sede])+'<br>'+esc(x.a.carrera),esc(x.g.generacion),x.expected?money(x.expected):'Sin tarifa',money(x.paid),money(x.saldo),money(x.projected),badge22(x.status,x.status==='Liquidado'?'green22':x.status==='Con abonos'?'amber22':x.status==='Sin tarifa'||x.status==='Sin cargo registrado'?'blue22':'red22'),btn11('Expediente',5,x.a.id)+(oper22()?' '+btn11('Cobrar',9,x.a.id,'ok'):'')])),oper22()?btn11('Programas y grupos',1)+' '+btn11('Tarifas',3):'')+
+ panel11('Seguimiento individual',table11(['Alumno','Campus / carrera','Generación','Capital previsto','Capital pagado','Saldo real','Saldo proyectado','Estado',''],filtered.map(x=>['<b>'+esc(x.a.nombre)+'</b><br><small>'+esc(x.a.matricula)+'</small>',esc(sites[x.g.sede])+'<br>'+esc(x.a.carrera),esc(x.g.generacion)+(dormido472(x.g)?'<br><small>Grupo hibernado</small>':''),x.expected?money(x.expected):'Sin tarifa',money(x.paid),money(x.saldo),money(x.projected),badge22(x.status,x.status==='Liquidado'?'green22':x.status==='Con abonos'?'amber22':x.status==='Sin tarifa'||x.status==='Sin cargo registrado'?'blue22':'red22'),btn11('Expediente',5,x.a.id)+(oper22()&&!dormido472(x.g)?' '+btn11('Cobrar',9,x.a.id,'ok'):'')])),oper22()?btn11('Programas y grupos',1)+' '+btn11('Tarifas',3):'')+
  '<p class="note">Los importes sin cargo son estimaciones de la tarifa vigente; no constituyen un adeudo ni un ingreso. La proyección excluye alumnos sin tarifa. Las tarifas por fecha pueden cambiar el capital previsto. Los ingresos pertenecen al campus receptor; la cartera, al campus de origen.</p>';
  }
  W.querySelectorAll('.filters22 select,.filters22 input').forEach(x=>{if(filters[x.id]!==undefined)x.value=filters[x.id];x.oninput=render});
@@ -3389,7 +3556,7 @@ async function mantenimiento41(){
  const tiles=arr=>'<div class="tiles43">'+arr.map(k=>'<div>'+esc(labels[k])+'<b>'+Number(d[k]).toLocaleString('es-MX')+'</b></div>').join('')+'</div>';
  box.innerHTML=`<style>#m43 .tiles43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px;margin:12px 0}#m43 .tiles43 div{background:#eef6f8;padding:10px 12px;border-radius:10px;font-size:13px;color:#365870}#m43 .tiles43 b{display:block;color:#006c66;font-size:21px}#m43 h3{margin-top:18px}#m43 button{font-size:14px}#m43 button:disabled{cursor:not-allowed}#m43 td{overflow-wrap:anywhere}#m43 #confirmar43{padding:16px;background:#fff4eb;border-left:4px solid #ab411b;margin:14px 0;border-radius:9px}#m43 label{margin-bottom:12px}#m43 input{width:100%;min-width:0}#m43 #mensaje43{color:#963713;margin-top:10px}</style>
  <div class="head36"><h2>Mantenimiento del sistema</h2><button class="light" id="reload43">Actualizar</button></div>
- <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 47.1.1</p>
+ <p><span class="tag" style="${v.pruebas?'background:#fff1cb;color:#805000':''}">${v.pruebas?'Modo pruebas':'Producción · Reinicios bloqueados'}</span> &nbsp; Todos los campus · SIP-UTI 47.6</p>
  ${tiles(Object.keys(labels).slice(0,9))}<details><summary>Ver más registros</summary>${tiles(Object.keys(labels).slice(9))}</details>
  <h3>Próximos folios por campus</h3>${table11(['Campus','Recibo','N.º de corte'],(v.series||[]).map(s=>[esc(s.nombre),esc(s.prefijo)+'-'+String(s.recibo).padStart(6,'0'),String(s.corte).padStart(6,'0')]))}
  <small>Los cortes siguen siendo individuales. Cada campus comparte la numeración.</small>
